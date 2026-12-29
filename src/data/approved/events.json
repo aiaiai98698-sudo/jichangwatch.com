@@ -1,0 +1,264 @@
+[
+  {
+    "eventId": "EVT-JC001-BASELINE",
+    "slug": "guangsuyun-v411-baseline",
+    "brandId": "JC-001",
+    "brandName": "光速云",
+    "planId": "JC-001-P01",
+    "planName": "致敬斯诺克147永久C套餐 / 轻量B版 / 极速A版等7档",
+    "title": "光速云 V4.1.1 品牌与7档套餐首次观察基线",
+    "changeType": "首次观察",
+    "status": "VERIFIED",
+    "announcedAt": null,
+    "observedAt": "2026-12-27",
+    "effectiveAt": null,
+    "verifiedAt": "2026-12-27",
+    "reviewDueAt": "2027-01-27",
+    "affectedAudience": [
+      "NEW_PURCHASE",
+      "UNKNOWN"
+    ],
+    "summary": "记录光速云 7 档套餐的授权基线快照，含永久C套餐（147元/次·共247GB）、轻量B版（99元/年·69GB/月）与极速A版（25元/月·168GB/月）。暂无前序快照，不能据此判定涨价或降价。",
+    "whatHappened": "完成光速云授权资料 V4.1.1 首次结构化建档，未发现与前序快照冲突。",
+    "affectedPlans": [
+      "JC-001-P01",
+      "JC-001-P02",
+      "JC-001-P03",
+      "JC-001-P04",
+      "JC-001-P05",
+      "JC-001-P06",
+      "JC-001-P07"
+    ],
+    "fields": [
+      {
+        "field": "永久C套餐价格/额度",
+        "oldValue": "无前序快照",
+        "newValue": "147 元/次 · 共 247 GB（不参与折扣）",
+        "comparison": "FIRST_OBSERVATION"
+      },
+      {
+        "field": "轻量B版价格/额度",
+        "oldValue": "无前序快照",
+        "newValue": "99 元/年 · 69 GB/月（折算 8.25 元/月，无月付分支，不参与折扣）",
+        "comparison": "FIRST_OBSERVATION"
+      },
+      {
+        "field": "极速A版价格/额度",
+        "oldValue": "无前序快照",
+        "newValue": "25 元/月 · 168 GB/月（真实月付）",
+        "comparison": "FIRST_OBSERVATION"
+      }
+    ],
+    "uncertainties": [
+      "当前实时在售状态待人工复核",
+      "老用户续费价格锁定政策未见独立公告",
+      "实测延迟/吞吐/晚高峰数据尚未采集"
+    ],
+    "nextAction": "如需购买或续费，请以商家实时结算页展示金额、折扣适用性及刷新周期为准。",
+    "evidenceId": "EV-SRC-BRAND-V411"
+  },
+  {
+    "eventId": "EVT-JC030-P11-CONFLICT",
+    "slug": "huanqiuti-p11-quota-conflict",
+    "brandId": "JC-030",
+    "brandName": "环球梯",
+    "planId": "JC-030-P11",
+    "planName": "环球专线独享包",
+    "title": "环球梯 JC-030-P11 流量额度冲突（650GB vs 1000GB）",
+    "changeType": "流量额度冲突",
+    "status": "CONFLICT",
+    "announcedAt": null,
+    "observedAt": "2026-12-27",
+    "effectiveAt": null,
+    "verifiedAt": "2026-12-27",
+    "reviewDueAt": "2027-01-10",
+    "affectedAudience": [
+      "NEW_PURCHASE",
+      "UNKNOWN"
+    ],
+    "summary": "同一套餐（458元/次，不限时用完即止）在卡片摘要标注 650GB 总量，而在详情说明中标注 1000GB 总量，差额达 350GB。",
+    "whatHappened": "数据核验发现同一套餐 ID 在两处授权文案中存在 650GB 与 1000GB 两种冲突值，已按 CONFLICT 状态隔离。",
+    "affectedPlans": [
+      "JC-030-P11"
+    ],
+    "fields": [
+      {
+        "field": "一次性总量额度",
+        "oldValue": "650 GB（卡片标注）",
+        "newValue": "1000 GB（详情标注）",
+        "comparison": "CONFLICT"
+      },
+      {
+        "field": "列示价格",
+        "oldValue": "458 元/次",
+        "newValue": "458 元/次",
+        "comparison": "UNCHANGED"
+      }
+    ],
+    "uncertainties": [
+      "尚不清楚哪一数值对应当前真实结算到账额度",
+      "是否因历史改版遗留文案未同步更新待确认"
+    ],
+    "nextAction": "在冲突消除前，本站暂停该套餐的单位 GB 成本排序；下单前请截图保留商家结算说明并向客服确认。",
+    "evidenceId": "EV-SRC-BRAND-V411"
+  },
+  {
+    "eventId": "EVT-JC007-DUAL-VALUES",
+    "slug": "jilianyun-card-detail-conflict",
+    "brandId": "JC-007",
+    "brandName": "极连云",
+    "planId": "JC-007-P02",
+    "planName": "极连云 5 档卡片与详情冲突套餐",
+    "title": "极连云 5 档套餐卡片与详情标价/额度存在双值差异",
+    "changeType": "资料口径冲突",
+    "status": "CONFLICT",
+    "announcedAt": null,
+    "observedAt": "2026-12-27",
+    "effectiveAt": null,
+    "verifiedAt": "2026-12-27",
+    "reviewDueAt": "2027-01-10",
+    "affectedAudience": [
+      "NEW_PURCHASE",
+      "RENEWAL",
+      "UNKNOWN"
+    ],
+    "summary": "极连云 P02/P03/P04/P05/P07 五个套餐在卡片与详情之间存在售价或月额度不一致，已暂停确定排序。",
+    "whatHappened": "导入复核时发现极连云 5 档套餐出现双值记录，如基础套餐卡片 120GB/月 vs 详情 100GB/月。",
+    "affectedPlans": [
+      "JC-007-P02",
+      "JC-007-P03",
+      "JC-007-P04",
+      "JC-007-P05",
+      "JC-007-P07"
+    ],
+    "fields": [
+      {
+        "field": "JC-007-P02 售价",
+        "oldValue": "168 元/次（卡片）",
+        "newValue": "680 元（详情）",
+        "comparison": "CONFLICT"
+      },
+      {
+        "field": "JC-007-P03 流量",
+        "oldValue": "120 GB/月（卡片）",
+        "newValue": "100 GB/月（详情）",
+        "comparison": "CONFLICT"
+      },
+      {
+        "field": "JC-007-P04 流量",
+        "oldValue": "300 GB/月（卡片）",
+        "newValue": "200 GB/月（详情）",
+        "comparison": "CONFLICT"
+      },
+      {
+        "field": "JC-007-P05 流量",
+        "oldValue": "600 GB/月（卡片）",
+        "newValue": "500 GB/月（详情）",
+        "comparison": "CONFLICT"
+      },
+      {
+        "field": "JC-007-P07 售价",
+        "oldValue": "399 元/次（卡片）",
+        "newValue": "680 元（详情）",
+        "comparison": "CONFLICT"
+      }
+    ],
+    "uncertainties": [
+      "尚无官方变更公告说明是新版覆盖旧版还是页面文案错配",
+      "重置费用规则需向商家复核"
+    ],
+    "nextAction": "购买前逐项核对结算页实付金额与到账流量；已购用户请对照后台流量重置记录。",
+    "evidenceId": "EV-SRC-BRAND-V411"
+  },
+  {
+    "eventId": "EVT-JC034-HISTORICAL",
+    "slug": "edgenova-historical-quotes",
+    "brandId": "JC-034",
+    "brandName": "边缘节点",
+    "planId": null,
+    "planName": "全部 18 条历史报价记录",
+    "title": "边缘节点（JC-034）18 条报价标记为历史资料",
+    "changeType": "在售状态待核验",
+    "status": "PENDING",
+    "announcedAt": null,
+    "observedAt": "2026-12-27",
+    "effectiveAt": null,
+    "verifiedAt": "2026-12-27",
+    "reviewDueAt": "2027-01-27",
+    "affectedAudience": [
+      "NEW_PURCHASE",
+      "ACTIVE_SUBSCRIBER"
+    ],
+    "summary": "边缘节点档案下的 18 行套餐报价仅属历史留档资料，不得作为当前可购清单或实时价格排序依据。",
+    "whatHappened": "依据数据库 V4.1.1 第 10 区规则，JC-034 全部 18 行报价标注为仅属历史。",
+    "affectedPlans": [
+      "JC-034-P01",
+      "JC-034-P02",
+      "JC-034-P03",
+      "JC-034-P04",
+      "JC-034-P05",
+      "JC-034-P06",
+      "JC-034-P07",
+      "JC-034-P08",
+      "JC-034-P09",
+      "JC-034-P10",
+      "JC-034-P11",
+      "JC-034-P12",
+      "JC-034-P13",
+      "JC-034-P14",
+      "JC-034-P15",
+      "JC-034-P16",
+      "JC-034-P17",
+      "JC-034-P18"
+    ],
+    "fields": [
+      {
+        "field": "在售状态",
+        "oldValue": "历史留档",
+        "newValue": "待核验（不得推断停售或跑路）",
+        "comparison": "UNKNOWN"
+      }
+    ],
+    "uncertainties": [
+      "最新官网可售套餐列表尚无授权同步",
+      "现有订阅用户的续费入口与价格待核验"
+    ],
+    "nextAction": "暂不将历史价格作为当前购买决策依据，后续如获新快照将做字段级对照。",
+    "evidenceId": "EV-SRC-BRAND-V411"
+  },
+  {
+    "eventId": "EVT-JC014-FOUNDING-CONFLICT",
+    "slug": "ermaoyun-founding-year-conflict",
+    "brandId": "JC-014",
+    "brandName": "二猫云",
+    "planId": null,
+    "planName": "品牌基础信息",
+    "title": "二猫云运营年份出现 2022 与 2023 双重记载",
+    "changeType": "品牌事实冲突",
+    "status": "CONFLICT",
+    "announcedAt": null,
+    "observedAt": "2026-12-27",
+    "effectiveAt": null,
+    "verifiedAt": "2026-12-27",
+    "reviewDueAt": "2027-01-27",
+    "affectedAudience": [
+      "NEW_PURCHASE"
+    ],
+    "summary": "授权资料中二猫云的开业年份同时出现 2023 年与 2022 年，本站保留双方记载而不擅自取舍。",
+    "whatHappened": "交叉核对品牌档案时发现运营起始年份存在 1 年差异。",
+    "affectedPlans": [],
+    "fields": [
+      {
+        "field": "运营年份",
+        "oldValue": "2022 年",
+        "newValue": "2023 年",
+        "comparison": "CONFLICT"
+      }
+    ],
+    "uncertainties": [
+      "是否因品牌更名、重组或不同来源口径导致差异待核实"
+    ],
+    "nextAction": "评价老牌程度时应结合真实长期运行记录与多方验证，而非单一自述年份。",
+    "evidenceId": "EV-SRC-BRAND-V411"
+  }
+]

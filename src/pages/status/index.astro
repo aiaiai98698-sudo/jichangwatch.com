@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { EVENTS, statusLabelZh } from '@lib/data';
+import { Content as DeepBody } from '../../content/topics-deep/status.md';
+---
+<ArticleLayout
+  title="机场状态 - 服务异常、资料冲突与恢复核对 | 机场观察"
+  h1="机场状态"
+  description="记录经证据核验的服务状态观察、官网不可达排查原则与恢复核对记录。无证据绝不断定品牌跑路。"
+  lead="本轮未获授权实施外部连通性探测，全部 79 家品牌实时运营状态统一标记为“待核验”。单次官网打不开不能证明停止运营。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场状态', url: '/status/' }]}
+  canonicalPath="/status/"
+  badge="状态核验"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '官网打不开排查', href: '/help/website/', note: '区分域名更换、DNS 异常与服务端故障' },
+    { label: '状态恢复核对清单', href: '/help/recovery/', note: '服务恢复后如何确认额度与节点' },
+    { label: '网络异常自查向导', href: '/tools/diagnosis/', note: '逐项排除本地网络因素' },
+  ]}
+>
+  <div class="callout">
+    <strong>客观原则：</strong>没有多时间点、多来源可靠证据时，本站绝不认定任何品牌“跑路”“永久停止运营”“欺诈”或“退款失效”。
+  </div>
+  <h2 style="font-size:20px;font-weight:900;margin-top:24px;">当前已建档事件与待核验记录</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>事件</th><th>品牌</th><th>类型</th><th>状态</th><th>观察日期</th><th>生效日期</th></tr></thead>
+      <tbody>
+        {EVENTS.map((ev) => (
+          <tr>
+            <td><a href={`/events/${ev.slug}/`} style="font-weight:800;color:var(--primary-dark);">{ev.title}</a></td>
+            <td>{ev.brandName}</td>
+            <td>{ev.changeType}</td>
+            <td><span class={`badge ${ev.status === 'CONFLICT' ? 'badge-soft-red' : 'badge-red'}`}>{statusLabelZh(ev.status)}</span></td>
+            <td>{ev.observedAt}</td>
+            <td>{ev.effectiveAt || '待核验'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <article class="prose" style="margin-top:26px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

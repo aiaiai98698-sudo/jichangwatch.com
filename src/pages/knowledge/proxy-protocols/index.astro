@@ -1,0 +1,53 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="主流代理协议对比：SS/VMess/VLESS/Trojan/HY2/TUIC | 机场观察"
+  h1="主流代理协议客观对比"
+  description="梳理机场行业常见六类代理协议的传输层特征、客户端兼容生态、适用网络场景与消费核验重点。"
+  lead="协议名称只是传输工具的一部分，真实体验由“线路架构 + 传输协议 + 本地运营商策略 + 客户端内核”四者共同决定。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '技术知识', url: '/knowledge/' }, { name: '代理协议对比', url: '/knowledge/proxy-protocols/' }]}
+  canonicalPath="/knowledge/proxy-protocols/"
+  badge="协议百科"
+  faqs={[
+    { q: '为什么同一套机场订阅，换了客户端后部分节点消失了？', a: '最常见原因是旧版客户端内核不支持 VLESS、Reality、Hysteria 2 或 TUIC 等较新协议，在解析订阅时会自动忽略不兼容的节点。可先确认客户端与内核版本。' },
+    { q: 'Hysteria 2 和 TUIC 一定比 Shadowsocks 或 Trojan 快吗？', a: '不一定。基于 UDP/QUIC 的协议在高丢包弱网下有抗性优势，但在部分对大流量 UDP 实施 QoS 限速的宽带环境下反而可能出现抖动或断流，仍需以本人实际网络为准。' },
+    { q: '机场公告说“升级协议”，对普通用户有什么影响？', a: '升级协议往往伴随着老旧客户端无法解析新节点或连接报错，因此在切换前后务必留意官方推荐的最低客户端版本与内核要求，并及时更新订阅。' },
+  ]}
+  relatedLinks={[
+    { label: '线路架构解析（IEPL/IPLC/BGP）', href: '/knowledge/network/', note: '先看物理路径再看协议' },
+    { label: '28款代理客户端档案', href: '/clients/', note: '确认内核对新协议的支持情况' },
+    { label: '客户端更新变化追踪', href: '/changes/clients/', note: '关注内核淘汰与兼容节点' },
+    { label: '客户端更新核对工具', href: '/tools/client-check/', note: '按系统自查是否需要升级' },
+  ]}
+>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>协议</th><th>底层传输</th><th>常见优势</th><th>消费核验与兼容注意点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Shadowsocks (SS)</strong></td><td>TCP / UDP</td><td>开销低、跨客户端兼容性极广</td><td>需确认加密方式（如 AEAD）是否被新版内核兼容</td></tr>
+        <tr><td><strong>VMess</strong></td><td>TCP / WebSocket 等</td><td>生态成熟、支持多种传输包装</td><td>强依赖系统时钟同步，偏差超 60s 会直接握手失败</td></tr>
+        <tr><td><strong>VLESS</strong></td><td>TCP / TLS / Reality</td><td>轻量化、减少多余握手开销</td><td>旧版 Clash 客户端可能不支持，需确认 Mihomo / sing-box 内核</td></tr>
+        <tr><td><strong>Trojan</strong></td><td>TLS over TCP</td><td>复用标准 TLS 握手特征</td><td>同样要求准确系统时间与有效证书链路</td></tr>
+        <tr><td><strong>Hysteria 2</strong></td><td>QUIC / UDP</td><td>在高丢包弱网环境下具备较强抗性</td><td>部分宽带运营商对持续大流量 UDP 存在 QoS 限速</td></tr>
+        <tr><td><strong>TUIC</strong></td><td>QUIC / UDP</td><td>多路复用降低建连延迟</td><td>依赖客户端内核支持，建议结合实际宽带环境测试</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>选购机场时该不该只盯着“支持某种新协议”？</h2>
+    <p>不应该。协议名称只描述了客户端与节点之间怎样封装和加密数据包，它并不能弥补拥堵的跨境出口或重度超售的服务器资源。一条架构清晰、低倍率、晚高峰余量充足的常规中转或专线搭配成熟协议，实际体感往往远胜于用最新协议跑在拥堵直连线路上的超低价节点。观察一个套餐的长期质量时，应该把“物理线路架构、传输协议、本地运营商策略与客户端内核”四者放在一起判断。</p>
+
+    <h2>从客户端兼容视角理解 TCP 与 UDP/QUIC 两大阵营</h2>
+    <p>从消费核验角度看，六类常见协议大致可以分成两条路线。第一条是以 Shadowsocks、VMess、VLESS 与 Trojan 为代表的成熟 TCP/TLS 路线：跨平台生态非常完善，在 Windows、macOS、Android、iOS 以及软路由 OpenWrt 上几乎都能找到稳定实现，而且不容易触发家用宽带对持续 UDP 流量的人为限速。需要注意的隐患主要集中在系统时钟同步（VMess、TLS 类握手对偏差非常敏感）以及老旧分支对新加密参数、Reality 扩展的兼容欠账。</p>
+    <p>第二条是以 Hysteria 2 与 TUIC 为代表的 QUIC/UDP 路线：它们把多路复用、拥塞控制与握手优化带进代理传输层，在丢包偏高、跨境路径质量一般的弱网环境里常能表现出更强的吞吐韧性。但正因为依赖 UDP 传输，不同省份运营商、校园网以及企业办公网络对其放行策略差异很大。如果某款套餐只提供单一 QUIC 协议而没有保留常规 TCP 备选节点，跨网络切换场景下的失联风险就会明显上升。</p>
+
+    <h2>协议变更如何影响老用户与老设备</h2>
+    <p>在<a href="/changes/clients/">客户端更新变化追踪</a>中，协议升级是引发“昨天还能用，今天突然节点消失或全红超时”的高频诱因之一。当服务商为了兼容新版内核或调整运维策略而淘汰旧加密方式、迁移至 VLESS 或 Hysteria 2 时，仍停留在多年前老版本客户端的用户往往会直接看到空节点列表，或者在连接阶段提示参数错误。</p>
+    <p>老设备（例如旧款路由器、长期未升级的桌面系统或早期 iOS 版本）受到的影响尤其明显，因为这些环境可能无法顺畅安装最新的 Mihomo 或 sing-box 内核。因此，在购买或续费前，建议先打开<a href="/tools/client-check/">客户端更新核对工具</a>确认自己的设备和系统版本处于活跃维护区间，不要为了追逐单一新协议名而忽略退路，更不要盲目从不明网盘下载来路不明的“破解版”或修改版客户端。</p>
+
+    <h2>判断协议声明真伪与排查故障的实用顺序</h2>
+    <p>面对详情页里花样繁多的协议名词，用户只需守住三条核验底线：第一，官方是否同时提供了清晰的客户端适配列表与最低版本号说明；第二，是否保留了主流客户端可直接导入的标准订阅格式，避免把用户锁死在闭源专用壳子里；第三，遇到节点导入数量突然减少或全盘超时时，先对照<a href="/knowledge/network/">线路架构解析</a>与<a href="/help/timeout/">节点超时排查</a>检查系统时间、DNS 与内核版本，再判断是否属于服务端协议切换或线路异常。把协议当作工具而非营销光环，才能在选购与排障时少走弯路。</p>
+  </article>
+</ArticleLayout>

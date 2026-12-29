@@ -1,0 +1,90 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS } from '@lib/data';
+
+const compareData = JSON.stringify(
+  BRANDS.map((b) => {
+    const bp = PLANS.filter((p) => p.brandId === b.brandId);
+    const monthly = bp.filter((p) => p.hasTrueMonthly && p.trueMonthlyPrice !== null);
+    const oneTime = bp.filter((p) => p.isOneTime && p.lowestInitialAmount !== null);
+    return {
+      id: b.brandId,
+      name: b.name,
+      path: b.canonicalPath,
+      group: b.group === 'promo' ? '推广资料组' : '中立档案组',
+      foundingYear: b.foundingYear || '未载',
+      planCount: bp.length,
+      minMonthly: monthly.length > 0 ? `${Math.min(...monthly.map((p) => p.trueMonthlyPrice!))} 元/月` : '无真月付分支',
+      hasOneTime: oneTime.length > 0 ? `有（${oneTime.length}档）` : '无记录',
+      paymentMethods: b.paymentMethods || '待核验',
+      conflicts: bp.filter((p) => p.isConflict).length,
+      liveStatus: b.historicalOnly ? '仅历史资料' : '待实核',
+      perf: '未测试',
+    };
+  }),
+);
+---
+<ArticleLayout
+  title="机场对比 - 同口径品牌与套餐参数对照 | 机场观察"
+  h1="机场对比"
+  description="选择两个已建档机场品牌进行同口径字段对照，区分真月付、一次性包、冲突数与未实测状态。"
+  lead="机场观察的对比表仅并列展示同口径事实字段，拒绝虚构综合评分或把商业推广品牌标成实测第一。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场对比', url: '/compare/' }]}
+  canonicalPath="/compare/"
+  badge="同口径对照"
+  evidenceId="EV-SRC-BRAND-V411"
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="cmp-a">选择品牌 A</label><select id="cmp-a" class="select">{BRANDS.map((b) => <option value={b.brandId}>{b.name} ({b.brandId})</option>)}</select></div>
+    <div class="field"><label for="cmp-b">选择品牌 B</label><select id="cmp-b" class="select">{BRANDS.map((b, i) => <option value={b.brandId} selected={i === 1}>{b.name} ({b.brandId})</option>)}</select></div>
+  </section>
+  <div id="cmp-out" style="margin-top:20px;"></div>
+
+  <script type="application/json" id="cmp-data" set:html={compareData} />
+  <script>
+    const list = JSON.parse(document.getElementById('cmp-data')?.textContent || '[]');
+    const aEl = document.getElementById('cmp-a') as HTMLSelectElement;
+    const bEl = document.getElementById('cmp-b') as HTMLSelectElement;
+    const out = document.getElementById('cmp-out')!;
+    const esc = (s: unknown) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const fields: Array<[string, string]> = [
+      ['brandId', '品牌编号'],
+      ['group', '资料组别'],
+      ['foundingYear', '资料记载年份'],
+      ['planCount', '建档套餐数'],
+      ['minMonthly', '真月付最低列示'],
+      ['hasOneTime', '一次性流量包'],
+      ['conflicts', '双值冲突套餐数'],
+      ['paymentMethods', '记载支付方式'],
+      ['liveStatus', '在售状态'],
+      ['perf', '独立实测结果'],
+    ];
+    function render() {
+      const a = list.find((x: Record<string, unknown>) => x.id === aEl.value);
+      const b = list.find((x: Record<string, unknown>) => x.id === bEl.value);
+      if (!a || !b) return;
+      out.innerHTML = `<div class="table-wrap"><table class="data-table"><thead><tr><th>核对维度</th><th><a href="${esc(a.path)}">${esc(a.name)}</a></th><th><a href="${esc(b.path)}">${esc(b.name)}</a></th></tr></thead><tbody>${fields.map(([k, lbl]) => `<tr><td><strong>${lbl}</strong></td><td>${esc(k === 'brandId' ? a.id : a[k])}</td><td>${esc(k === 'brandId' ? b.id : b[k])}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    aEl.addEventListener('change', () => {
+      const u = new URL(window.location.href);
+      u.searchParams.set('a', aEl.value);
+      u.searchParams.set('b', bEl.value);
+      window.history.replaceState({}, '', u.toString());
+      render();
+    });
+    bEl.addEventListener('change', () => {
+      const u = new URL(window.location.href);
+      u.searchParams.set('a', aEl.value);
+      u.searchParams.set('b', bEl.value);
+      window.history.replaceState({}, '', u.toString());
+      render();
+    });
+    // Hydrate from URL params (?a=JC-001&b=JC-002)
+    const params = new URLSearchParams(window.location.search);
+    const paramA = params.get('a');
+    const paramB = params.get('b');
+    if (paramA && list.some((x: Record<string, unknown>) => x.id === paramA)) aEl.value = paramA;
+    if (paramB && list.some((x: Record<string, unknown>) => x.id === paramB)) bEl.value = paramB;
+    render();
+  </script>
+</ArticleLayout>

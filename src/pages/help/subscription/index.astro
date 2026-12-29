@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/help-subscription.md';
+---
+<ArticleLayout
+  title="订阅失败排查 - 更新报错、YAML解析错误与证书异常 | 机场观察"
+  h1="订阅失败"
+  description="系统排查机场订阅拉取失败、导入超时、格式不兼容与 SSL/TLS 证书校验问题。"
+  lead="订阅失败多数来自本地时间偏差、格式与内核不匹配、网络拦截或订阅链接已重置，不一定代表服务商停摆。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }, { name: '订阅失败', url: '/help/subscription/' }]}
+  canonicalPath="/help/subscription/"
+  badge="故障排查"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

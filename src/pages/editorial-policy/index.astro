@@ -1,0 +1,26 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="编辑原则 - 机场观察"
+  h1="编辑原则"
+  description="机场观察坚持事实与宣传分离、未知不填零、冲突保留双方证据、单期不宣称稳定、无证据不断定跑路。"
+  lead="客观不是没有立场，而是把可核验的事实、推断边界与不确定性清晰呈现在读者面前。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '编辑原则', url: '/editorial-policy/' }]}
+  canonicalPath="/editorial-policy/"
+  badge="编辑规范"
+>
+  <article class="prose">
+    <h2>八条不可妥协的编辑红线</h2>
+    <ol>
+      <li>不虚构历史价格、测速成绩、用户评价、评分、销量、库存或运营时长。</li>
+      <li>未测试一律标注“未测试”，不得用商家标称带宽冒充实测吞吐。</li>
+      <li>仅有单期资料时禁止输出“价格从未变化”或“长期稳定”。</li>
+      <li>无官方公告时禁止将新购价格变动自动推断为老用户同步涨价。</li>
+      <li>发现来源冲突（如 JC-030-P11）时保留双方原始证据并暂停确定排序。</li>
+      <li>公告日期、观察日期与实际生效日期严格分离。</li>
+      <li>单次官网打不开不能证明品牌停止运营或跑路。</li>
+      <li>商业推广与客观核验彻底物理隔离。</li>
+    </ol>
+  </article>
+</ArticleLayout>

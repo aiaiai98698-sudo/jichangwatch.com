@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const nav = JSON.parse(fs.readFileSync('src/data/approved/navigation.json', 'utf8'));
+const items = nav.groups.flatMap((g) => g.items.map((it) => ({ ...it, groupLabel: g.label })));
+fs.mkdirSync('private/reports', { recursive: true });
+fs.writeFileSync('private/reports/NAVIGATION-MANIFEST.json', JSON.stringify(nav, null, 2) + '\n', 'utf8');
+const covHeaders = ['pageId', 'group', 'order', 'name', 'href', 'primaryKeyword', 'depth', 'tool', 'status'];
+const covCsv = [covHeaders.join(','), ...items.map((it) => covHeaders.map((h) => `"${String(it[h] ?? '')}"`).join(','))].join('\n');
+fs.writeFileSync('private/reports/NAVIGATION-COVERAGE.csv', covCsv + '\n', 'utf8');
+fs.writeFileSync('private/reports/PAGE-KEYWORD-MATRIX.csv', covCsv + '\n', 'utf8');
+console.log(JSON.stringify({ status: 'OK', navPages: items.length }));

@@ -1,0 +1,88 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { OFFERS, PLANS, BRANDS } from '@lib/data';
+import { buildDatasetLd } from '@lib/seo/schema';
+
+const planMap = Object.fromEntries(PLANS.map((p) => [p.planId, p]));
+const brandMap = Object.fromEntries(BRANDS.map((b) => [b.brandId, b]));
+
+const validOffers = OFFERS.filter((o) => {
+  const p = planMap[o.planId];
+  const b = brandMap[o.brandId];
+  return p && b && !p.isConflict && !p.isTopup && !p.isEligibility && !p.isCustom && !b.historicalOnly && o.currency === 'CNY' && o.amount !== null && o.amount > 0;
+});
+
+const monthly = validOffers.filter((o) => o.billingPeriod === '月');
+const annual = validOffers.filter((o) => o.billingPeriod === '年');
+const quarterly = validOffers.filter((o) => o.billingPeriod === '季');
+const semi = validOffers.filter((o) => o.billingPeriod === '半年');
+
+const median = (arr: number[]) => {
+  if (arr.length === 0) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 === 0 ? Math.round(((s[mid - 1]! + s[mid]!) / 2) * 100) / 100 : s[mid]!;
+};
+
+const mMed = median(monthly.map((o) => o.amount!));
+const qMedAvg = median(quarterly.map((o) => o.avgMonthly!).filter((v) => v != null));
+const sMedAvg = median(semi.map((o) => o.avgMonthly!).filter((v) => v != null));
+const aMedAvg = median(annual.map((o) => o.avgMonthly!).filter((v) => v != null));
+const aMedInitial = median(annual.map((o) => o.amount!));
+---
+<ArticleLayout
+  title="真实月付 vs 年付折算月均实证研究 - 基于 716 个报价分支复算 | 机场观察"
+  h1="真实月付 vs 年付折算月均差异实证研究"
+  description="基于 V4.1.1 有效人民币报价分支实时复算单月、季付、半年付与年付的首付中位数及折算月均中位数，量化长周期锁钱与单月门槛差异。"
+  lead="本研究直接从 716 个授权报价分支（排除冲突、补差价、资格行、定制展示价、历史报价与非人民币币种）实时复算，揭示不同付款周期的真实首付与月均分布。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '原创研究', url: '/research/' }, { name: '月付vs年付实证', url: '/research/monthly-pricing-audit/' }]}
+  canonicalPath="/research/monthly-pricing-audit/"
+  badge="研究四 · 实时复算"
+  evidenceId="EV-SRC-BRAND-V411"
+  jsonLd={[buildDatasetLd({ name: '真实月付 vs 年付折算月均差异实证研究', description: '有效人民币报价分支各周期中位数统计', url: '/research/monthly-pricing-audit/', dateModified: '2026-12-27' })]}
+  faqs={[
+    { q: '为什么不能直接拿年付折算月均中位数和真月付中位数相除当成折扣率？', a: '因为样本构成并不一致。很多低价小流量入门套餐只开放年付而不开放单月购买，它们拉低了年付折算月均中位数，因此跨周期中位数差异并不等于同一套餐的年付折扣比例。' },
+    { q: '本研究排除了哪些报价分支？', a: '为了防止噪声扭曲分布，排除了双值冲突项、补差价行、特殊资格行、定制展示价、历史归档报价以及非人民币计价分支，仅纳入有效可核验的人民币报价。' },
+  ]}
+  relatedLinks={[
+    { label: '付款分支复杂度研究', href: '/research/billing-branches/', note: '查看 544 个套餐的多周期结构' },
+    { label: '真月付机场筛选页', href: '/prices/monthly/', note: '只展示可真实单月购买的档位' },
+    { label: '价格计算器', href: '/tools/cost/', note: '分离首付、真实月付和折算月均' },
+    { label: '消费信息披露研究', href: '/research/disclosure/', note: '核查 79 个品牌的字段完整度' },
+  ]}
+>
+  <div class="grid-4" style="margin-bottom:22px;">
+    <div class="stat-card"><div class="stat-value">¥{mMed ?? '—'}</div><div class="stat-label">真月付中位数（n={monthly.length}）</div></div>
+    <div class="stat-card"><div class="stat-value">¥{qMedAvg ?? '—'}</div><div class="stat-label">季付折算月均中位（n={quarterly.length}）</div></div>
+    <div class="stat-card"><div class="stat-value">¥{sMedAvg ?? '—'}</div><div class="stat-label">半年付折算月均中位（n={semi.length}）</div></div>
+    <div class="stat-card"><div class="stat-value">¥{aMedAvg ?? '—'}</div><div class="stat-label">年付折算月均中位（n={annual.length}）</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>付款周期</th><th>有效样本数</th><th>折算月均中位数</th><th>首次支出中位数</th><th>风险提示</th></tr></thead>
+      <tbody>
+        <tr><td><strong>月付（真月付）</strong></td><td>{monthly.length}</td><td>¥{mMed ?? '—'}/月</td><td>¥{mMed ?? '—'}</td><td>试错成本最低</td></tr>
+        <tr><td><strong>季付</strong></td><td>{quarterly.length}</td><td>¥{qMedAvg ?? '—'}/月</td><td>¥{median(quarterly.map((o) => o.amount!)) ?? '—'}</td><td>锁定约 3 个月预算</td></tr>
+        <tr><td><strong>半年付</strong></td><td>{semi.length}</td><td>¥{sMedAvg ?? '—'}/月</td><td>¥{median(semi.map((o) => o.amount!)) ?? '—'}</td><td>锁定约 6 个月预算</td></tr>
+        <tr><td><strong>年付</strong></td><td>{annual.length}</td><td>¥{aMedAvg ?? '—'}/月</td><td>¥{aMedInitial ?? '—'}</td><td>首付最高，需核实退款条款</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>样本清洗规则与复算边界</h2>
+    <p>很多行业价格盘点之所以容易得出误导结论，是因为把不同币种、历史失效价格、补差价升级行以及存在资料矛盾的套餐全部塞进了同一个平均值里。为了保证数据口径干净，本研究直接从当前已授权导入的 716 个报价分支出发，在页面构建时按确定性代码实时过滤并重新计算中位数。</p>
+    <p>过滤规则严格剔除了六类不可混算样本：第一，存在双值冲突等待核实的记录（例如资料冲突标注页中的矛盾档位）；第二，仅用于差价补齐的过渡行；第三，限定特定资格的免费或特殊领取行；第四，定制询价或占位展示价；第五，明确标明仅作历史存档的失效报价；第六，美元等非人民币计价分支（避免未经实时汇率口径确认的跨币种混算）。之所以选用中位数而非算术平均数，是因为少量高端超大流量定制套餐会显著拉高均值，中位数更能反映普通消费者遇到的典型价位。</p>
+
+    <h2>核心发现：低月均往往伴随着高首付与结构错位</h2>
+    <p>从上方实时复算结果可以看到一个非常清晰的消费结构特征：<strong>随着付款周期从月付拉长到季付、半年付乃至年付，“折算月均中位数”逐步走低，但消费者在下单那一刻必须承担的“首次现金支出中位数”却跳升了数倍。</strong>这正是“看起来很便宜，实际试错代价很高”的数学来源。</p>
+    <p>更值得警惕的是“档位结构错位”效应。根据本站另一项实证统计<a href="/research/billing-branches/">付款分支复杂度研究</a>，在 544 个含付款分支的套餐中，多达 473 个套餐仅提供一种付款单位，真正同时开放多种付款周期的只有 71 个。大量入门级小流量年付套餐根本不开放单月购买，因此年付样本池里混入了较多低流量低门槛产品，而真月付样本池则集中了主力周期套餐。换句话说，跨周期中位数差异既包含了服务商给长周期的折扣，也包含了不同套餐构成的差异，<strong>绝不能简单解读为“只要买同一个套餐的年付，就一定能省下相同比例”。</strong></p>
+
+    <h2>消费者决策含义与实操验证方法</h2>
+    <p>如果你面对一个宣传“折算每月几元”的套餐，最稳妥的做法是依次完成三步核查。第一步，先在<a href="/prices/monthly/">月付机场页</a>或对应品牌档案中确认它是否存在真实的单月购买入口；如果不能单月购买，就必须按首付总额评估风险，而不是按折算月均想象支出。第二步，使用<a href="/tools/cost/">价格计算器</a>把首次支出、真实月付、折算月均与续费金额分开列出，同时核对续费时优惠码是否失效。第三步，参考<a href="/research/disclosure/">消费信息披露完整度研究</a>检查退款规则、设备限制和在线 IP 上限是否写明，信息越透明的长期档位越便于评估。</p>
+
+    <h2>研究局限与后续复算计划</h2>
+    <p>本研究属于单期横截面基线复算，仅反映截至授权资料更新日期的人民币有效报价分布，不包含连续多期的历史涨跌曲线，也不涵盖各品牌的实际晚高峰测速体验或售后响应质量。随着后续取得经过授权验证的多期价格快照，机场观察将在同品牌、同套餐、同币种、同流量口径的前提下，进一步补充“同一套餐月付与年付真实折价率”的配对分析，并继续保留原始过滤逻辑供读者公开复核。</p>
+  </article>
+</ArticleLayout>

@@ -1,0 +1,35 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="原创研究中心 - 机场观察数据研究与可复算报告"
+  h1="原创研究中心"
+  description="汇集机场观察基于79家授权品牌与560档套餐开展的独立可复算数据研究。"
+  lead="所有研究均公开样本范围、计算口径、复算脚本与方法局限；缺乏连续历史快照时绝不补造趋势图表。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '原创研究', url: '/research/' }]}
+  canonicalPath="/research/"
+  badge="原创研究"
+>
+  <div class="grid-3">
+    <a href="/research/billing-branches/" class="panel" style="text-decoration:none;">
+      <span class="badge badge-red">已完成复算</span>
+      <h2 style="font-size:20px;font-weight:900;margin:10px 0 8px;color:var(--text);">机场套餐付款分支复杂度研究</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">复算 544 个有分支套餐与 716 个报价分支：71 个套餐含 2 种及以上周期（13.05%），涉及 20 个品牌。</p>
+    </a>
+    <a href="/research/disclosure/" class="panel" style="text-decoration:none;">
+      <span class="badge badge-red">已完成复算</span>
+      <h2 style="font-size:20px;font-weight:900;margin:10px 0 8px;color:var(--text);">消费信息披露完整度研究</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">逐品牌逐套餐核验首付、续费、退款、倍率、设备限制等 12 项字段的记载状态，绝不包装为安全评分。</p>
+    </a>
+    <a href="/research/change-impact/" class="panel" style="text-decoration:none;">
+      <span class="badge badge-soft-red">待多期快照</span>
+      <h2 style="font-size:20px;font-weight:900;margin:10px 0 8px;color:var(--text);">套餐变更影响研究</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">已交付数据模型、模板与复算方法；历史趋势比例因缺乏多期快照保持待补（BLOCKED）。</p>
+    </a>
+    <a href="/research/monthly-pricing-audit/" class="panel" style="text-decoration:none;">
+      <span class="badge badge-red">实时复算</span>
+      <h2 style="font-size:20px;font-weight:900;margin:10px 0 8px;color:var(--text);">真实月付 vs 年付折算月均实证研究</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">复算有效人民币报价分支各周期的首付与月均中位数，揭示锁钱成本。</p>
+    </a>
+  </div>
+</ArticleLayout>

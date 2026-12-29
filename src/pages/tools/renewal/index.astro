@@ -1,0 +1,50 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="续费影响核对器 - 机场观察"
+  h1="续费影响核对"
+  description="输入用户身份、付款周期、公告证据与续费条件，判断是否受套餐变更影响及待确认清单。"
+  lead="严禁默认假设老用户自动享受原价，也严禁在无官方公告时断定老用户同步涨价。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '续费影响核对', url: '/tools/renewal/' },
+  ]}
+  canonicalPath="/tools/renewal/"
+  badge="续费核验"
+  jsonLd={[buildSoftwareAppLd({ name: '续费影响核对器', description: '核对老用户续费资格、优惠到期与待确认项', url: '/tools/renewal/' })]}
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="rn-id">当前身份</label><select id="rn-id" class="select"><option value="RENEWAL">即将续费用户</option><option value="ACTIVE_SUBSCRIBER">有效期内用户</option><option value="NEW_PURCHASE">首次新购用户</option><option value="UNKNOWN">尚未确认</option></select></div>
+    <div class="field"><label for="rn-ann">是否有官方续费公告</label><select id="rn-ann" class="select"><option value="no">无官方公告 / 仅页面改价</option><option value="lock">公告明确老用户原价续费</option><option value="sync">公告明确所有用户同步调整</option></select></div>
+    <div class="field"><label for="rn-coupon">此前是否使用新人优惠码</label><select id="rn-coupon" class="select"><option value="unknown">不确定</option><option value="yes">是（首购折扣）</option><option value="no">否（原价购买）</option></select></div>
+    <div class="field" style="justify-content:flex-end;"><button type="button" id="rn-run" class="btn btn-primary">生成核对结论</button></div>
+  </section>
+  <section id="rn-out" style="margin-top:20px;" aria-live="polite"></section>
+  <script>
+    const run = () => {
+      const id = (document.getElementById('rn-id') as HTMLSelectElement).value;
+      const ann = (document.getElementById('rn-ann') as HTMLSelectElement).value;
+      const coupon = (document.getElementById('rn-coupon') as HTMLSelectElement).value;
+      const el = document.getElementById('rn-out')!;
+      let conclusion = '待核验（UNKNOWN）';
+      let reason = '缺乏明确覆盖你当前身份的官方续费公告，不得预设原价保留或同步涨价。';
+      if (ann === 'sync') {
+        conclusion = '已确认受影响';
+        reason = '官方公告明确覆盖全量用户，请在生效时间前核对续费订单最终应付金额。';
+      } else if (ann === 'lock' && (id === 'RENEWAL' || id === 'ACTIVE_SUBSCRIBER')) {
+        conclusion = '公告声明保留原价（仍需确认触发条件）';
+        reason = '请核对是否要求“断期前续费”“不更换套餐等级”或“不使用其他优惠码”。';
+      } else if (id === 'NEW_PURCHASE') {
+        conclusion = '适用当前新购结算规则';
+        reason = '新购订单以实时收银台金额、周期与折扣排除条款为准。';
+      }
+      const couponNote = coupon === 'yes' ? '新人优惠码通常仅限首单，续费实付可能高于首购价。' : coupon === 'no' ? '未叠加首购码，可减少优惠到期误判。' : '建议核对历史账单是否曾使用一次性折扣码。';
+      el.innerHTML = `<div class="panel" style="border-left:4px solid var(--primary);"><h2 style="margin:0 0 8px;font-size:20px;">核对结论：${conclusion}</h2><p style="margin:0 0 8px;">${reason}</p><p style="margin:0;color:var(--muted);font-size:14px;">优惠码提示：${couponNote}</p></div>`;
+    };
+    document.getElementById('rn-run')?.addEventListener('click', run);
+    run();
+  </script>
+</ArticleLayout>

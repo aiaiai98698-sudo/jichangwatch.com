@@ -1,0 +1,22 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { SITE } from '@lib/data';
+---
+<ArticleLayout
+  title="关于机场观察 - 独立行业观察与套餐变化研究平台"
+  h1="关于机场观察"
+  description="机场观察（JichangWatch，jichangwatch.com）独立定位、编辑立场、品牌识别与同名站点区分声明。"
+  lead="机场观察（JichangWatch）是面向全球中文用户的独立机场行业观察与消费决策平台，核心聚焦套餐变更、续费政策、证据核验与用户影响分析。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '关于本站', url: '/about/' }]}
+  canonicalPath="/about/"
+  badge="独立站点声明"
+>
+  <article class="prose">
+    <h2>独立标识与同名区分说明</h2>
+    <p>本站唯一正式域名为 <strong>{SITE.domain}</strong>，中文品牌名称为“{SITE.brandNameZh}”，英文品牌名称为“{SITE.brandNameEn}”，使用原创红色几何光圈 Logo 与独立红白黑编辑媒体视觉体系。本轮公开检索发现存在其他网站（例如 itheo.top）同样使用“机场观察”名称。<strong>本站与其他任何同名网站不存在隶属、合作、授权或正文复用关系。</strong></p>
+    <h2>本站聚焦什么？</h2>
+    <p>与侧重实时测速仪表盘、纯价格列表或双品牌横向 VS 的站点不同，机场观察重点建设三层事实版本模型、品牌事件时间线、适用用户影响判断以及可复算的研究报告，回答核心问题：<strong>套餐改了，影响谁？</strong></p>
+    <h2>联系方式</h2>
+    <p>站长 Telegram：<a href={SITE.contactTelegramUrl} target="_blank" rel="noopener noreferrer">{SITE.contactTelegram}</a>（仅用于机场观察内容纠错、授权资料补充与商务联络）。</p>
+  </article>
+</ArticleLayout>

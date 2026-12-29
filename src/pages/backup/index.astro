@@ -1,0 +1,88 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, formatPrice } from '@lib/data';
+
+const brandMap = Object.fromEntries(BRANDS.map((b) => [b.brandId, b]));
+const oneTimePacks = PLANS.filter((p) => p.isOneTime && !p.isConflict && !brandMap[p.brandId]?.historicalOnly && p.lowestInitialAmount !== null);
+const conflictPacks = PLANS.filter((p) => p.isOneTime && p.isConflict);
+---
+<ArticleLayout
+  title="备用机场 - 一次性不限时流量包与低年付筛选 | 机场观察"
+  h1="备用机场"
+  description="汇总一次性按次扣减流量包并单列存在额度冲突的条目，帮助低频出差与主力防失联用户核对规则。"
+  lead="备用机场应优先关注流量是否按总量扣减、有无到期回收条款及首次预付金额。一次性总量包与周期订阅套餐必须分表比较。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '备用机场', url: '/backup/' }]}
+  canonicalPath="/backup/"
+  badge="备用方案"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    { q: '备用机场为什么更推荐一次性不限时流量包？', a: '因为备用通道平日极少消耗流量，周期订阅每月底自动清零会导致大量浪费；一次性总量包用多少扣多少，长期看弹性更高。' },
+    { q: '标称“不限时”的备用包真的永远不会过期吗？', a: '不一定。部分服务商仍设有最长绝对有效期（如一年）或长期不登录回收条款，下单前必须阅读最新说明并定期核查账户状态。' },
+  ]}
+  relatedLinks={[
+    { label: '不限时流量包细分页', href: '/prices/traffic-packs/', note: '查看按量计费选购分析' },
+    { label: '流量倍率计算器', href: '/tools/traffic/', note: '防止高倍率静默吃光备用额度' },
+    { label: '月付机场筛选', href: '/prices/monthly/', note: '高频主力方案独立选型入口' },
+  ]}
+>
+  <h2 style="font-size:20px;font-weight:900;">已确认基线的一次性流量包（共 {oneTimePacks.length} 档）</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>品牌</th><th>套餐名称</th><th>一次性列示价</th><th>流量额度</th><th>提示</th></tr></thead>
+      <tbody>
+        {oneTimePacks.map((p) => {
+          const b = brandMap[p.brandId];
+          return (
+            <tr>
+              <td>{b ? <a href={b.canonicalPath} style="font-weight:700;color:var(--primary-dark);">{b.name}</a> : p.brandId}</td>
+              <td>{p.rawName}</td>
+              <td><strong>{formatPrice(p.lowestInitialAmount, p.lowestInitialCurrency || 'CNY')}/次</strong></td>
+              <td>{p.quotaText}</td>
+              <td style="font-size:13px;color:var(--muted);">实测未执行，购买前核对有效期</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  {conflictPacks.length > 0 && (
+    <div style="margin-top:24px;">
+      <h2 style="font-size:20px;font-weight:900;">暂停确定排序的冲突条目（{conflictPacks.length} 档）</h2>
+      <div class="callout-soft">
+        以下一次性流量包在原始资料中存在卡片与详情数值冲突（如环球梯 JC-030-P11：650GB vs 1000GB），核实前不参与单 GB 成本比较。
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>套餐ID</th><th>品牌</th><th>名称</th><th>原始价格</th><th>原始额度冲突</th></tr></thead>
+          <tbody>
+            {conflictPacks.map((p) => (
+              <tr>
+                <td style="font-family:var(--font-mono);font-size:12px;">{p.planId}</td>
+                <td>{brandMap[p.brandId]?.name ?? p.brandId}</td>
+                <td>{p.rawName}</td>
+                <td>{p.pricePeriodText}</td>
+                <td>{p.quotaText}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )}
+  <div class="callout" style="margin-top:18px;">
+    <strong>备用方案选购提醒：</strong>“不限时”并不总是字面意义上的永久可用，购买前请确认是否存在 365 天有效期或长期不活跃回收条款，并避免将备用预付额度等同于无限期储蓄。
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>搭建主力与备用双轨方案的三条实战原则</h2>
+    <p>很多用户直到主力机场突发维护、域名切换或流量耗尽的那一刻，才急忙在搜索引擎里找临时替代，结果既容易慌乱多花钱，又容易误入高仿镜像站。更稳健的做法是在平日一切正常时，就按三条原则备好独立通道：第一是<strong>主体与域名独立</strong>，备用服务商不要与主力来自同一品牌或共用同一套面板入口，防止上游故障一锅端；第二是<strong>默认锁定 1 倍低倍率节点</strong>，由于按次总量包按累计字节永久扣减，务必在客户端里把备用分组固定在低倍率常用地区，杜绝自动测速误切 3x/5x 专线偷光备用池；第三是<strong>小额分散验证</strong>，初次购买备用包同样应先控制单笔金额，并在手机与电脑端各导入一次确认可用后再长期搁置。</p>
+    <p>同时请把备用流量与高频娱乐任务彻底隔离：不要用按量备用包下载大型系统更新包、拉取开发容器镜像或挂在软路由上跑全家视频流。每隔一两个季度抽空打开备用客户端手动更新一次订阅并核对剩余流量截图，就能确保关键时刻一秒切过去就能稳定应急。</p>
+
+    <h2>没有“不限时包”可选时，低年付能当备用机场吗？</h2>
+    <p>除了按次总量包之外，部分用户也会考虑用入门级低价年付套餐作为备用通道（例如每月给少量基础流量、全年折算成本可控的轻量档）。两者各有适用边界：如果你预计未来一整年几乎每个月都会定期用掉几十 GB，低价轻量年付往往单 GB 成本更划算，前提是你已经核实该品牌的退款说明且能接受一次性预付风险；如果你一年下来可能只应急使用两三次、最痛恨月底配额自动清零浪费，那么条款清晰的按次一次性流量包依然是更省心的选择。</p>
+
+    <h2>备用订阅的日常巡检与安全保管清单</h2>
+    <p>备用机场最大的隐蔽风险不是“贵”，而是“真要用的时候才发现早过期或客户端打不开”。建议在每次换季或主力续费前顺手做四件小事：第一，在备用客户端点一次更新订阅，确认节点列表仍能正常拉取；第二，确认官方备用公告渠道与最新域名书签依然有效；第三，检查该品牌是否在<a href="/changes/announcements/">机场动态与公告页</a>新增了冲突或历史报价警示；第四，确保备用订阅链接没有泄露给任何不明在线转换工具。做到这四点，你的防失联预案才算真正落地可用。</p>
+  </article>
+</ArticleLayout>

@@ -1,0 +1,110 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { formatDate, SITE } from '@lib/data';
+import { buildBreadcrumbLd, buildArticleLd, buildFaqLd, type BreadcrumbItem } from '@lib/seo/schema';
+import FaqList from '@components/article/FaqList.astro';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  h1: string;
+  description: string;
+  lead: string;
+  breadcrumbs: BreadcrumbItem[];
+  canonicalPath?: string;
+  badge?: string;
+  dateModified?: string;
+  evidenceId?: string;
+  faqs?: FaqItem[];
+  relatedLinks?: Array<{ label: string; href: string; note?: string }>;
+  jsonLd?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  h1,
+  description,
+  lead,
+  breadcrumbs,
+  canonicalPath = Astro.url.pathname,
+  badge,
+  dateModified = SITE.baselineDate,
+  evidenceId,
+  faqs = [],
+  relatedLinks = [],
+  jsonLd = [],
+  pagefindIgnore = false,
+  noindex = false,
+} = Astro.props;
+
+const ld: Record<string, unknown>[] = [
+  buildBreadcrumbLd(breadcrumbs),
+  buildArticleLd({ title: h1, description, url: canonicalPath, dateModified: formatDate(dateModified) }),
+  ...jsonLd,
+];
+if (faqs.length > 0) {
+  ld.push(buildFaqLd(faqs));
+}
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  dateModified={dateModified}
+  ogType="article"
+  jsonLd={ld}
+  pagefindIgnore={pagefindIgnore}
+  noindex={noindex}
+>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="面包屑导航" data-pagefind-ignore="all">
+      {breadcrumbs.map((bc, idx) => (
+        <>
+          {idx > 0 && <span aria-hidden="true">/</span>}
+          {idx === breadcrumbs.length - 1 ? (
+            <span aria-current="page" style="color:var(--text);font-weight:700;">{bc.name}</span>
+          ) : (
+            <a href={bc.url}>{bc.name}</a>
+          )}
+        </>
+      ))}
+    </nav>
+
+    <header class="page-header">
+      {badge && <span class="badge badge-red">{badge}</span>}
+      <h1 data-pagefind-meta="title" data-pagefind-weight="10">{h1}</h1>
+      <p class="page-lead" data-pagefind-weight="5">{lead}</p>
+      <div class="page-meta-row">
+        <span>资料更新：{formatDate(dateModified)}</span>
+        {evidenceId && <span>依据编号：{evidenceId}</span>}
+        <span>站点：{SITE.domain}</span>
+      </div>
+    </header>
+
+    <slot />
+
+    {faqs.length > 0 && <FaqList items={faqs} />}
+
+    {relatedLinks.length > 0 && (
+      <section style="margin-top:36px;" data-pagefind-ignore="all">
+        <h2 style="font-size:20px;font-weight:900;border-bottom:2px solid var(--text);padding-bottom:6px;margin-bottom:14px;">
+          相关入口与下一步
+        </h2>
+        <div class="grid-3">
+          {relatedLinks.map((lnk) => (
+            <a href={lnk.href} class="panel" style="text-decoration:none;display:block;padding:14px 16px;">
+              <strong style="display:block;color:var(--primary-dark);font-size:15px;">{lnk.label} →</strong>
+              {lnk.note && <span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">{lnk.note}</span>}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { SITE } from '@lib/data';
+---
+<ArticleLayout
+  title="联系与纠错 - 机场观察"
+  h1="联系与纠错"
+  description="向机场观察提交套餐变动线索、数据冲突证据、更正请求或合作沟通。"
+  lead="发现品牌档案字段与实际结算页不一致、优惠码已过期或新公告发布时，欢迎提交脱敏后的证据信息。请在提交前遮挡私人订阅、邮箱与账单敏感信息。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '联系与纠错', url: '/contact/' }]}
+  canonicalPath="/contact/"
+  badge="纠错反馈"
+>
+  <article class="prose">
+    <h2>官方联系渠道</h2>
+    <p>站长 Telegram：<a href={SITE.contactTelegramUrl} target="_blank" rel="noopener noreferrer">{SITE.contactTelegram}</a></p>
+    <h2>高效纠错建议附带以下信息</h2>
+    <ul>
+      <li>涉及的品牌名称与套餐 ID（如 JC-030-P11）。</li>
+      <li>原始值与你观察到的新值（注明币种、账期、口径与适用用户身份）。</li>
+      <li>观察日期（YYYY-MM-DD）及脱敏后的官方公告或结算页说明。</li>
+      <li>若涉及自身订单，请务必遮挡个人订阅链接、账号密钥与支付尾号。</li>
+    </ul>
+  </article>
+</ArticleLayout>

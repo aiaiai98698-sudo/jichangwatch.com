@@ -1,0 +1,97 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BILLING_RESEARCH } from '@lib/data';
+import { buildDatasetLd } from '@lib/seo/schema';
+import { Content as DeepBody } from '../../../content/topics-deep/billing-branches.md';
+
+const s = BILLING_RESEARCH.sampleSummary;
+const dist = BILLING_RESEARCH.distribution;
+const maxCount = Math.max(...dist.map((d) => d.planCount));
+---
+<ArticleLayout
+  title="机场套餐付款分支复杂度研究 - 机场观察"
+  h1={BILLING_RESEARCH.title}
+  description="基于 V4.1.1 授权数据库复算：544 个存在付款分支的套餐中，71 个（13.05%）拥有 2 种及以上不同付款周期，涉及 20 个品牌。"
+  lead="按套餐 ID 聚合去重后的付款周期标签，揭示多周期报价分布及消费核对要点。研究结论严禁解读为品牌优劣、涨价趋势或市场占比。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '原创研究', url: '/research/' },
+    { name: '付款分支复杂度', url: '/research/billing-branches/' },
+  ]}
+  canonicalPath="/research/billing-branches/"
+  badge="研究一 · 可复算"
+  dateModified={BILLING_RESEARCH.asOfDate}
+  evidenceId={BILLING_RESEARCH.evidenceId}
+  jsonLd={[buildDatasetLd({ name: BILLING_RESEARCH.title, description: '544个有分支套餐的付款周期数量分布数据', url: '/research/billing-branches/', dateModified: BILLING_RESEARCH.asOfDate })]}
+>
+  <div class="grid-4" style="margin-bottom:22px;">
+    <div class="stat-card"><div class="stat-value">{s.plansWithBranches}</div><div class="stat-label">含分支套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{s.totalOfferBranches}</div><div class="stat-label">报价分支总数</div></div>
+    <div class="stat-card"><div class="stat-value">{s.multiPeriodPlanCount}（{s.multiPeriodSharePct}%）</div><div class="stat-label">2种及以上周期套餐</div></div>
+    <div class="stat-card"><div class="stat-value">{s.multiPeriodBrandCount}</div><div class="stat-label">涉及品牌数</div></div>
+  </div>
+
+  <div class="callout">
+    <strong>与策划基线差异说明：</strong>策划文档曾提及 “{s.planningBaselineDelta.planningRawRows} 条原始套餐记录”。经对实际交付文件 V4.1.1 复算，第 05A 区与第 13 区均为 <strong>{s.planningBaselineDelta.actualV411PlanRows}</strong> 条去重套餐 ID（差异 {s.planningBaselineDelta.difference} 条）。{s.planningBaselineDelta.explanation}
+  </div>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:26px;">不同付款单位数量分布（SVG 实测图表）</h2>
+  <div class="panel" style="overflow-x:auto;">
+    <svg viewBox="0 0 640 240" width="640" height="240" role="img" aria-label="不同付款周期数量套餐分布柱状图" style="max-width:100%;height:auto;">
+      {dist.map((d, i) => {
+        const x = 56 + i * 94;
+        const barH = Math.max(4, Math.round((d.planCount / maxCount) * 150));
+        const y = 185 - barH;
+        return (
+          <g>
+            <rect x={x} y={y} width="54" height={barH} fill={d.distinctPeriods === 1 ? '#2B2825' : '#D71912'} rx="2" />
+            <text x={x + 27} y={y - 6} text-anchor="middle" font-size="12" font-weight="700" fill="#0B0B0B">{d.planCount}</text>
+            <text x={x + 27} y="206" text-anchor="middle" font-size="12" fill="#5C5752">{d.distinctPeriods} 种周期</text>
+            <text x={x + 27} y="224" text-anchor="middle" font-size="11" fill="#5C5752">{d.sharePct}%</text>
+          </g>
+        );
+      })}
+      <line x1="36" y1="185" x2="620" y2="185" stroke="#0B0B0B" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>不同付款单位数</th><th>套餐数量</th><th>占 544 个有分支套餐比例</th></tr></thead>
+      <tbody>
+        {dist.map((d) => (
+          <tr><td>{d.distinctPeriods} 种</td><td><strong>{d.planCount}</strong></td><td>{d.sharePct}%</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:24px;">16 个未拆分分支套餐构成</h2>
+  <p>双值冲突行：{BILLING_RESEARCH.zeroBranchBreakdown.dualValueConflicts} 条；资格资料免费行：{BILLING_RESEARCH.zeroBranchBreakdown.eligibilityFree} 条；补差价行：{BILLING_RESEARCH.zeroBranchBreakdown.priceDiffTopup} 条。</p>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:24px;">涉及多周期套餐的 20 个品牌</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>品牌ID</th><th>品牌名称</th><th>多周期套餐数</th><th>单套餐最多周期数</th></tr></thead>
+      <tbody>
+        {BILLING_RESEARCH.multiPeriodBrands.map((mb) => (
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:12px;">{mb.brandId}</td>
+            <td>{mb.brandName}</td>
+            <td>{mb.multiPeriodPlanCount}</td>
+            <td>{mb.maxDistinctPeriods} 种</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:24px;">研究局限说明</h2>
+  <ul>
+    {BILLING_RESEARCH.limitations.map((l) => <li>{l}</li>)}
+  </ul>
+
+  <article class="prose" style="margin-top:24px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

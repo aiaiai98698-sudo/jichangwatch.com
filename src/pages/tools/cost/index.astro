@@ -1,0 +1,61 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="机场价格与付款周期计算器 - 机场观察"
+  h1="价格计算器"
+  description="区分首次实际支出、真实月付与折算月均，避免把不支持月付的年付套餐误看作真月付。"
+  lead="示例：年付 96 元且无单月购买分支时，首付 96 元、折算月均 8.00 元，真实月付不可选且不得进入真实月付榜。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '价格计算器', url: '/tools/cost/' },
+  ]}
+  canonicalPath="/tools/cost/"
+  badge="价格口径工具"
+  jsonLd={[buildSoftwareAppLd({ name: '机场价格计算器', description: '计算首付、真实月付、折算月均与续费金额', url: '/tools/cost/' })]}
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="cost-amt">首次应付金额（元）</label><input id="cost-amt" type="number" step="0.01" class="input" value="96" /></div>
+    <div class="field"><label for="cost-months">包含月数</label><input id="cost-months" type="number" step="1" min="1" class="input" value="12" /></div>
+    <div class="field"><label for="cost-monthly-ok">是否有真实单月购买分支</label><select id="cost-monthly-ok" class="select"><option value="no">否（仅年/季/半年付）</option><option value="yes">是（可单独按月买）</option></select></div>
+    <div class="field"><label for="cost-monthly-price">真实月付价格（元，可选）</label><input id="cost-monthly-price" type="number" step="0.01" class="input" placeholder="如 15" /></div>
+  </section>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <button type="button" id="cost-run" class="btn btn-primary">计算</button>
+    <button type="button" id="cost-preset-b" class="btn btn-soft">示例：光速云轻量B版（99元/年）</button>
+  </div>
+  <section id="cost-out" style="margin-top:20px;" aria-live="polite"></section>
+  <script>
+    const run = () => {
+      const amt = parseFloat((document.getElementById('cost-amt') as HTMLInputElement).value);
+      const months = Math.max(1, parseFloat((document.getElementById('cost-months') as HTMLInputElement).value) || 1);
+      const ok = (document.getElementById('cost-monthly-ok') as HTMLSelectElement).value === 'yes';
+      const mpRaw = (document.getElementById('cost-monthly-price') as HTMLInputElement).value;
+      const mp = mpRaw ? parseFloat(mpRaw) : null;
+      const el = document.getElementById('cost-out')!;
+      if (Number.isNaN(amt) || amt < 0) {
+        el.innerHTML = '<div class="callout-soft">请输入有效的非负金额。</div>';
+        return;
+      }
+      const avg = (amt / months).toFixed(2);
+      const eligible = ok && mp !== null && !Number.isNaN(mp);
+      el.innerHTML = `
+        <div class="grid-3">
+          <div class="stat-card"><div class="stat-value">¥${amt.toFixed(2)}</div><div class="stat-label">首次实际支出</div></div>
+          <div class="stat-card"><div class="stat-value">¥${avg}</div><div class="stat-label">折算月均（非真月付）</div></div>
+          <div class="stat-card"><div class="stat-value">${eligible ? `¥${mp!.toFixed(2)}` : '不可选'}</div><div class="stat-label">${eligible ? '真实月付（可入月付榜）' : '无单月分支（不入月付榜）'}</div></div>
+        </div>`;
+    };
+    document.getElementById('cost-run')?.addEventListener('click', run);
+    document.getElementById('cost-preset-b')?.addEventListener('click', () => {
+      (document.getElementById('cost-amt') as HTMLInputElement).value = '99';
+      (document.getElementById('cost-months') as HTMLInputElement).value = '12';
+      (document.getElementById('cost-monthly-ok') as HTMLSelectElement).value = 'no';
+      (document.getElementById('cost-monthly-price') as HTMLInputElement).value = '';
+      run();
+    });
+    run();
+  </script>
+</ArticleLayout>

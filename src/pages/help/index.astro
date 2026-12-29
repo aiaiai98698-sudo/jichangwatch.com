@@ -1,0 +1,28 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+const entries = [
+  { label: '订阅失败', href: '/help/subscription/', note: 'YAML/JSON 解析报错、TLS 时间偏差与网络拦截排查' },
+  { label: '节点超时', href: '/help/timeout/', note: '全部红灯超时、DNS 污染、TUN 冲突与配额核对' },
+  { label: '官网打不开', href: '/help/website/', note: '区分域名更换与停运传言，防范仿冒镜像站' },
+  { label: '流量异常', href: '/help/traffic/', note: '倍率扣减、后台共享与重置周期错位检查' },
+  { label: '状态恢复核对', href: '/help/recovery/', note: '服务恢复后如何确认余额、节点与规则完整性' },
+];
+---
+<ArticleLayout
+  title="故障排查中心 - 订阅、节点、官网与流量异常自查 | 机场观察"
+  h1="故障排查中心"
+  description="针对机场使用中常见的订阅失败、节点超时、官网打不开、流量异常与恢复核对提供分层排查指引。"
+  lead="先排查本地环境、系统时间与账单倍率，再结合多来源证据判断是否属于服务商侧异常。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }]}
+  canonicalPath="/help/"
+  badge="故障排查"
+>
+  <div class="grid-2">
+    {entries.map((e) => (
+      <a href={e.href} class="panel" style="text-decoration:none;">
+        <strong style="font-size:18px;color:var(--primary-dark);">{e.label} →</strong>
+        <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">{e.note}</span>
+      </a>
+    ))}
+  </div>
+</ArticleLayout>

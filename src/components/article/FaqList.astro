@@ -1,0 +1,26 @@
+---
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+}
+const { items, heading = '常见问题核验' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq-section" style="margin-top:34px;">
+    <h2 style="font-size:22px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:6px;margin-bottom:16px;">
+      {heading}
+    </h2>
+    <div class={`faq-grid ${items.length === 1 ? 'faq-grid-single' : ''}`}>
+      {items.map((item) => (
+        <article class="faq-card">
+          <h3 data-faq-question="true">{item.q}</h3>
+          <p>{item.a}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

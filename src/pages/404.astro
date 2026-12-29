@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="页面未找到 - 机场观察"
+  description="请求的页面不存在或已迁移。"
+  canonicalPath="/404.html"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <div class="container" style="padding:56px 24px 72px;text-align:center;">
+    <span class="badge badge-red">404 · 页面未找到</span>
+    <h1 style="font-size:clamp(32px,5vw,56px);font-weight:900;margin:14px 0 10px;">未找到你访问的页面</h1>
+    <p style="color:var(--muted);max-width:520px;margin:0 auto 24px;">
+      该地址可能已更名、不存在，或尚在核验队列中。你可以返回首页，或直接使用变更查询与站内搜索。
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">返回机场观察首页</a>
+      <a href="/tools/change-check/" class="btn btn-outline">打开变更查询</a>
+      <a href="/search/" class="btn btn-outline">站内搜索</a>
+    </div>
+  </div>
+</BaseLayout>

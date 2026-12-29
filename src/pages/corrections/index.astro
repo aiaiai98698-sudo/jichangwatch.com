@@ -1,0 +1,16 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="更正记录 - 机场观察"
+  h1="更正记录"
+  description="区分本站录入错误更正与真实市场变化，保留所有修订轨迹。"
+  lead="依据版本差异引擎规范，本站自身的录入修正（CORRECTION）绝不计入真实市场涨跌统计。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '更正记录', url: '/corrections/' }]}
+  canonicalPath="/corrections/"
+  badge="修订存档"
+>
+  <div class="callout">
+    当前暂无已发布后发生的录入错误更正（基线首次建档日：2026-12-27；工程落成日：2026-12-29）。关于与策划文档“574 条原始记录”的口径差异（实为 V4.1.1 主源 560 个唯一套餐 ID），已在 <a href="/research/billing-branches/">付款分支复杂度研究</a> 中完整披露。
+  </div>
+</ArticleLayout>

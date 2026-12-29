@@ -1,0 +1,28 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/vpn-vs-airport.md';
+---
+<ArticleLayout
+  title="VPN 与机场有什么区别？计费、协议与适用场景对比 | 机场观察"
+  h1="VPN 与机场区别"
+  description="客观对比商业 VPN 与机场代理服务在计费方式、协议生态、多设备限制与合规隐私边界上的差异。"
+  lead="两者都能改变网络出口路径，但计费结构、分流粒度与客户端维护模式存在明显差异。按真实需求选择，而非迷信单一名称。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '技术知识', url: '/knowledge/' }, { name: 'VPN与机场区别', url: '/knowledge/vpn-vs-airport/' }]}
+  canonicalPath="/knowledge/vpn-vs-airport/"
+  badge="技术知识"
+>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>对比维度</th><th>常见商业 VPN</th><th>机场代理订阅服务</th></tr></thead>
+      <tbody>
+        <tr><td><strong>计费模式</strong></td><td>多按时长与同时在线设备数计费，通常不限流量</td><td>多按周期流量包或一次性总量包计费，常见节点倍率差异</td></tr>
+        <tr><td><strong>客户端生态</strong></td><td>多提供自有封装客户端，开箱即用</td><td>普遍兼容 Clash/Mihomo、sing-box、Shadowrocket 等开源/通用客户端</td></tr>
+        <tr><td><strong>分流能力</strong></td><td>以全局隧道或简单应用分流为主</td><td>支持细粒度规则分流与多地区策略组自动切换</td></tr>
+        <tr><td><strong>规则核验重点</strong></td><td>退款窗口、长期续费自动扣款与司法管辖区</td><td>周期分支、重置规则、流量倍率、老用户续费与资料冲突</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <article class="prose" style="margin-top:24px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

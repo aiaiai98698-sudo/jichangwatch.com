@@ -1,0 +1,111 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, CLIENTS, EVENTS, NAV } from '@lib/data';
+---
+<ArticleLayout
+  title="HTML 网站地图 - 机场观察全站页面索引"
+  h1="HTML 网站地图"
+  description="按模块汇总机场观察全部 24 个核心专题、9 个工具、3 项研究、79 家品牌档案、28 款客户端与治理页面。"
+  lead="完整浏览站内全部公开页面结构，便于快速定位任意品牌、工具或技术专题。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: 'HTML网站地图', url: '/sitemap/' }]}
+  canonicalPath="/sitemap/"
+  badge="全站索引"
+  pagefindIgnore={true}
+>
+  <div class="grid-3" style="margin-bottom:26px;">
+    {NAV.groups.map((g) => (
+      <section class="panel">
+        <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:4px;">{g.label}</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14px;">
+          {g.items.map((it) => <li><a href={it.href}>{it.name}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="grid-3" style="margin-bottom:26px;">
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;">观察工具与研究</h2>
+      <ul style="margin:0;padding-left:18px;font-size:14px;">
+        <li><a href="/tools/">观察工具中心</a></li>
+        <li><a href="/tools/change-check/">变更查询系统</a></li>
+        <li><a href="/tools/plan-diff/">新旧套餐比较</a></li>
+        <li><a href="/tools/renewal/">续费影响核对</a></li>
+        <li><a href="/tools/cost/">价格计算器</a></li>
+        <li><a href="/tools/traffic/">流量倍率计算</a></li>
+        <li><a href="/tools/device-limit/">设备规则核对</a></li>
+        <li><a href="/tools/client-check/">客户端更新核对</a></li>
+        <li><a href="/tools/diagnosis/">网络异常自查</a></li>
+        <li><a href="/research/">原创研究中心</a></li>
+        <li><a href="/research/billing-branches/">付款分支复杂度研究</a></li>
+        <li><a href="/research/disclosure/">信息披露完整度研究</a></li>
+        <li><a href="/research/change-impact/">套餐变更影响研究</a></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;">细分专题与教程</h2>
+      <ul style="margin:0;padding-left:18px;font-size:14px;">
+        <li><a href="/watch/">品牌观察中心</a></li>
+        <li><a href="/changes/">变化追踪中心</a></li>
+        <li><a href="/recommend/stable/">稳定机场</a></li>
+        <li><a href="/recommend/value/">性价比机场</a></li>
+        <li><a href="/recommend/dedicated/">专线机场</a></li>
+        <li><a href="/recommend/established/">老牌机场</a></li>
+        <li><a href="/recommend/multi-device/">多设备机场</a></li>
+        <li><a href="/prices/budget/">便宜机场</a></li>
+        <li><a href="/prices/annual/">年付机场</a></li>
+        <li><a href="/prices/traffic-packs/">不限时机场</a></li>
+        <li><a href="/prices/high-data/">大流量机场</a></li>
+        <li><a href="/guides/how-to-verify-plan/">如何查证套餐变更</a></li>
+        <li><a href="/guides/how-to-choose/">机场选购指南</a></li>
+        <li><a href="/guides/airport-price-change-checklist/">价格变化12步核验清单</a></li>
+        <li><a href="/guides/first-time-airport-buying/">新手零踩坑五步路线图</a></li>
+        <li><a href="/guides/airport-migration-guide/">换机场平稳迁移七步指南</a></li>
+        <li><a href="/knowledge/vpn-vs-airport/">VPN与机场区别</a></li>
+        <li><a href="/knowledge/proxy-protocols/">主流代理协议对比</a></li>
+        <li><a href="/research/monthly-pricing-audit/">真实月付vs年付实证研究</a></li>
+        <li><a href="/help/">故障排查中心</a></li>
+        <li><a href="/help/website/">官网打不开</a></li>
+        <li><a href="/help/traffic/">流量异常</a></li>
+        <li><a href="/help/recovery/">状态恢复核对</a></li>
+        <li><a href="/rankings/">机场排行与核验基准</a></li>
+        <li><a href="/changes/announcements/">机场动态与公告</a></li>
+        <li><a href="/changes/price-changes/">价格变化与涨降价</a></li>
+        <li><a href="/prices/ultra-low/">一元/超低价风险核验</a></li>
+        <li><a href="/articles/">深度决策文章索引</a></li>
+        <li><a href="/articles/monthly-vs-annual/">月付机场与年付怎么选</a></li>
+        <li><a href="/articles/airport-coupon-renewal/">优惠码续费能用吗</a></li>
+        <li><a href="/articles/how-to-judge-airport-status/">打不开或超时核验指南</a></li>
+        <li><a href="/articles/multi-device-ip-limit/">设备数与在线IP限制</a></li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;">治理页面与事件</h2>
+      <ul style="margin:0;padding-left:18px;font-size:14px;">
+        <li><a href="/about/">关于本站</a></li>
+        <li><a href="/contact/">联系纠错</a></li>
+        <li><a href="/disclosure/">推广披露</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+        <li><a href="/editorial-policy/">编辑原则</a></li>
+        <li><a href="/corrections/">更正记录</a></li>
+        {EVENTS.map((e) => <li><a href={`/events/${e.slug}/`}>{e.title}</a></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-bottom:22px;">
+    <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;">全部 79 家机场品牌档案</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;">
+      {BRANDS.map((b) => <a href={b.canonicalPath}>{b.name}</a>)}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin:0 0 10px;font-size:18px;font-weight:900;">全部 28 款代理客户端档案</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;">
+      {CLIENTS.map((c) => <a href={c.canonicalPath}>{c.name}</a>)}
+    </div>
+  </section>
+</ArticleLayout>

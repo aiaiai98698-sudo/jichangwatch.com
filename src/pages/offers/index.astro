@@ -1,0 +1,77 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { getAllActivePromos, isPromoEnabled, getBrandById } from '@lib/data';
+
+const promos = getAllActivePromos();
+const showPromo = isPromoEnabled();
+---
+<ArticleLayout
+  title="机场优惠 - 授权推广组优惠码与适用条件 | 机场观察"
+  h1="机场优惠"
+  description="展示已授权推广组品牌的优惠码、排除条款与披露说明。绝不虚构限时活动，优惠资格以实时结算页为准。"
+  lead="所有优惠码均严格源自项目方授权资料。光速云优惠码 AMM 不预填折扣比例，且永久C套餐与轻量B版明确排除参与折扣。中立档案组（JC-035 至 JC-079）绝不展示推广链接或优惠码。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场优惠', url: '/offers/' }]}
+  canonicalPath="/offers/"
+  badge="优惠规则核对"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    { q: '为什么机场观察不给优惠码统一写上“全场 8 折”？', a: '因为折扣比例、周期门槛与适用档位会随商家活动动态调整。未经核实的固定折扣数值绝不预填，最终以收银台实时显示为准。' },
+    { q: '没有出现在本页的 45 家中立品牌，就没有优惠吗？', a: '本页仅展示具备授权推广资料的品牌入口。中立档案组（JC-035 至 JC-079）绝不投放推广链接与佣金优惠码，保持客观中立边界。' },
+  ]}
+  relatedLinks={[
+    { label: '优惠码续费规则深度解析', href: '/articles/airport-coupon-renewal/', note: '区分首单码、循环码与排除条款' },
+    { label: '推广披露说明', href: '/disclosure/', note: '了解商业位置与客观结论隔离机制' },
+    { label: '价格变化核验清单', href: '/guides/airport-price-change-checklist/', note: '防止把首单优惠结束误判为涨价' },
+  ]}
+>
+  {!showPromo ? (
+    <div class="callout">
+      当前构建处于关闭推广模式（PROMO_ENABLED=false），所有商业推广链接与优惠码已完全隔离隐藏。变更查询、价格计算与品牌档案等客观功能不受影响。
+    </div>
+  ) : (
+    <>
+      <div class="callout-soft">
+        <strong>商业披露：</strong>含推广链接，通过链接注册可能为本站带来佣金。优惠码适用范围、折扣比例与有效期均以商家结算页为准；过期优惠将立即移出有效活动区。
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>编号</th><th>品牌</th><th>优惠码/邀请码</th><th>适用与排除提示</th><th>授权入口</th></tr></thead>
+          <tbody>
+            {promos.map((pr) => (
+              <tr>
+                <td style="font-family:var(--font-mono);font-size:12px;">{pr.brandId}</td>
+                <td><a href={getBrandById(pr.brandId)?.canonicalPath ?? '/airports/'} style="font-weight:800;color:var(--primary-dark);">{pr.brandName}</a></td>
+                <td>{pr.promoCode ? <code style="font-weight:800;">{pr.promoCode}</code> : <span class="badge badge-muted">未提供</span>}</td>
+                <td style="font-size:13px;color:var(--text-secondary);">{pr.specialNote}</td>
+                <td>
+                  <a
+                    href={pr.promoUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="btn btn-soft"
+                    style="height:32px;padding:0 10px;font-size:12px;"
+                  >
+                    注册入口 ↗
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>使用机场优惠码避坑的四个核验动作</h2>
+    <p>优惠码最容易让人误判真实长期成本。下单前花二十秒核对四个关键点，可以省去绝大多数“续费翻车”：第一，看清它是<strong>一次性首单优惠码</strong>还是<strong>循环续费折扣码</strong>，后者通常要求按原档原周期不中断续费才能持续生效；第二，核对是否存在<strong>特价档排除条款</strong>（例如入门年付档或一次性不限时包普遍禁止叠加折扣）；第三，对比折扣后的真实应付金额与同品牌常规原价，警惕“先抬高原价再发大额券”的锚定手法；第四，截图留存结账页显示的次期续费金额，避免日后把优惠到期自然恢复原价误判为基础涨价。</p>
+    <p>机场观察严格执行推广与客观核验隔离原则：即便关闭全部推广开关（`PROMO_ENABLED=false`），全站的变更查询、品牌档案、价格计算、研究复算与历史冲突提示仍保持完全一致。</p>
+
+    <h2>如何核验优惠链接归属、参数完整与有效期</h2>
+    <p>本页收录的每一条授权推广地址均严格保留原始大小写、参数顺序与编码，绝不擅自添加隐藏跳转或私下篡改追踪参数；对于尚无明确有效期限、或者已确认过期的活动入口，本站一律从有效活动区移出，避免读者白白浪费时间试错。点击任何推广注册入口前，建议顺手核对三件事：目标站点域名与品牌档案是否一致；收银台最终显示的套餐名称、账期与实付金额是否符合预期；优惠码是否被排除在你准备下单的特惠档之外（典型如光速云永久 C 与轻量 B 明确排除使用 AMM 折扣）。</p>
+
+    <h2>为什么“中立档案组（45家）”绝不放置推广码或注册返佣链接</h2>
+    <p>在机场观察当前 79 家建档品牌中，前 34 家（JC-001 至 JC-034）具备授权推广资料，后 45 家（JC-035 至 JC-079）属纯中立观察档案。中立组绝不会为了变现擅自塞入来路不明的第三方返佣链接或伪造邀请码，也不会因为某家有佣金就掩盖其已核实的排除条款或资料冲突。无论你最终选择哪一家服务商、是否通过本站授权链接注册，都可以完整免费使用站内全部 9 个本地核验工具与 28 款官方客户端档案。</p>
+    <p>同时请记住：优惠码能降低的是当次订单的现金门槛，却无法代替服务稳定性、退款保障与条款透明度。面对任何标榜“全网最低折扣”的陌生入口，务必先回到<a href="/tools/change-check/">变更查询系统</a>核对品牌身份与是否存在未解决的双值冲突，再决定是否从小额真实月付开始验证；切勿为了凑满使用优惠码的门槛而贸然拉长付款周期至一年或数年，更不要在不明渠道购买所谓“内部共享低价激活码”，以免触发账号封停与资金损失。</p>
+  </article>
+</ArticleLayout>

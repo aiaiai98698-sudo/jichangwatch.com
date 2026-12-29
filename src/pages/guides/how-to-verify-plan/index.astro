@@ -1,0 +1,26 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/how-to-verify-plan.md';
+---
+<ArticleLayout
+  title="如何快速查证套餐是否已变更？四维证据核验思路 | 机场观察"
+  h1="如何快速查证套餐是否已变更"
+  description="从官方公告、账单记录、订阅信息与客户端提示四个维度给出可操作的机场套餐变更核验流程。"
+  lead="收到社群传言或看到首页标价变化时，不要急于下单或取消旧订阅。用下列四步在 5 分钟内完成事实核验。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '使用教程', url: '/guides/' },
+    { name: '如何快速查证套餐是否已变更', url: '/guides/how-to-verify-plan/' },
+  ]}
+  canonicalPath="/guides/how-to-verify-plan/"
+  badge="核验教程"
+  relatedLinks={[
+    { label: '立即打开变更查询系统', href: '/tools/change-check/', note: '查询79家品牌基线与已知冲突' },
+    { label: '新旧套餐版本比较工具', href: '/tools/plan-diff/', note: '校验口径一致性后再看涨跌' },
+    { label: '阅读 S++ 万字核心支柱', href: '/changes/plans/', note: '深入了解 23 章核验体系' },
+  ]}
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

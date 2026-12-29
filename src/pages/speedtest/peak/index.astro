@@ -1,0 +1,20 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/speedtest-peak.md';
+---
+<ArticleLayout
+  title="晚高峰测速 - 高峰与非高峰分组对照规范 | 机场观察"
+  h1="晚高峰测速"
+  description="解释晚高峰（20:00–23:00）跨境链路拥堵机理及分组对照测速规范。当前未执行外部实测，拒绝虚构晚高峰图表。"
+  lead="白天非高峰速度不能代表晚间使用体验。真正的晚高峰对比必须固定相同地区、运营商、客户端、节点与测试目标。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场测速', url: '/speedtest/' }, { name: '晚高峰测速', url: '/speedtest/peak/' }]}
+  canonicalPath="/speedtest/peak/"
+  badge="使用与核验"
+>
+  <div class="callout">
+    <strong>诚实边界：</strong>当前无获授权的晚高峰连续采样数据，不展示任何虚构延迟曲线或排名榜单。
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

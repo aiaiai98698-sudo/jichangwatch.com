@@ -1,0 +1,26 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { CLIENTS } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/clients-change.md';
+---
+<ArticleLayout
+  title="客户端更新 - 代理内核迁移与订阅格式兼容变化 | 机场观察"
+  h1="客户端更新"
+  description="追踪 Clash/Mihomo、sing-box 与多平台客户端的维护状态、内核差异及对机场订阅兼容的影响。"
+  lead="机场升级订阅协议或淘汰旧版内核格式时，滞留在旧版客户端上的用户往往最先遇到订阅解析报错或连接失败。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '客户端更新', url: '/changes/clients/' }]}
+  canonicalPath="/changes/clients/"
+  badge="变化追踪"
+  evidenceId="EV-SRC-CLIENTS-V41"
+  relatedLinks={[
+    { label: '28款客户端完整档案', href: '/clients/', note: '查看官方维护仓库与兼容说明' },
+    { label: '客户端更新核对工具', href: '/tools/client-check/', note: '按操作系统筛选客户端' },
+  ]}
+>
+  <div class="callout">
+    当前已收录 <strong>{CLIENTS.length}</strong> 款代理客户端档案（核对日期 2026-12-09）。具体安装包签名、发行版与授权条件请在安装前复核官方仓库。
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

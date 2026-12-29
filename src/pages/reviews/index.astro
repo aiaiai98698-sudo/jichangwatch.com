@@ -1,0 +1,42 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, CONFLICTS } from '@lib/data';
+
+const items = BRANDS.map((b) => ({
+  ...b,
+  planCount: PLANS.filter((p) => p.brandId === b.brandId).length,
+  conflictCount: CONFLICTS.filter((c) => c.brandId === b.brandId).length,
+}));
+---
+<ArticleLayout
+  title="机场评测 - 79家品牌观察档案与核验状态 | 机场观察"
+  h1="机场评测"
+  description="浏览79家机场品牌的独立观察档案、套餐基线、核验冲突与未实测边界。"
+  lead="本站评测体系将“品牌档案核验”与“独立网络实测”严格分开。在未具备授权测速环境前，所有性能字段统一如实标注为未测试。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场评测', url: '/reviews/' }]}
+  canonicalPath="/reviews/"
+  badge="品牌与选购"
+  evidenceId="EV-SRC-BRAND-V411"
+>
+  <div class="callout">
+    <strong>阅读提示：</strong>下列档案全部基于 2026-12-27 授权资料基线整理。含有“资料冲突”标签的品牌（如极连云、环球梯、二猫云）在冲突消除前暂停确定排序。
+  </div>
+
+  <div class="grid-3" style="margin-top:18px;">
+    {items.map((b) => (
+      <article class="panel" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <a href={b.canonicalPath} style="font-size:18px;font-weight:900;color:var(--text);text-decoration:none;">{b.name}</a>
+          <span class="badge badge-muted" style="font-size:11px;">{b.brandId}</span>
+        </div>
+        <p style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;">{b.researchDirection || b.summary.slice(0, 56)}</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-muted">{b.planCount} 档套餐</span>
+          <span class="badge badge-muted">实测：未测试</span>
+          {b.conflictCount > 0 && <span class="badge badge-soft-red">冲突 {b.conflictCount} 项</span>}
+          {b.historicalOnly && <span class="badge badge-soft-red">仅历史资料</span>}
+        </div>
+      </article>
+    ))}
+  </div>
+</ArticleLayout>

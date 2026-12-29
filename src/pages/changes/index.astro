@@ -1,0 +1,31 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { NAV } from '@lib/data';
+const group = NAV.groups.find((g) => g.id === 'change-tracking')!;
+---
+<ArticleLayout
+  title="变化追踪中心 - 套餐、续费、流量、设备、线路与退款追踪 | 机场观察"
+  h1="变化追踪中心"
+  description="集中访问机场套餐变更、续费规则、流量重置、设备限制、线路调整、客户端更新、退款条件与机场状态 8 大核验专题。"
+  lead="将“套餐改了”拆解为可独立取证的 8 条核验线，避免把优惠到期、折算口径差异与真实调价混为一谈。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }]}
+  canonicalPath="/changes/"
+  badge="变化追踪"
+>
+  <div class="grid-2">
+    {group.items.map((it) => (
+      <a href={it.href} class="panel" style="text-decoration:none;">
+        <strong style="font-size:18px;color:var(--primary-dark);">{it.name} →</strong>
+        <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">{it.task}</span>
+      </a>
+    ))}
+    <a href="/changes/announcements/" class="panel" style="text-decoration:none;">
+      <strong style="font-size:18px;color:var(--primary-dark);">机场动态与公告 →</strong>
+      <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">汇集全部证据化观察事件与 19 项待复核冲突</span>
+    </a>
+    <a href="/changes/price-changes/" class="panel" style="text-decoration:none;">
+      <strong style="font-size:18px;color:var(--primary-dark);">价格变化与涨降价 →</strong>
+      <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">同口径核验涨价、降价、折算陷阱与套餐停售</span>
+    </a>
+  </div>
+</ArticleLayout>

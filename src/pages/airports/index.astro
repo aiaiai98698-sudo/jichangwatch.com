@@ -1,0 +1,94 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, CONFLICTS } from '@lib/data';
+
+const brandRows = BRANDS.map((b) => ({
+  id: b.brandId,
+  name: b.name,
+  path: b.canonicalPath,
+  group: b.group,
+  historicalOnly: b.historicalOnly,
+  foundingYear: b.foundingYear || '未载',
+  planCount: PLANS.filter((p) => p.brandId === b.brandId).length,
+  conflictCount: CONFLICTS.filter((c) => c.brandId === b.brandId).length,
+  direction: b.researchDirection,
+}));
+---
+<ArticleLayout
+  title="机场导航 - 79家机场品牌完整目录检索 | 机场观察"
+  h1="机场导航"
+  description="完整收录79家机场品牌档案（推广资料组34家、中立档案组45家），支持按名称、编号与分组实时筛选。"
+  lead="严格区分 34 家已授权推广资料组与 45 家中立收录档案组；编号仅代表资料顺序，不构成推荐或性能排名。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场导航', url: '/airports/' }]}
+  canonicalPath="/airports/"
+  badge="79家完整目录"
+  evidenceId="EV-SRC-BRAND-V411"
+>
+  <section class="panel" style="margin-bottom:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+    <label for="ap-search" class="sr-only">筛选品牌</label>
+    <input id="ap-search" type="search" class="input" style="flex:1 1 240px;" placeholder="输入品牌名称或 JC 编号实时筛选..." />
+    <div style="display:flex;gap:8px;flex-wrap:wrap;" id="ap-filters">
+      <button type="button" data-g="all" class="btn btn-primary" style="height:36px;padding:0 12px;">全部 (79)</button>
+      <button type="button" data-g="promo" class="btn btn-outline" style="height:36px;padding:0 12px;">推广资料组 (34)</button>
+      <button type="button" data-g="neutral" class="btn btn-outline" style="height:36px;padding:0 12px;">中立档案组 (45)</button>
+      <button type="button" data-g="conflict" class="btn btn-outline" style="height:36px;padding:0 12px;">含冲突项</button>
+    </div>
+  </section>
+
+  <div class="table-wrap">
+    <table class="data-table" id="ap-table">
+      <thead><tr><th>编号</th><th>品牌名称</th><th>档案组别</th><th>套餐数</th><th>资料年份</th><th>研究焦点</th><th>核验状态</th></tr></thead>
+      <tbody>
+        {brandRows.map((b) => (
+          <tr data-name={`${b.name} ${b.id} ${b.direction}`.toLowerCase()} data-group={b.group} data-conflict={b.conflictCount > 0 ? '1' : '0'}>
+            <td style="font-family:var(--font-mono);font-size:12px;">{b.id}</td>
+            <td><a href={b.path} style="font-weight:800;color:var(--primary-dark);">{b.name}</a></td>
+            <td><span class={`badge ${b.group === 'promo' ? 'badge-red' : 'badge-muted'}`}>{b.group === 'promo' ? '推广资料组' : '中立档案组'}</span></td>
+            <td>{b.planCount}</td>
+            <td>{b.foundingYear}</td>
+            <td style="font-size:13px;color:var(--text-secondary);">{b.direction || '基础档案观察'}</td>
+            <td>
+              {b.conflictCount > 0 ? (
+                <span class="badge badge-soft-red">含冲突 ({b.conflictCount})</span>
+              ) : b.historicalOnly ? (
+                <span class="badge badge-soft-red">仅历史资料</span>
+              ) : (
+                <span class="badge badge-muted">基线已建档</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const searchEl = document.getElementById('ap-search') as HTMLInputElement;
+    const rows = Array.from(document.querySelectorAll('#ap-table tbody tr')) as HTMLTableRowElement[];
+    const btns = Array.from(document.querySelectorAll('#ap-filters button')) as HTMLButtonElement[];
+    let active = 'all';
+
+    function apply() {
+      const q = searchEl.value.trim().toLowerCase();
+      for (const tr of rows) {
+        const matchQ = !q || (tr.dataset.name || '').includes(q);
+        const matchG =
+          active === 'all' ||
+          (active === 'conflict' && tr.dataset.conflict === '1') ||
+          tr.dataset.group === active;
+        tr.style.display = matchQ && matchG ? '' : 'none';
+      }
+    }
+    searchEl.addEventListener('input', apply);
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        active = b.dataset.g || 'all';
+        btns.forEach((x) => {
+          x.className = x === b ? 'btn btn-primary' : 'btn btn-outline';
+          x.style.cssText = 'height:36px;padding:0 12px;';
+        });
+        apply();
+      }),
+    );
+  </script>
+</ArticleLayout>

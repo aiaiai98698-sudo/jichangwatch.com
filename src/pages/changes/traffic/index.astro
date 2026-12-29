@@ -1,0 +1,32 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { DISCLOSURE_RESEARCH } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/traffic.md';
+const resetDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'reset');
+const multDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'multiplier');
+---
+<ArticleLayout
+  title="流量重置 - 自然月、30天滚动、手动重置与结转规则 | 机场观察"
+  h1="流量重置"
+  description="梳理机场流量重置周期、流量结转限制、手动重置费与节点倍率调整对实际可用额度的影响。"
+  lead="只看“每月多少 GB”容易忽略隐性成本。重置日期计算方式、是否结转余额与节点倍率变动共同决定你的真实流量成本。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '流量重置', url: '/changes/traffic/' }]}
+  canonicalPath="/changes/traffic/"
+  badge="变化追踪"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '流量倍率计算器', href: '/tools/traffic/', note: '区分实际传输量与已计费流量' },
+    { label: '流量异常排查', href: '/help/traffic/', note: '流量消耗过快逐项核查' },
+    { label: '套餐变更万字指南', href: '/changes/plans/', note: '查看第 07—09 章流量分析' },
+  ]}
+>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">{resetDim?.statedPending ?? 0}</div><div class="stat-label">已记载重置规则（待实核）</div></div>
+    <div class="stat-card"><div class="stat-value">{resetDim?.unknown ?? 0}</div><div class="stat-label">重置规则未知套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{multDim?.statedPending ?? 0}</div><div class="stat-label">已记载倍率规则套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{multDim?.unknown ?? 0}</div><div class="stat-label">倍率未知套餐数</div></div>
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

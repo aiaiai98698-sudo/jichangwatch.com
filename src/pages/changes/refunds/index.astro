@@ -1,0 +1,25 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { DISCLOSURE_RESEARCH } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/refunds.md';
+const refundDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'refund');
+---
+<ArticleLayout
+  title="退款条件 - 按比例退款、余额退回与售后条款核验 | 机场观察"
+  h1="退款条件"
+  description="汇总行业常见退款限制、手续费扣除与工单售后核验清单，揭示未知退款条款的消费风险。"
+  lead="披露完整度研究显示，退款条款是机场行业中最常缺失透明说明的字段。购买季付、年付或大额一次性流量包前请务必截图留存。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '退款条件', url: '/changes/refunds/' }]}
+  canonicalPath="/changes/refunds/"
+  badge="变化追踪"
+  evidenceId="EV-SRC-BRAND-V411"
+>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">{refundDim?.unknown ?? 0}</div><div class="stat-label">退款条款未知套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{refundDim?.statedPending ?? 0}</div><div class="stat-label">有相关表述待实核</div></div>
+    <div class="stat-card"><div class="stat-value">{refundDim?.verified ?? 0}</div><div class="stat-label">已独立验证退费案例</div></div>
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

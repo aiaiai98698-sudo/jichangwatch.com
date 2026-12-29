@@ -1,0 +1,27 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+const articles = [
+  { href: '/articles/monthly-vs-annual/', title: '月付机场与年付机场怎么选？首付风险与折算口径对比', desc: '拆解真实月付、折算月均与锁钱风险，教你决定先试用还是年付。' },
+  { href: '/articles/airport-coupon-renewal/', title: '机场优惠码续费能用吗？首购折扣与排除条款全拆解', desc: '区分一次性首单码、循环折扣与特殊套餐排除条件。' },
+  { href: '/articles/how-to-judge-airport-status/', title: '机场突然打不开或节点超时怎么办？状态核验指南', desc: '系统排除本地网络与域名切换因素，拒绝凭单次故障误判跑路。' },
+  { href: '/articles/multi-device-ip-limit/', title: '机场限制设备数还是在线 IP 数？多设备配置避坑', desc: '拆解终端绑定、在线公网 IP 与软路由共享的真实风控口径。' },
+];
+---
+<ArticleLayout
+  title="深度专题与问答文章索引 - 机场观察"
+  h1="深度专题与决策文章"
+  description="汇集围绕月付vs年付、优惠码续费、状态核验、多设备限制与超低价风险的独立决策分析文章。"
+  lead="每篇文章聚焦一个高频自然搜索决策问题，直接给出可执行核验步骤、适用限制与对应工具入口。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '深度文章', url: '/articles/' }]}
+  canonicalPath="/articles/"
+  badge="搜索入口专题"
+>
+  <div class="grid-2">
+    {articles.map((a) => (
+      <a href={a.href} class="panel" style="text-decoration:none;">
+        <h2 style="margin:0 0 8px;font-size:19px;font-weight:900;color:var(--primary-dark);">{a.title} →</h2>
+        <p style="margin:0;font-size:14px;color:var(--text-secondary);">{a.desc}</p>
+      </a>
+    ))}
+  </div>
+</ArticleLayout>

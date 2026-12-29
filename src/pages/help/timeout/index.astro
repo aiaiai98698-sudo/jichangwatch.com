@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/help-timeout.md';
+---
+<ArticleLayout
+  title="节点超时排查 - 机场连接超时、DNS污染与TUN冲突解决 | 机场观察"
+  h1="节点超时"
+  description="按本地网络、系统时间、残留代理冲突、DNS 解析与账户配额逐项排查节点全部超时。"
+  lead="看到列表全红或全部超时，不要急着判定机场故障。按下列顺序通常能在 3 分钟内排除常见本地诱因。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }, { name: '节点超时', url: '/help/timeout/' }]}
+  canonicalPath="/help/timeout/"
+  badge="故障排查"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

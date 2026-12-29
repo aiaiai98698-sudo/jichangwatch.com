@@ -1,0 +1,22 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../content/topics-deep/methodology.md';
+---
+<ArticleLayout
+  title="核验方法 - 事实版本模型、证据分级与可比口径 | 机场观察"
+  h1="核验方法"
+  description="公开机场观察的三层实体模型、7种版本比较结论、6类来源等级与冲突隔离机制。"
+  lead="站内每一条结论、价格与冲突状态均绑定唯一证据编号。无法验证的事项诚实留空或标为待核验，绝不为了填充版面而补造数据。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '核验方法', url: '/methodology/' }]}
+  canonicalPath="/methodology/"
+  badge="方法与标准"
+  relatedLinks={[
+    { label: '编辑原则', href: '/editorial-policy/', note: '商业独立性与负面核验红线' },
+    { label: '更正记录', href: '/corrections/', note: '误录修正与真实变化分离存档' },
+    { label: '变更查询系统', href: '/tools/change-check/', note: '体验基于该模型的查询结果' },
+  ]}
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

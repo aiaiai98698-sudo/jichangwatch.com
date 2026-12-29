@@ -1,0 +1,77 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, DISCLOSURE_RESEARCH, formatPrice } from '@lib/data';
+import { Content as DeepBody } from '../../content/topics-deep/rankings.md';
+
+const discMap = Object.fromEntries(DISCLOSURE_RESEARCH.brands.map((b) => [b.brandId, b]));
+const rows = BRANDS.filter((b) => !b.historicalOnly).map((b) => {
+  const bPlans = PLANS.filter((p) => p.brandId === b.brandId);
+  const monthly = bPlans.filter((p) => p.hasTrueMonthly && p.trueMonthlyPrice !== null && !p.isConflict);
+  const conflicts = bPlans.filter((p) => p.isConflict).length;
+  return {
+    brandId: b.brandId,
+    name: b.name,
+    path: b.canonicalPath,
+    planCount: bPlans.length,
+    minMonthly: monthly.length > 0 ? Math.min(...monthly.map((p) => p.trueMonthlyPrice!)) : null,
+    conflicts,
+    coveragePct: discMap[b.brandId]?.coveragePct ?? 0,
+    group: b.group === 'promo' ? '推广资料组' : '中立档案组',
+  };
+}).sort((a, b) => b.coveragePct - a.coveragePct);
+---
+<ArticleLayout
+  title="机场排行与排行榜核验基准 - 不做虚假综合评分 | 机场观察"
+  h1="机场排行与客观筛选基准"
+  description="覆盖机场排行、机场排行榜、机场哪个好与靠谱机场核心需求：拒绝虚构综合评分与商业置顶冒充第一，改按可复算字段（字段覆盖率、冲突数、真月付最低价）客观排序。"
+  lead="市面上多数“机场排行榜”并不公开打分权重与测试样本。本站坚持透明排序：推广身份不影响排位，以下默认按字段记载覆盖率排序（绝不代表稳定性或速度第一）。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐', url: '/recommend/' }, { name: '机场排行', url: '/rankings/' }]}
+  canonicalPath="/rankings/"
+  badge="P0 核心商业入口"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    {
+      q: '为什么机场观察不发布“综合稳定性 Top 10 排行榜”？',
+      a: '因为本轮未获授权执行统一环境下的连续网络测速。在缺少真实延迟、抖动与晚高峰丢包样本前，虚构综合评分排名属于误导消费者。',
+    },
+    {
+      q: '靠谱机场与稳定机场怎么用客观字段先筛选？',
+      a: '优先排除仅历史报价和未解决双值冲突的品牌，再查看是否存在真实单月购买分支与明确退款说明，并用小额月付在本人网络下复测晚高峰。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '机场推荐总览', href: '/recommend/', note: '按场景查看选购入口' },
+    { label: '机场评测档案', href: '/reviews/', note: '浏览79家品牌独立观察档案' },
+    { label: '信息披露完整度研究', href: '/research/disclosure/', note: '查看12维度原始统计' },
+  ]}
+>
+  <div class="callout-soft">
+    <strong>客观排序声明：</strong>本表仅展示已核实基线的字段完整度、冲突数与真月付起步价。覆盖率高 ≠ 速度最快或绝不跑路；所有品牌当前实测状态均为“未测试”。
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>编号</th><th>品牌</th><th>档案组别</th><th>套餐数</th><th>冲突数</th><th>真月付最低</th><th>字段覆盖率</th></tr></thead>
+      <tbody>
+        {rows.slice(0, 50).map((r) => (
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:12px;">{r.brandId}</td>
+            <td><a href={r.path} style="font-weight:800;color:var(--primary-dark);">{r.name}</a></td>
+            <td><span class={`badge ${r.group === '推广资料组' ? 'badge-red' : 'badge-muted'}`}>{r.group}</span></td>
+            <td>{r.planCount}</td>
+            <td>{r.conflicts > 0 ? <strong style="color:var(--primary-dark);">{r.conflicts}</strong> : 0}</td>
+            <td>{r.minMonthly !== null ? `${formatPrice(r.minMonthly)}/月` : '无真月付'}</td>
+            <td><strong>{r.coveragePct}%</strong></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>如何识别真正可信的机场排行榜</h2>
+    <p>读者在搜索“机场排行”“机场排行榜”“机场哪个好”时，最该追问榜单三个问题：<strong>参与排名的品牌样本范围是什么？打分权重与缺失值怎么处理？关闭商业佣金后排名会不会立刻变化？</strong>如果一份榜单既不公开测试日期与运营商环境，又把所有高返佣推广品牌排在前面，它实质上只是商业投放清单而非客观评测。</p>
+    <p>机场观察建议把榜单当作初步缩小候选池的索引工具，随后进入<a href="/compare/">机场对比页</a>核对同口径字段，再用<a href="/tools/change-check/">变更查询系统</a>排查历史冲突与适用用户条件，最后通过<a href="/prices/monthly/">真实月付机场</a>或<a href="/backup/">备用一次性流量包</a>完成个人环境验证。</p>
+    <DeepBody />
+  </article>
+</ArticleLayout>

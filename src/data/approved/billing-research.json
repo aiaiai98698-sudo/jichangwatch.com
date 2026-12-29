@@ -1,0 +1,251 @@
+{
+  "researchId": "RES-BILLING-BRANCHES-V1",
+  "title": "机场套餐付款分支复杂度研究",
+  "asOfDate": "2026-12-27",
+  "evidenceId": "EV-SRC-BRAND-V411",
+  "sampleSummary": {
+    "totalBrands": 79,
+    "promoBrands": 34,
+    "neutralBrands": 45,
+    "totalPlans": 560,
+    "plansWithBranches": 544,
+    "plansWithoutBranches": 16,
+    "totalOfferBranches": 716,
+    "multiPeriodPlanCount": 71,
+    "multiPeriodShare": 0.130515,
+    "multiPeriodSharePct": 13.05,
+    "multiPeriodBrandCount": 20,
+    "planningBaselineDelta": {
+      "planningRawRows": 574,
+      "actualV411PlanRows": 560,
+      "difference": -14,
+      "explanation": "V4.1.1 主源 05A 表与第13区原始价格表均为 560 个唯一套餐 ID；策划阶段提及的 574 条较本版多 14 条，与 14 条双值冲突行数量一致。本报告按实际文件复算，不改写原始资料。"
+    }
+  },
+  "distribution": [
+    {
+      "distinctPeriods": 1,
+      "planCount": 473,
+      "sharePct": 86.95
+    },
+    {
+      "distinctPeriods": 2,
+      "planCount": 8,
+      "sharePct": 1.47
+    },
+    {
+      "distinctPeriods": 3,
+      "planCount": 28,
+      "sharePct": 5.15
+    },
+    {
+      "distinctPeriods": 4,
+      "planCount": 33,
+      "sharePct": 6.07
+    },
+    {
+      "distinctPeriods": 5,
+      "planCount": 1,
+      "sharePct": 0.18
+    },
+    {
+      "distinctPeriods": 6,
+      "planCount": 1,
+      "sharePct": 0.18
+    }
+  ],
+  "periodTotals": [
+    {
+      "period": "月",
+      "offerCount": 299
+    },
+    {
+      "period": "次",
+      "offerCount": 131
+    },
+    {
+      "period": "年",
+      "offerCount": 130
+    },
+    {
+      "period": "季",
+      "offerCount": 76
+    },
+    {
+      "period": "半年",
+      "offerCount": 54
+    },
+    {
+      "period": "三年",
+      "offerCount": 5
+    },
+    {
+      "period": "30天",
+      "offerCount": 4
+    },
+    {
+      "period": "两年",
+      "offerCount": 4
+    },
+    {
+      "period": "90天",
+      "offerCount": 3
+    },
+    {
+      "period": "92天",
+      "offerCount": 2
+    },
+    {
+      "period": "31天",
+      "offerCount": 2
+    },
+    {
+      "period": "186天",
+      "offerCount": 2
+    },
+    {
+      "period": "372天",
+      "offerCount": 2
+    },
+    {
+      "period": "1天",
+      "offerCount": 1
+    },
+    {
+      "period": "10天",
+      "offerCount": 1
+    }
+  ],
+  "multiPeriodBrands": [
+    {
+      "brandId": "JC-045",
+      "brandName": "Riolu 精灵学院",
+      "multiPeriodPlanCount": 7,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-075",
+      "brandName": "悠兔",
+      "multiPeriodPlanCount": 6,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-079",
+      "brandName": "飞机云",
+      "multiPeriodPlanCount": 6,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-021",
+      "brandName": "一翻云",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-028",
+      "brandName": "榴莲云",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-029",
+      "brandName": "神行加速",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-054",
+      "brandName": "LiltPupu 千速喵",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-057",
+      "brandName": "小鲤鱼",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-061",
+      "brandName": "TaiShan Net",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 2
+    },
+    {
+      "brandId": "JC-064",
+      "brandName": "CyberGuard（CG 加速器）",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 5
+    },
+    {
+      "brandId": "JC-070",
+      "brandName": "FastLink",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-077",
+      "brandName": "泡泡狗",
+      "multiPeriodPlanCount": 4,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-043",
+      "brandName": "Mitce",
+      "multiPeriodPlanCount": 3,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-047",
+      "brandName": "FSCloud",
+      "multiPeriodPlanCount": 3,
+      "maxDistinctPeriods": 6
+    },
+    {
+      "brandId": "JC-067",
+      "brandName": "TAG",
+      "multiPeriodPlanCount": 3,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-066",
+      "brandName": "Nexitally 奶昔",
+      "multiPeriodPlanCount": 2,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-074",
+      "brandName": "SSRDOG",
+      "multiPeriodPlanCount": 2,
+      "maxDistinctPeriods": 2
+    },
+    {
+      "brandId": "JC-038",
+      "brandName": "iKuuu",
+      "multiPeriodPlanCount": 1,
+      "maxDistinctPeriods": 4
+    },
+    {
+      "brandId": "JC-069",
+      "brandName": "青云梯",
+      "multiPeriodPlanCount": 1,
+      "maxDistinctPeriods": 3
+    },
+    {
+      "brandId": "JC-072",
+      "brandName": "狗狗加速",
+      "multiPeriodPlanCount": 1,
+      "maxDistinctPeriods": 3
+    }
+  ],
+  "zeroBranchBreakdown": {
+    "dualValueConflicts": 14,
+    "eligibilityFree": 1,
+    "priceDiffTopup": 1
+  },
+  "limitations": [
+    "付款分支数量仅反映资料中同一套餐 ID 下可解析的不同付款周期标签数量，不代表品牌优劣、涨价趋势或市场占有率。",
+    "16 条未拆出报价分支的记录（14 条双值冲突、1 条资格免费、1 条补差链接）单列核查，不强行补入周期分布。",
+    "本版仅包含单期核实基线，不包含多期连续快照，不能据此推断历史分支增减。"
+  ]
+}

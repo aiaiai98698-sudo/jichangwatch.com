@@ -1,0 +1,121 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS } from '@lib/data';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+
+const rows = PLANS.map((p) => {
+  const b = BRANDS.find((x) => x.brandId === p.brandId);
+  const raw = p.deviceText || '';
+  const state = !raw ? 'unknown' : /冲突|分歧/.test(raw) ? 'conflict' : /不限/.test(raw) ? 'unlimited' : 'limited';
+  return { brand: b?.name ?? p.brandId, slug: b?.slug ?? '', plan: p.rawName, raw, state };
+});
+---
+<ArticleLayout
+  title="设备规则核对器 - 全量 560 档套餐设备限制检查 | 机场观察"
+  h1="设备规则核对"
+  description="区分设备绑定数、同时在线 IP 数与并发连接限制，全量检查 560 档套餐原始设备字段。未知字段绝不标注为无限设备。"
+  lead="同一家品牌在宣传页写“不限设备”，在后台可能仍限制同时在线公网 IP 数或单个订阅的异常并发请求。本页全量列出全部 560 档套餐的原始设备限制字段。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '设备规则核对', url: '/tools/device-limit/' },
+  ]}
+  canonicalPath="/tools/device-limit/"
+  badge="全量 560 档"
+  jsonLd={[buildSoftwareAppLd({ name: '设备规则核对器', description: '拆分设备绑定、在线IP与并发限制', url: '/tools/device-limit/' })]}
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="dv-input">输入原始规则描述（留空测试未知状态）</label><input id="dv-input" type="text" class="input" placeholder="例如：不限设备 / 3台在线 / 留空" /></div>
+    <div class="field" style="justify-content:flex-end;"><button type="button" id="dv-run" class="btn btn-primary">判定规则状态</button></div>
+  </section>
+  <section id="dv-out" style="margin-top:16px;" aria-live="polite"></section>
+
+  <h2 style="font-size:20px;font-weight:900;margin-top:28px;">全部 560 档套餐设备限制原始摘录</h2>
+  <div class="panel" style="margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <label for="dv-search" class="sr-only">搜索品牌或套餐</label>
+    <input id="dv-search" type="search" class="input" style="flex:1 1 220px;" placeholder="搜索品牌或套餐..." />
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="dv-filters">
+      <button type="button" data-s="all" class="btn btn-primary" style="height:32px;padding:0 10px;font-size:12px;">全部 (560)</button>
+      <button type="button" data-s="unlimited" class="btn btn-outline" style="height:32px;padding:0 10px;font-size:12px;">声明不限</button>
+      <button type="button" data-s="limited" class="btn btn-outline" style="height:32px;padding:0 10px;font-size:12px;">有限制/附条件</button>
+      <button type="button" data-s="unknown" class="btn btn-outline" style="height:32px;padding:0 10px;font-size:12px;">未知</button>
+    </div>
+  </div>
+  <p id="dv-count" style="font-size:13px;color:var(--muted);margin:0 0 8px;">共 560 档套餐（默认展示前 50 档，搜索或筛选可命中全部）。</p>
+  <div class="table-wrap">
+    <table class="data-table" id="dv-table">
+      <thead><tr><th>品牌</th><th>套餐</th><th>原始记录</th><th>规范状态</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-q={`${r.brand} ${r.plan} ${r.raw}`.toLowerCase()} data-s={r.state}>
+            <td><a href={`/brands/${r.slug}/`}>{r.brand}</a></td>
+            <td>{r.plan}</td>
+            <td style="font-size:13px;">{r.raw || '未提供'}</td>
+            <td>
+              {r.state === 'unknown' ? <span class="badge badge-muted">未知（不可推断无限）</span> : r.state === 'unlimited' ? <span class="badge badge-red">商家声明不限</span> : <span class="badge badge-soft-red">待核对细分</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div id="dv-pager" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px;">
+    <button type="button" id="dv-more" class="btn btn-outline">显示更多 (+50)</button>
+    <button type="button" id="dv-all" class="btn btn-soft">展开全部 560 档</button>
+  </div>
+
+  <script>
+    const run = () => {
+      const txt = (document.getElementById('dv-input') as HTMLInputElement).value.trim();
+      const out = document.getElementById('dv-out')!;
+      if (!txt) {
+        out.innerHTML = '<div class="callout"><strong>判定：未知（UNKNOWN）</strong> — 未提供设备限制原文时，严禁自动判断为无限设备。</div>';
+      } else if (/冲突|分歧/.test(txt)) {
+        out.innerHTML = '<div class="callout-soft"><strong>判定：资料冲突（CONFLICT）</strong> — 存在多处矛盾描述，需向商家确认在线 IP 与设备数上限。</div>';
+      } else if (/不限/.test(txt)) {
+        out.innerHTML = '<div class="callout"><strong>判定：商家声明不限</strong> — 仍建议核对是否存在同时在线公网 IP 风控或路由器多客户端并发限制。</div>';
+      } else {
+        out.innerHTML = `<div class="panel"><strong>判定：有限制或附带条件</strong> — 原文“${txt.replace(/</g, '&lt;')}”，请分别确认绑定终端数、在线 IP 数与同时连接数。</div>`;
+      }
+    };
+    document.getElementById('dv-run')?.addEventListener('click', run);
+    run();
+
+    const sEl = document.getElementById('dv-search') as HTMLInputElement;
+    const cntEl = document.getElementById('dv-count')!;
+    const pagerEl = document.getElementById('dv-pager')!;
+    const moreBtn = document.getElementById('dv-more')!;
+    const allBtn = document.getElementById('dv-all')!;
+    const btns = Array.from(document.querySelectorAll('#dv-filters button')) as HTMLButtonElement[];
+    const trs = Array.from(document.querySelectorAll('#dv-table tbody tr')) as HTMLTableRowElement[];
+    let active = 'all';
+    let limit = 50;
+    const apply = () => {
+      const q = sEl.value.trim().toLowerCase();
+      const filtering = Boolean(q) || active !== 'all';
+      let matched = 0;
+      let shown = 0;
+      trs.forEach((tr) => {
+        const ok = (!q || (tr.dataset.q || '').includes(q)) && (active === 'all' || tr.dataset.s === active);
+        if (ok) {
+          matched++;
+          if (filtering || shown < limit) { tr.style.display = ''; shown++; }
+          else tr.style.display = 'none';
+        } else {
+          tr.style.display = 'none';
+        }
+      });
+      cntEl.textContent = filtering ? `筛选命中 ${matched} / ${trs.length} 档套餐。` : `当前展示 ${shown} / ${trs.length} 档套餐。`;
+      pagerEl.style.display = !filtering && shown < matched ? 'flex' : 'none';
+    };
+    moreBtn.addEventListener('click', () => { limit += 50; apply(); });
+    allBtn.addEventListener('click', () => { limit = trs.length; apply(); });
+    sEl.addEventListener('input', apply);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      active = b.dataset.s || 'all';
+      btns.forEach((x) => { x.className = x === b ? 'btn btn-primary' : 'btn btn-outline'; x.style.cssText = 'height:32px;padding:0 10px;font-size:12px;'; });
+      apply();
+    }));
+    apply();
+  </script>
+</ArticleLayout>

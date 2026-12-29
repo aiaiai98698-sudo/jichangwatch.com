@@ -1,0 +1,28 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/network.md';
+---
+<ArticleLayout
+  title="线路与协议知识 - IEPL、IPLC、BGP、中转与直连解析 | 机场观察"
+  h1="线路协议"
+  description="系统梳理机场常见线路类型（IEPL、IPLC、BGP 中转、直连）与代理协议的基础区别与核验要点。"
+  lead="线路名词往往出现在商家宣传标题中，消费者应重点理解传输路径差异，并区分“标称架构”与“实测质量”。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '技术知识', url: '/knowledge/' }, { name: '线路协议', url: '/knowledge/network/' }]}
+  canonicalPath="/knowledge/network/"
+  badge="技术知识"
+>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>线路类型</th><th>架构特征（概念说明）</th><th>常见优势</th><th>消费核验重点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IPLC</strong></td><td>点对点国际专线传输</td><td>较少受公网跨境出口波动干扰</td><td>是否全节点覆盖、是否为混合部署、是否有实测证据</td></tr>
+        <tr><td><strong>IEPL</strong></td><td>以太网内网专线传输</td><td>低抖动、跨区域稳定性相对较优</td><td>标称峰值带宽≠实测吞吐，注意晚高峰倍率变化</td></tr>
+        <tr><td><strong>BGP 中转</strong></td><td>国内多线 BGP 入口转发至海外出口</td><td>跨运营商接入较均衡，成本适中</td><td>留意入口机房波动与晚间共享拥堵情况</td></tr>
+        <tr><td><strong>公网直连</strong></td><td>本地直接连接海外节点</td><td>部署简单、成本较低</td><td>受运营商晚高峰与出口策略影响较大</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <article class="prose" style="margin-top:24px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

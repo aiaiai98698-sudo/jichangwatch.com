@@ -1,0 +1,24 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, CONFLICTS, EVENTS } from '@lib/data';
+---
+<ArticleLayout
+  title="品牌观察中心 - 79家品牌基线、冲突队列与事件追踪 | 机场观察"
+  h1="品牌观察中心"
+  description="汇总79家机场品牌的观察状态、资料冲突清单与已建档基线事件。"
+  lead="机场观察核心差异化在于将品牌事实版本与套餐变化拆解到字段级别。以下为本期基线总览与待复核队列。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '品牌观察中心', url: '/watch/' }]}
+  canonicalPath="/watch/"
+  badge="观察总览"
+>
+  <div class="grid-4" style="margin-bottom:22px;">
+    <div class="stat-card"><div class="stat-value">{BRANDS.length}</div><div class="stat-label">建档品牌总数</div></div>
+    <div class="stat-card"><div class="stat-value">{CONFLICTS.length}</div><div class="stat-label">已隔离冲突/待确认项</div></div>
+    <div class="stat-card"><div class="stat-value">{EVENTS.length}</div><div class="stat-label">已建档观察事件</div></div>
+    <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">当前历史快照期数</div></div>
+  </div>
+  <div class="grid-2">
+    <a href="/tools/change-check/" class="panel" style="text-decoration:none;"><strong>进入变更查询系统 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">按品牌、套餐、周期与身份查询基线和冲突</span></a>
+    <a href="/status/" class="panel" style="text-decoration:none;"><strong>查看全部观察事件 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">浏览环球梯 P11、极连云双值与二猫云年份冲突</span></a>
+  </div>
+</ArticleLayout>

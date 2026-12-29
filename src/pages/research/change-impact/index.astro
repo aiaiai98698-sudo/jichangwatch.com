@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/change-impact.md';
+---
+<ArticleLayout
+  title="套餐变更影响研究 - 数据模型、模板与多期快照缺口说明 | 机场观察"
+  h1="套餐变更影响研究"
+  description="公布多期套餐变化追踪的数据模型、离线记录模板与影响判定方法。当前因缺乏连续多期历史快照，趋势比例保持 BLOCKED。"
+  lead="机场观察绝不补造 28 天、90 天或 365 天虚假历史曲线。本研究当前交付可复算框架与输入模板，待接入多期授权快照后自动计算变化比例。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '原创研究', url: '/research/' },
+    { name: '套餐变更影响研究', url: '/research/change-impact/' },
+  ]}
+  canonicalPath="/research/change-impact/"
+  badge="研究三 · 历史趋势待补"
+>
+  <div class="callout-soft">
+    <strong>状态说明（BLOCKED）：</strong>当前仅具备 2026-12-27 单期基线快照，历史跨度 = 1 期。在取得至少两期可比快照前，涨跌比例与长期变化趋势保持阻塞待补。
+  </div>
+  <article class="prose">
+    <h2>离线快照最小记录模板（JSON）</h2>
+    <pre><code>{`{
+  "snapshotId": "SNP-YYYYMMDD-BRAND-PLAN",
+  "brandId": "JC-001",
+  "planId": "JC-001-P03",
+  "billingPeriod": "月",
+  "currency": "CNY",
+  "amount": 25,
+  "priceBasis": "listed_total",
+  "quotaValue": 168,
+  "quotaUnit": "GB/月",
+  "audience": "NEW_PURCHASE",
+  "announcedAt": null,
+  "observedAt": "2026-12-27",
+  "effectiveAt": null,
+  "sourceId": "EV-SRC-BRAND-V411"
+}`}</code></pre>
+    <h2>复算流程</h2>
+    <p>通过 <code>npm run snapshots:import</code> 追加新快照 → <code>npm run changes:diff</code> 执行口径校验与字段差异计算 → <code>npm run changes:impact</code> 识别受影响页面与用户身份。历史快照采用只追加不覆盖机制，录入错误通过更正标识排除出真实市场变化统计。</p>
+  </article>
+  <article class="prose" style="margin-top:20px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

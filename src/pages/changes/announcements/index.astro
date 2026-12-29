@@ -1,0 +1,81 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { EVENTS, CONFLICTS, statusLabelZh } from '@lib/data';
+---
+<ArticleLayout
+  title="机场动态与机场公告追踪 - 核验事件与冲突队列 | 机场观察"
+  h1="机场动态与公告追踪"
+  description="集中追踪机场动态、机场公告、品牌运营状态与已隔离的资料冲突记录，严格区分公告日期、观察日期与生效时间。"
+  lead="每一条公开动态均挂接证据编号。缺乏官方公告或可靠多源验证的社群传言绝不写成确定结论。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '机场动态与公告', url: '/changes/announcements/' }]}
+  canonicalPath="/changes/announcements/"
+  badge="P0 独立观察入口"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    {
+      q: '为什么机场动态里没有把单次官网打不开写成跑路公告？',
+      a: '前端面板域名更换、DNS 污染与临时维护都会导致单次访问失败。缺乏多时间点多源证据前，状态必须诚实标记为待核验或未知。',
+    },
+    {
+      q: '公告日期和实际生效日期有什么区别？',
+      a: '公告日期是商家发布通知的日子，生效日期是新价格或新规则正式执行的时刻。两者绝不能混填。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '机场状态核验页', href: '/status/', note: '查看服务状态三态原则' },
+    { label: '机场价格变化专题', href: '/changes/price-changes/', note: '核验涨价、降价与停售口径' },
+    { label: '变更查询系统', href: '/tools/change-check/', note: '按品牌与身份精准检索' },
+  ]}
+>
+  <h2 style="font-size:21px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:6px;">已建档观察事件（{EVENTS.length} 项）</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>事件标题</th><th>品牌</th><th>类型</th><th>状态</th><th>公告日</th><th>观察日</th><th>生效日</th></tr></thead>
+      <tbody>
+        {EVENTS.map((ev) => (
+          <tr>
+            <td><a href={`/events/${ev.slug}/`} style="font-weight:800;color:var(--primary-dark);">{ev.title}</a></td>
+            <td>{ev.brandName}</td>
+            <td>{ev.changeType}</td>
+            <td><span class={`badge ${ev.status === 'CONFLICT' ? 'badge-soft-red' : 'badge-red'}`}>{statusLabelZh(ev.status)}</span></td>
+            <td>{ev.announcedAt || '未提供'}</td>
+            <td>{ev.observedAt}</td>
+            <td>{ev.effectiveAt || '待核验'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:26px;">当前隔离的 19 项冲突与待复核线索</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>冲突ID</th><th>品牌ID</th><th>套餐/字段</th><th>原始差异摘要</th><th>状态</th></tr></thead>
+      <tbody>
+        {CONFLICTS.map((c) => (
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:12px;white-space:nowrap;">{c.conflictId}</td>
+            <td style="font-family:var(--font-mono);font-size:12px;">{c.brandId}</td>
+            <td>{c.planName}</td>
+            <td style="font-size:13px;">{c.summary}</td>
+            <td><span class="badge badge-soft-red">{statusLabelZh(c.status)}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>查证机场公告真伪与适用范围的四条核验习惯</h2>
+    <p>在中文代理服务讨论圈里，二手转发的公告截图常常刻意或无意裁掉了发布日期、适用人群范围以及底部排除条款，导致“局部调整”迅速发酵成“全线变天”。真正有价值的<strong>机场动态与公告核验</strong>应当养成四个习惯：第一，回到已确认的品牌官网后台或官方公告频道核对完整原文，排除近名镜像站和旧图翻新；第二，明确区分“公告发布日期”“本站首次观察日期”与“规则实际生效日期”，凡未写明生效时间的记录一律标记为待核验，绝不自行提前判定生效。</p>
+    <p>第三，务必逐字确认公告究竟覆盖哪一类用户：是仅限新注册下单用户，还是连同存量续费与有效期内老用户一并调整，以及是否保留老档过渡通道。第四，对照<a href="/changes/plans/">套餐变更 24 章完整指南</a>排查那些容易被漏读的隐性规则，例如主力节点倍率上调、重置周期改写、设备绑定与在线 IP 门槛收紧、或优惠码新增排除档位。</p>
+
+    <h2>如何读懂本页“已建档事件”与“隔离冲突”两张表</h2>
+    <p>本页上半部分列出的<strong>已建档观察事件</strong>，是指经过证据编号绑定、字段边界明确的公开变化记录，点开每条事件标题都可以看到完整的前后对比、未知项与建议动作。下半部分列出的<strong>19 项冲突与待复核线索</strong>（包含 14 条套餐卡片与详情双值矛盾以及 5 项年份、周期或展示价待复核记录），属于机场观察刻意隔离出来的风险提示队列——在获得官方书面确认或新一批可比授权快照之前，相关确定性排序与涨跌判断会保持暂停。</p>
+    <p>如果你在日常使用中发现某个已建档品牌发布了新公告、下架了某档付款周期或存在新的数据矛盾，欢迎先脱敏去除个人订阅链接与订单隐私，再通过<a href="/contact/">联系与纠错页面</a>反馈。你也可以随时打开<a href="/tools/change-check/">变更查询系统</a>按具体品牌、套餐编号和用户身份快速核对当前基线状态。</p>
+
+    <h2>公告观察中的常见时间线误判与记录规范</h2>
+    <p>很多社区整理帖喜欢只写一个模糊日期（例如“12 月已调价”），读者根本无法判断这条规则是已经生效了，还是仅仅提前挂出了下个月的预告。为了杜绝时间线混淆，机场观察在每一条公开事件档案中强制分开四个时间字段：<strong>公告发布日期</strong>（官方首次发出通知的日期）、<strong>本站首次观察日期</strong>（项目组或授权来源实际记录到变化的日期）、<strong>实际生效时间</strong>（新价格或新规则正式执行的节点）以及<strong>计划复核日期</strong>（到期需要回查是否撤回、替代或补齐证据的日期）。凡未明确取得官方生效日说明的条目，宁可保持“待核验”留白，也绝不拿发布日期冒充生效日期。</p>
+    <p>同样需要注意“沉默不等于没有变化”的边界原则。如果某品牌在过去数月没有新增公开事件记录，仅代表本站尚未收到获授权的新一期快照或可信公告线索，绝不能反推出该品牌“价格从未波动、线路长期零维护”。理性消费的最佳习惯是每逢续费前结合官方收银台金额、节点倍率以及本页冲突队列做一次快速交叉核查，始终把决定权握在最新一手事实手里。</p>
+  </article>
+</ArticleLayout>

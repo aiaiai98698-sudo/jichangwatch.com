@@ -1,0 +1,150 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, OFFERS, formatPrice } from '@lib/data';
+import { FILTERED_GUIDES } from '@lib/editorial/filtered-guides';
+
+const { mode } = Astro.props as { mode: string };
+
+const brandMap = Object.fromEntries(BRANDS.map((b) => [b.brandId, b]));
+const planMap = Object.fromEntries(PLANS.map((p) => [p.planId, p]));
+
+const CONFIG: Record<string, { title: string; h1: string; lead: string; parentName: string; parentUrl: string; path: string }> = {
+  stable: { title: '稳定机场核验清单 - 机场观察', h1: '稳定机场核验清单', lead: '当前无授权长期实测数据，本页筛选资料基线无双值冲突、非仅历史报价且含明确规则说明的品牌，绝不虚构稳定性排名。', parentName: '机场推荐', parentUrl: '/recommend/', path: '/recommend/stable/' },
+  value: { title: '性价比机场 - 折算月均与首次支出对照 | 机场观察', h1: '性价比机场', lead: '同时展示首次实际支出与折算月均，避免仅凭低折算月均掩盖年付门槛。未含双值冲突与历史报价。', parentName: '机场推荐', parentUrl: '/recommend/', path: '/recommend/value/' },
+  dedicated: { title: '专线机场 - 标称 IEPL/IPLC 套餐声明汇总 | 机场观察', h1: '专线机场', lead: '汇总资料中出现 IEPL 或 IPLC 描述的套餐。所有线路表述均为商家声明，未经独立路由与吞吐实测。', parentName: '机场推荐', parentUrl: '/recommend/', path: '/recommend/dedicated/' },
+  established: { title: '老牌机场 - 运营年份记载与冲突核验 | 机场观察', h1: '老牌机场', lead: '展示资料记载有运营年份的品牌，并诚实提示存在年份冲突的记录（如二猫云 JC-014）。', parentName: '机场推荐', parentUrl: '/recommend/', path: '/recommend/established/' },
+  'multi-device': { title: '多设备机场 - 设备限制表述核验 | 机场观察', h1: '多设备机场', lead: '筛选资料中明确记载设备说明（如声明不限设备或指定终端数）的套餐；未知限制绝不补写为无限设备。', parentName: '机场推荐', parentUrl: '/recommend/', path: '/recommend/multi-device/' },
+  budget: { title: '便宜机场 - 低首付与低折算月均分表查看 | 机场观察', h1: '便宜机场', lead: '按人民币列示首付从低到高排序（排除冲突、补差价、零元资格行与历史报价），并区分按次包与周期订阅。', parentName: '机场价格', parentUrl: '/prices/', path: '/prices/budget/' },
+  annual: { title: '年付机场 - 按年结算周期套餐对照 | 机场观察', h1: '年付机场', lead: '集中列示提供明确年付（或 372 天）分支的套餐，同时提示首付总额与资金锁定风险。', parentName: '机场价格', parentUrl: '/prices/', path: '/prices/annual/' },
+  'traffic-packs': { title: '不限时机场 - 一次性总量扣减套餐汇总 | 机场观察', h1: '不限时机场', lead: '仅列示按次扣减总量包（与周期订阅严格分表），下单前请核实是否存在有效期限或活跃度回收规则。', parentName: '机场价格', parentUrl: '/prices/', path: '/prices/traffic-packs/' },
+  'high-data': { title: '大流量机场 - 高额度周期套餐对照 | 机场观察', h1: '大流量机场', lead: '筛选额度字段标注 500GB/月、1TB/月及以上的周期套餐（排除冲突行），请结合倍率规则核对实际可用量。', parentName: '机场价格', parentUrl: '/prices/', path: '/prices/high-data/' },
+};
+
+const cfg = CONFIG[mode]!;
+const guide = FILTERED_GUIDES[mode]!;
+
+let rows: Array<{ brandName: string; brandPath: string; planName: string; price: string; quota: string; note: string }> = [];
+
+if (mode === 'stable') {
+  rows = BRANDS.filter((b) => !b.historicalOnly && !PLANS.some((p) => p.brandId === b.brandId && p.isConflict)).slice(0, 40).map((b) => ({
+    brandName: b.name,
+    brandPath: b.canonicalPath,
+    planName: `${PLANS.filter((p) => p.brandId === b.brandId).length} 档建档套餐`,
+    price: b.foundingYear || '未载年份',
+    quota: b.researchDirection || '基础档案',
+    note: '无已知冲突 · 实测未执行',
+  }));
+} else if (mode === 'value' || mode === 'budget') {
+  rows = OFFERS.filter((o) => {
+    const p = planMap[o.planId];
+    const b = brandMap[o.brandId];
+    return p && b && !p.isConflict && !p.isTopup && !p.isEligibility && !p.isCustom && !b.historicalOnly && o.currency === 'CNY' && o.amount !== null && o.amount > 0;
+  }).sort((a, b) => mode === 'budget' ? (a.amount! - b.amount!) : ((a.avgMonthly ?? 9999) - (b.avgMonthly ?? 9999))).slice(0, 60).map((o) => ({
+    brandName: brandMap[o.brandId]!.name,
+    brandPath: brandMap[o.brandId]!.canonicalPath,
+    planName: planMap[o.planId]!.rawName,
+    price: `${formatPrice(o.amount, o.currency)}/${o.billingPeriod}`,
+    quota: planMap[o.planId]!.quotaText,
+    note: o.avgMonthly !== null ? `折算月均 ${formatPrice(o.avgMonthly, o.currency)}` : '一次性按次包',
+  }));
+} else if (mode === 'dedicated') {
+  rows = PLANS.filter((p) => !p.isConflict && /IEPL|IPLC/i.test(`${p.routeText || ''} ${p.rawName}`)).slice(0, 60).map((p) => ({
+    brandName: brandMap[p.brandId]?.name ?? p.brandId,
+    brandPath: brandMap[p.brandId]?.canonicalPath ?? '/airports/',
+    planName: p.rawName,
+    price: p.pricePeriodText,
+    quota: p.quotaText,
+    note: '商家声明含专线（未实测）',
+  }));
+} else if (mode === 'established') {
+  rows = BRANDS.filter((b) => b.foundingYear).map((b) => ({
+    brandName: b.name,
+    brandPath: b.canonicalPath,
+    planName: b.foundingYear!,
+    price: b.brandId === 'JC-014' ? '存在2022/2023冲突' : '单一记载待实核',
+    quota: `${PLANS.filter((p) => p.brandId === b.brandId).length} 档`,
+    note: b.researchDirection || '—',
+  }));
+} else if (mode === 'multi-device') {
+  rows = PLANS.filter((p) => p.deviceText && !p.isConflict).slice(0, 60).map((p) => ({
+    brandName: brandMap[p.brandId]?.name ?? p.brandId,
+    brandPath: brandMap[p.brandId]?.canonicalPath ?? '/airports/',
+    planName: p.rawName,
+    price: p.pricePeriodText,
+    quota: p.quotaText,
+    note: p.deviceText!.slice(0, 48),
+  }));
+} else if (mode === 'annual') {
+  rows = OFFERS.filter((o) => (o.billingPeriod === '年' || o.billingPeriod === '372天') && !planMap[o.planId]?.isConflict && !brandMap[o.brandId]?.historicalOnly).slice(0, 60).map((o) => ({
+    brandName: brandMap[o.brandId]?.name ?? o.brandId,
+    brandPath: brandMap[o.brandId]?.canonicalPath ?? '/airports/',
+    planName: planMap[o.planId]?.rawName ?? o.planId,
+    price: `${formatPrice(o.amount, o.currency)}/${o.billingPeriod}`,
+    quota: planMap[o.planId]?.quotaText ?? '—',
+    note: o.avgMonthly !== null ? `折算月均 ${formatPrice(o.avgMonthly, o.currency)}` : '待核验',
+  }));
+} else if (mode === 'traffic-packs') {
+  rows = PLANS.filter((p) => p.isOneTime && !p.isConflict && !brandMap[p.brandId]?.historicalOnly).slice(0, 60).map((p) => ({
+    brandName: brandMap[p.brandId]?.name ?? p.brandId,
+    brandPath: brandMap[p.brandId]?.canonicalPath ?? '/airports/',
+    planName: p.rawName,
+    price: p.pricePeriodText,
+    quota: p.quotaText,
+    note: '一次性按次扣减（未实测）',
+  }));
+} else if (mode === 'high-data') {
+  rows = PLANS.filter((p) => !p.isConflict && !p.isOneTime && /([5-9]\d{2}|[1-9]\d{3})\s*GB|[1-9](?:\.\d+)?\s*TB/i.test(p.quotaText)).slice(0, 60).map((p) => ({
+    brandName: brandMap[p.brandId]?.name ?? p.brandId,
+    brandPath: brandMap[p.brandId]?.canonicalPath ?? '/airports/',
+    planName: p.rawName,
+    price: p.pricePeriodText,
+    quota: p.quotaText,
+    note: '核对重置周期与倍率',
+  }));
+}
+---
+<ArticleLayout
+  title={cfg.title}
+  h1={cfg.h1}
+  description={cfg.lead}
+  lead={cfg.lead}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: cfg.parentName, url: cfg.parentUrl },
+    { name: cfg.h1, url: cfg.path },
+  ]}
+  canonicalPath={cfg.path}
+  badge="细分筛选"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={guide.faqs}
+  relatedLinks={guide.relatedLinks}
+>
+  <div class="callout">
+    当前共筛选出 <strong>{rows.length}</strong> 条符合口径的真实记录。商业推广身份不影响客观筛选结果。
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>品牌</th><th>项目/套餐</th><th>价格/周期/年份</th><th>额度/方向</th><th>核验备注</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td style="white-space:nowrap;"><a href={r.brandPath} style="font-weight:800;color:var(--primary-dark);">{r.brandName}</a></td>
+            <td>{r.planName}</td>
+            <td style="white-space:nowrap;">{r.price}</td>
+            <td style="font-size:13px;">{r.quota}</td>
+            <td style="font-size:13px;color:var(--muted);">{r.note}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:26px;">
+    {guide.sections.map((sec) => (
+      <section>
+        <h2>{sec.heading}</h2>
+        {sec.paragraphs.map((p) => <p>{p}</p>)}
+      </section>
+    ))}
+  </article>
+</ArticleLayout>

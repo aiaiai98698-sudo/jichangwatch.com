@@ -1,0 +1,66 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="网络异常自查向导 - 机场观察"
+  h1="网络异常自查"
+  description="按本地网络、客户端、账户状态与服务端现象逐层排查连接超时、订阅失败与官网打不开。"
+  lead="单次官网打不开不能证明品牌停止运营。请先按下列症状分支排除本地网络、DNS、系统时间与订阅格式问题。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '网络异常自查', url: '/tools/diagnosis/' },
+  ]}
+  canonicalPath="/tools/diagnosis/"
+  badge="故障诊断"
+  jsonLd={[buildSoftwareAppLd({ name: '网络异常自查向导', description: '分层排查机场订阅、超时与官网异常', url: '/tools/diagnosis/' })]}
+>
+  <section class="panel">
+    <p style="margin:0 0 12px;font-weight:800;">请选择你当前遇到的主要症状：</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;" id="dg-buttons">
+      <button type="button" data-sym="sub" class="btn btn-primary">订阅拉取/更新失败</button>
+      <button type="button" data-sym="timeout" class="btn btn-outline">节点全部超时</button>
+      <button type="button" data-sym="site" class="btn btn-outline">官网打不开但节点可用</button>
+      <button type="button" data-sym="traffic" class="btn btn-outline">流量异常消耗</button>
+    </div>
+  </section>
+  <section id="dg-out" style="margin-top:20px;" aria-live="polite"></section>
+  <script>
+    const MAP: Record<string, { title: string; steps: string[]; link: string; linkLabel: string }> = {
+      sub: {
+        title: '订阅拉取/更新失败排查顺序',
+        steps: ['检查系统日期时间是否准确（TLS 证书校验依赖时间同步）。', '确认客户端内核是否支持当前订阅格式（如 Clash YAML vs sing-box JSON）。', '排查本地网络是否拦截订阅域名，尝试切换蜂窝网络复测。', '确认账户套餐未过期、订阅链接未因泄露而主动重置。'],
+        link: '/help/subscription/',
+        linkLabel: '阅读完整订阅失败排查指南 →',
+      },
+      timeout: {
+        title: '节点全部超时排查顺序',
+        steps: ['优先核对系统时间偏差是否超过 60 秒（常见于双系统或虚拟机）。', '检查是否同时开启多个代理软件、VPN 或残留 TUN 虚拟网卡。', '查看本地 DNS 设置是否被污染或劫持，切换公共 DNS 测试。', '确认剩余流量是否耗尽或同时在线 IP 超出套餐限制。'],
+        link: '/help/timeout/',
+        linkLabel: '阅读完整节点超时排查指南 →',
+      },
+      site: {
+        title: '官网打不开但节点仍可用',
+        steps: ['重要结论：单次官网无法访问绝不等于品牌停止运营或跑路。', '前端面板域名与实际节点入口通常分离部署，域名遭屏蔽或更换是常见现象。', '通过已核验的官方通知渠道核实是否启用备用域名。', '切勿点击来源不明的仿冒镜像网站并输入账号密码。'],
+        link: '/help/website/',
+        linkLabel: '阅读官网打不开核验指引 →',
+      },
+      traffic: {
+        title: '流量异常消耗排查顺序',
+        steps: ['先用流量倍率计算器确认账单记录是否含高倍率节点（如 2x、3x、5x）。', '检查后台是否有局域网设备共享代理或云盘/视频自动更新。', '核对重置日期究竟是自然月 1 日还是从购买日起每 30 天滚动。', '若怀疑订阅地址泄露，在官方后台立即重置订阅链接。'],
+        link: '/help/traffic/',
+        linkLabel: '阅读流量异常核查说明 →',
+      },
+    };
+    const out = document.getElementById('dg-out')!;
+    const btns = Array.from(document.querySelectorAll('#dg-buttons button')) as HTMLButtonElement[];
+    const render = (k: string) => {
+      const d = MAP[k]!;
+      btns.forEach((b) => { b.className = b.dataset.sym === k ? 'btn btn-primary' : 'btn btn-outline'; });
+      out.innerHTML = `<div class="panel" style="border-left:4px solid var(--primary);"><h2 style="margin:0 0 10px;font-size:20px;">${d.title}</h2><ol style="margin:0 0 14px;padding-left:20px;">${d.steps.map((s) => `<li style="margin-bottom:6px;">${s}</li>`).join('')}</ol><a href="${d.link}" style="font-weight:800;color:var(--primary-dark);">${d.linkLabel}</a></div>`;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => render(b.dataset.sym!)));
+    render('sub');
+  </script>
+</ArticleLayout>

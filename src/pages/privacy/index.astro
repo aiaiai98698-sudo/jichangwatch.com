@@ -1,0 +1,23 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="隐私政策 - 机场观察"
+  h1="隐私政策"
+  description="机场观察隐私声明：工具全部本地浏览器运行，不收集、不存储、不传输私人订阅链接、账号密码或支付凭证。"
+  lead="机场观察坚持最小数据原则。本站为纯静态架构，站内全部查询与计算工具均在你的浏览器本地完成。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '隐私政策', url: '/privacy/' }]}
+  canonicalPath="/privacy/"
+  badge="隐私说明"
+>
+  <article class="prose">
+    <h2>我们不会收集什么？</h2>
+    <ul>
+      <li>不收集任何私人机场订阅 URL、节点密钥、代理账号或密码。</li>
+      <li>不接入侵入式跨站广告追踪脚本，不对推广外链擅自拼接额外个人追踪参数。</li>
+      <li>站内搜索（Pagefind）索引完全在本地加载检索，不向第三方搜索引擎回传私人查询。</li>
+    </ul>
+    <h2>本地保存说明</h2>
+    <p>如你通过站长 Telegram 提交纠错信息，仅用于核实与改进公开档案，不会向外出售或传播。</p>
+  </article>
+</ArticleLayout>

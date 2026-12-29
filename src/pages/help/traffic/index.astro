@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/help-traffic.md';
+---
+<ArticleLayout
+  title="机场流量异常消耗怎么办？倍率、重置与泄露排查 | 机场观察"
+  h1="流量异常"
+  description="从节点倍率、重置周期错位、后台大流量应用及订阅泄露四个角度排查机场流量异常扣减。"
+  lead="感到流量“掉得特别快”，多数情况下与高倍率节点或后台云盘/系统更新有关。切勿把已计费流量重复乘倍率。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }, { name: '流量异常', url: '/help/traffic/' }]}
+  canonicalPath="/help/traffic/"
+  badge="故障排查"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

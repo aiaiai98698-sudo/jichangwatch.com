@@ -1,0 +1,70 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { CLIENTS } from '@lib/data';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+const dataJson = JSON.stringify(CLIENTS.map((c) => ({
+  id: c.clientId,
+  name: c.name,
+  platforms: c.platforms,
+  platformsRaw: c.platformsRaw,
+  topic: c.researchTopic,
+  checkedOn: c.checkedOn,
+  path: c.canonicalPath,
+  officialUrl: c.officialUrl,
+})));
+---
+<ArticleLayout
+  title="客户端更新与兼容核对工具 - 机场观察"
+  h1="客户端更新核对"
+  description="按操作系统与客户端名称筛选 28 款代理客户端的核对日期、研究方向与官方入口。"
+  lead="机场订阅能否正常导入取决于服务端下发格式、客户端内核版本与系统架构。本工具基于 2026-12-09 核对的 28 款客户端档案。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '客户端更新核对', url: '/tools/client-check/' },
+  ]}
+  canonicalPath="/tools/client-check/"
+  badge="兼容核对"
+  jsonLd={[buildSoftwareAppLd({ name: '客户端更新核对工具', description: '按平台筛选28款代理客户端与官方入口', url: '/tools/client-check/' })]}
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="cck-plat">运行平台</label><select id="cck-plat" class="select"><option value="">全部平台</option><option value="Windows">Windows</option><option value="macOS">macOS</option><option value="Android">Android</option><option value="iOS">iOS / iPadOS</option><option value="Linux">Linux</option><option value="OpenWrt">OpenWrt</option></select></div>
+    <div class="field"><label for="cck-kw">客户端或内核关键词</label><input id="cck-kw" type="text" class="input" placeholder="如 Clash / Mihomo / sing-box / Shadowrocket" /></div>
+  </section>
+  <div id="cck-summary" style="font-size:14px;color:var(--muted);margin:14px 0 8px;"></div>
+  <div id="cck-list" class="grid-2"></div>
+
+  <script type="application/json" id="cck-data" set:html={dataJson} />
+  <script>
+    const clients = JSON.parse(document.getElementById('cck-data')?.textContent || '[]');
+    const platEl = document.getElementById('cck-plat') as HTMLSelectElement;
+    const kwEl = document.getElementById('cck-kw') as HTMLInputElement;
+    const sumEl = document.getElementById('cck-summary')!;
+    const listEl = document.getElementById('cck-list')!;
+    const esc = (s: string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    const render = () => {
+      const p = platEl.value;
+      const kw = kwEl.value.trim().toLowerCase();
+      const matched = clients.filter((c: any) => {
+        if (p && !c.platforms.includes(p)) return false;
+        if (kw && !(c.name.toLowerCase().includes(kw) || c.topic.toLowerCase().includes(kw) || c.id.includes(kw))) return false;
+        return true;
+      });
+      sumEl.textContent = `共匹配 ${matched.length} / ${clients.length} 款客户端（仅反映档案核对日期，不保证适配全部机场私有协议）。`;
+      listEl.innerHTML = matched.map((c: any) => `
+        <article class="panel" style="padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <a href="${esc(c.path)}" style="font-weight:900;font-size:17px;color:var(--primary-dark);">${esc(c.name)}</a>
+            <span class="badge badge-muted">${esc(c.checkedOn)}</span>
+          </div>
+          <p style="margin:0 0 6px;font-size:13px;color:var(--text-secondary);">平台：${esc(c.platformsRaw)}</p>
+          <p style="margin:0;font-size:13px;color:var(--muted);">核对重点：${esc(c.topic)}</p>
+        </article>
+      `).join('') || '<div class="callout-soft">无匹配客户端，请放宽平台或关键词条件。</div>';
+    };
+    platEl.addEventListener('change', render);
+    kwEl.addEventListener('input', render);
+    render();
+  </script>
+</ArticleLayout>

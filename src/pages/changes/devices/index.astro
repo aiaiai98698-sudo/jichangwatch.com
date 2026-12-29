@@ -1,0 +1,36 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { CONFLICTS, DISCLOSURE_RESEARCH } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/devices.md';
+const devDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'device_limit');
+const ipDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'online_ip');
+const devConflicts = CONFLICTS.filter((c) => c.field === 'deviceLimit');
+---
+<ArticleLayout
+  title="设备限制 - 设备绑定、同时在线IP与并发连接核验 | 机场观察"
+  h1="设备限制"
+  description="拆分机场设备限制的三个独立维度：终端绑定数、同时在线公网 IP 数与并发连接限制。"
+  lead="宣传“不限设备”并不等同于允许无限公网 IP 同时在线或无风控分享。未提供原文时一律标记为未知，严禁补写为无限设备。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '设备限制', url: '/changes/devices/' }]}
+  canonicalPath="/changes/devices/"
+  badge="变化追踪"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '设备规则核对器', href: '/tools/device-limit/', note: '输入条款文本判定限制维度' },
+    { label: '多设备机场专题', href: '/recommend/multi-device/', note: '查看设备规则披露较清晰的档案' },
+  ]}
+>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">{devDim?.statedPending ?? 0}</div><div class="stat-label">已记载设备说明套餐</div></div>
+    <div class="stat-card"><div class="stat-value">{devDim?.unknown ?? 0}</div><div class="stat-label">设备限制未知套餐</div></div>
+    <div class="stat-card"><div class="stat-value">{ipDim?.unknown ?? 0}</div><div class="stat-label">在线IP限制未知套餐</div></div>
+  </div>
+  {devConflicts.length > 0 && (
+    <div class="callout-soft">
+      <strong>已知设备字段冲突：</strong>{devConflicts.map((c) => `${c.brandId} — ${c.summary}`).join('；')}
+    </div>
+  )}
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

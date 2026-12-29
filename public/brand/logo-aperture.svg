@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="48" height="48" role="img" aria-label="机场观察红色光圈标志">
+  <defs>
+    <clipPath id="jw-circle">
+      <circle cx="50" cy="50" r="46"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#jw-circle)" fill="#D71912">
+    <path d="M50 4 A46 46 0 0 1 88 24 L59 38 L44 6 Z"/>
+    <path d="M90 29 A46 46 0 0 1 92 71 L62 56 L62 39 Z"/>
+    <path d="M88 76 A46 46 0 0 1 52 96 L42 63 L60 58 Z"/>
+    <path d="M46 96 A46 46 0 0 1 11 74 L41 60 L54 90 Z"/>
+    <path d="M9 69 A46 46 0 0 1 10 28 L39 42 L39 59 Z"/>
+    <path d="M13 23 A46 46 0 0 1 48 4 L55 37 L38 41 Z"/>
+  </g>
+  <circle cx="50" cy="50" r="14" fill="none" stroke="#FAF7F2" stroke-width="2.5"/>
+  <circle cx="50" cy="50" r="11.5" fill="#FAF7F2"/>
+</svg>

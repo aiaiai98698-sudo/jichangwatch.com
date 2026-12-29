@@ -1,0 +1,25 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../content/topics-deep/speedtest.md';
+---
+<ArticleLayout
+  title="机场测速 - 采样方法、统计口径与未实测声明 | 机场观察"
+  h1="机场测速"
+  description="说明机场观察的测速记录标准、成功率计算公式（失败计入分母、未执行不计入、0分母返回未知）及当前未实测边界。"
+  lead="本轮工程未获授权实施外部网络性能探测。本站拒绝将商家标称峰值带宽写成实测速度，所有品牌当前实测结果均如实标注为“未测试”。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场测速', url: '/speedtest/' }]}
+  canonicalPath="/speedtest/"
+  badge="使用与核验"
+  relatedLinks={[
+    { label: '晚高峰测速规范', href: '/speedtest/peak/', note: '高峰与非高峰分组对照要求' },
+    { label: '网络异常自查向导', href: '/tools/diagnosis/', note: '本地测速前先排除系统与 DNS 问题' },
+    { label: '核验方法总览', href: '/methodology/', note: '查看证据分级与统计规范' },
+  ]}
+>
+  <div class="callout-soft">
+    <strong>当前状态：</strong>实测样本库 = 0（未执行）。以下公布本站未来接入授权实测数据时必须遵循的记录字段与统计公式。
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

@@ -1,0 +1,27 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="技术知识中心 - 线路协议、VPN区别与代理基础 | 机场观察"
+  h1="技术知识中心"
+  description="整理跨境网络传输架构、常见代理协议与消费决策基础知识。"
+  lead="用中立、可核验的方式解释行业术语，帮助你在阅读套餐参数时看懂真实含义与宣传边界。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '技术知识', url: '/knowledge/' }]}
+  canonicalPath="/knowledge/"
+  badge="技术知识"
+>
+  <div class="grid-2">
+    <a href="/knowledge/network/" class="panel" style="text-decoration:none;">
+      <strong style="font-size:18px;color:var(--primary-dark);">线路协议详解（IEPL/IPLC/BGP） →</strong>
+      <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">拆解传输路径与商家标称参数的核验重点。</span>
+    </a>
+    <a href="/knowledge/vpn-vs-airport/" class="panel" style="text-decoration:none;">
+      <strong style="font-size:18px;color:var(--primary-dark);">VPN 与机场有什么区别？ →</strong>
+      <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">比较计费模式、客户端生态、隐私边界与适用场景。</span>
+    </a>
+    <a href="/knowledge/proxy-protocols/" class="panel" style="text-decoration:none;">
+      <strong style="font-size:18px;color:var(--primary-dark);">主流代理协议对比（SS/VMess/VLESS/Trojan/HY2/TUIC） →</strong>
+      <span style="display:block;font-size:14px;color:var(--text-secondary);margin-top:4px;">解释底层传输差异、客户端兼容与选购注意点。</span>
+    </a>
+  </div>
+</ArticleLayout>

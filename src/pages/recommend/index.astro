@@ -1,0 +1,76 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import PromoBanner from '@components/brand/PromoBanner.astro';
+import { BRANDS, PLANS, formatPrice } from '@lib/data';
+import { Content as DeepBody } from '../../content/topics-deep/recommend.md';
+
+const featured = BRANDS.slice(0, 18).map((b) => {
+  const bPlans = PLANS.filter((p) => p.brandId === b.brandId && !p.isConflict && !p.isCustom && !p.isTopup && !p.isEligibility);
+  const monthly = bPlans.filter((p) => p.hasTrueMonthly && p.trueMonthlyPrice !== null);
+  const minMonthly = monthly.length > 0 ? Math.min(...monthly.map((p) => p.trueMonthlyPrice!)) : null;
+  const oneTime = bPlans.filter((p) => p.isOneTime && p.lowestInitialAmount !== null);
+  return { ...b, planCount: PLANS.filter((p) => p.brandId === b.brandId).length, minMonthly, hasOneTime: oneTime.length > 0 };
+});
+---
+<ArticleLayout
+  title="机场推荐 - 按客观条件与场景筛选已建档品牌 | 机场观察"
+  h1="机场推荐"
+  description="基于79家授权建档品牌与560档套餐规则，按真实月付、一次性备用、多设备与历史核验状态提供客观选购入口。"
+  lead="机场观察坚持“先核对规则与风险，再决定是否购买”。以下场景入口按真实字段归类，商业推广位置不影响客观排序与冲突标注。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场推荐', url: '/recommend/' }]}
+  canonicalPath="/recommend/"
+  badge="品牌与选购"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '机场价格总表', href: '/prices/', note: '716个报价分支原价与折算月均' },
+    { label: '真月付机场筛选', href: '/prices/monthly/', note: '严格剔除仅年付折算月均套餐' },
+    { label: '变更查询系统', href: '/tools/change-check/', note: '购买前先查历史基线与资料冲突' },
+  ]}
+>
+  <PromoBanner />
+
+  <section style="margin-top:24px;">
+    <h2 style="font-size:22px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:6px;margin-bottom:14px;">按选购场景直达</h2>
+    <div class="grid-3">
+      <a href="/recommend/stable/" class="panel" style="text-decoration:none;"><strong>稳定导向核验清单 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">重点看条款透明度与未冲突基线（未实测不虚构稳定性排名）</span></a>
+      <a href="/recommend/value/" class="panel" style="text-decoration:none;"><strong>性价比与折算口径 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">同口径区分首付、折算月均与真实单月价</span></a>
+      <a href="/recommend/dedicated/" class="panel" style="text-decoration:none;"><strong>专线声明档案 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">整理标称 IEPL/IPLC 的套餐与核验提示</span></a>
+      <a href="/recommend/established/" class="panel" style="text-decoration:none;"><strong>老牌年份记载核验 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">保留来源记载与年份冲突（如 JC-014）</span></a>
+      <a href="/recommend/multi-device/" class="panel" style="text-decoration:none;"><strong>多设备规则专题 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">拆解设备绑定、在线 IP 与并发连接</span></a>
+      <a href="/backup/" class="panel" style="text-decoration:none;"><strong>备用不限时流量包 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">按次总量扣减方案，与周期订阅分表</span></a>
+      <a href="/rankings/" class="panel" style="text-decoration:none;"><strong>机场排行与核验基准 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">按覆盖率与冲突数客观排序，拒绝假榜</span></a>
+      <a href="/prices/ultra-low/" class="panel" style="text-decoration:none;"><strong>超低价/一元机场风险核验 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">排查周期障眼法、高倍率与超售风险</span></a>
+      <a href="/articles/" class="panel" style="text-decoration:none;"><strong>深度决策文章库 →</strong><span style="display:block;font-size:13px;color:var(--muted);margin-top:4px;">月付vs年付、优惠码续费、状态与设备避坑</span></a>
+    </div>
+  </section>
+
+  <section style="margin-top:28px;">
+    <h2 style="font-size:22px;font-weight:900;border-bottom:2px solid var(--text);padding-bottom:6px;margin-bottom:14px;">按档案原序浏览部分品牌（含真实字段）</h2>
+    <div class="callout" style="margin-bottom:14px;">
+      <strong>列表与实测说明：</strong>严格遵循授权数据库 JC 编号原序展示，不代表实测性能排名。本表全部品牌当前独立网络实测状态均为「<strong>未测试</strong>」（未实施外部测速，切勿将标称带宽当作实测速度）。
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>编号</th><th>品牌</th><th>建档套餐数</th><th>真月付最低列示</th><th>含一次性包</th><th>档案类型</th><th style="text-align:right;white-space:nowrap;">核验</th></tr></thead>
+        <tbody>
+          {featured.map((b) => (
+            <tr>
+              <td style="font-family:var(--font-mono);font-size:12px;">{b.brandId}</td>
+              <td style="white-space:nowrap;"><a href={b.canonicalPath} style="font-weight:800;color:var(--primary-dark);">{b.name}</a></td>
+              <td style="white-space:nowrap;">{b.planCount} 档</td>
+              <td style="white-space:nowrap;">{b.minMonthly !== null ? `${formatPrice(b.minMonthly)}/月` : '无真月付/待核验'}</td>
+              <td style="white-space:nowrap;">{b.hasOneTime ? '有' : '无记录'}</td>
+              <td style="white-space:nowrap;"><span class="badge badge-muted">{b.group === 'promo' ? '推广资料组' : '中立档案组'}</span></td>
+              <td style="text-align:right;white-space:nowrap;"><a href={`/tools/change-check/?brand=${b.brandId}`} style="font-weight:700;color:var(--primary-dark);text-decoration:none;">查变更 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:10px;"><a href="/airports/" class="btn btn-outline">查看全部 79 家品牌完整导航 →</a></p>
+  </section>
+
+  <article class="prose" style="margin-top:26px;">
+    <DeepBody />
+  </article>
+</ArticleLayout>

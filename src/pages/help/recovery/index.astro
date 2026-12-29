@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/help-recovery.md';
+---
+<ArticleLayout
+  title="服务状态恢复核对清单 - 节点、额度与账期确认 | 机场观察"
+  h1="状态恢复核对"
+  description="服务经历异常维护或域名迁移恢复后，用户与观察者应逐项核验的恢复清单。"
+  lead="官网恢复打开或部分节点亮绿，并不代表全部套餐权益与规则均已恢复原状。建议按下列五项复核。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }, { name: '状态恢复核对', url: '/help/recovery/' }]}
+  canonicalPath="/help/recovery/"
+  badge="故障排查"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

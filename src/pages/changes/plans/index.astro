@@ -1,0 +1,98 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as Part1, getHeadings as getH1 } from '../../../content/pillars/plan-changes-part1.md';
+import { Content as Part2, getHeadings as getH2 } from '../../../content/pillars/plan-changes-part2.md';
+import { Content as Part3, getHeadings as getH3 } from '../../../content/pillars/plan-changes-part3.md';
+import { Content as Part4, getHeadings as getH4 } from '../../../content/pillars/plan-changes-part4.md';
+import { BILLING_RESEARCH, SITE } from '@lib/data';
+
+const headings = [...getH1(), ...getH2(), ...getH3(), ...getH4()];
+const s = BILLING_RESEARCH.sampleSummary;
+---
+<ArticleLayout
+  title="机场套餐变更怎么看？价格、流量、设备限制、续费政策与老用户权益完整指南 - 机场观察"
+  h1="机场套餐变更怎么看？价格、流量、设备限制、续费政策与老用户权益完整指南"
+  description="机场观察 S++ 旗舰核心支柱：系统拆解机场套餐变化类型、三层事实版本模型、首付与周期口径、新老用户适用范围、流量倍率、设备限制与退款规则核验。"
+  lead="机场套餐调整不仅涉及标价升降，更常发生在账期结构、流量倍率、重置方式、设备风控与续费资格之中。本文给出可复算的完整核验框架与真实数据库案例。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '变化追踪', url: '/changes/' },
+    { name: '套餐变更指南', url: '/changes/plans/' },
+  ]}
+  canonicalPath="/changes/plans/"
+  badge="S++ 核心支柱 · P0"
+  dateModified={SITE.lastBuildDate}
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    {
+      q: '机场涨价后老用户一定受影响吗？',
+      a: '不一定。必须以品牌官方公告是否明确覆盖续费或有效期内用户为依据；缺乏公告时应标记为待核验，不能从新购页面改价自动推断老用户同步涨价。',
+    },
+    {
+      q: '年付 99 元折算 8.25 元/月算月付机场吗？',
+      a: '不算。只要不存在经核验的按月单独购买付款分支，该套餐就只能标注折算月均，不得纳入真实月付筛选或月付榜单。',
+    },
+    {
+      q: '卡片和详情写的流量额度不一致怎么处理？',
+      a: '按资料冲突（CONFLICT）状态隔离，完整保留两处原始证据并暂停确定排序。例如环球梯 JC-030-P11（650GB vs 1000GB）在核实前不输出单值结论。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '打开品牌及套餐变更查询', href: '/tools/change-check/', note: '查询79家品牌560档套餐的基线与冲突' },
+    { label: '付款分支复杂度研究', href: '/research/billing-branches/', note: '查看71/544多周期套餐完整复算数据' },
+    { label: '如何快速查证套餐是否已变更', href: '/guides/how-to-verify-plan/', note: '操作级证据核验与截图保存清单' },
+  ]}
+>
+  <div class="callout-soft" style="margin-top:0;">
+    <strong>精简答案（Answer-First）：</strong>判断一次机场套餐变更是否影响你，请依次核对：① 品牌与套餐稳定 ID 是否一致；② 付款周期、币种与价格口径是否可比；③ 官方公告是否覆盖你的身份（新购、续费或有效期内）；④ 公告日期与实际生效日期是否分离；⑤ 是否存在资料冲突。立即使用 <a href="/tools/change-check/" style="font-weight:800;color:var(--primary-dark);">变更查询系统</a> 或 <a href="/tools/plan-diff/" style="font-weight:800;color:var(--primary-dark);">新旧套餐比较工具</a>。
+  </div>
+
+  <div class="grid-4" style="margin:20px 0;">
+    <div class="stat-card"><div class="stat-value">{s.totalBrands}</div><div class="stat-label">建档品牌总数</div></div>
+    <div class="stat-card"><div class="stat-value">{s.totalPlans}</div><div class="stat-label">去重套餐 ID</div></div>
+    <div class="stat-card"><div class="stat-value">{s.totalOfferBranches}</div><div class="stat-label">可解析报价分支</div></div>
+    <div class="stat-card"><div class="stat-value">{s.multiPeriodSharePct}%</div><div class="stat-label">多周期套餐占比（71/544）</div></div>
+  </div>
+
+  <details class="toc-mobile" data-pagefind-ignore="all">
+    <summary>章节目录（共 {headings.length} 章）</summary>
+    <div class="toc-mobile-body">
+      <ul class="toc-list" style="margin-top:8px;">
+        {headings.map((h) => (
+          <li><a href={`#${h.slug}`}>{h.text}</a></li>
+        ))}
+      </ul>
+    </div>
+  </details>
+
+  <div class="editorial-layout">
+    <div class="editorial-main">
+      <article class="prose" data-pillar-body="true">
+        <Part1 />
+        <Part2 />
+        <Part3 />
+        <Part4 />
+      </article>
+    </div>
+
+    <aside class="editorial-sidebar" aria-label="文章章节目录与快捷工具" data-pagefind-ignore="all">
+      <div class="toc-card">
+        <p class="toc-title">章节目录（共 {headings.length} 章）</p>
+        <ul class="toc-list">
+          {headings.map((h) => (
+            <li><a href={`#${h.slug}`}>{h.text}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="toc-card">
+        <p class="toc-title">核验工具快捷入口</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="/tools/change-check/" class="btn btn-primary" style="width:100%;height:36px;font-size:13px;">打开变更查询系统</a>
+          <a href="/tools/plan-diff/" class="btn btn-outline" style="width:100%;height:36px;font-size:13px;">新旧套餐版本比较</a>
+          <a href="/tools/renewal/" class="btn btn-outline" style="width:100%;height:36px;font-size:13px;">续费影响核对器</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</ArticleLayout>

@@ -1,0 +1,45 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BILLING_RESEARCH } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/price-changes.md';
+---
+<ArticleLayout
+  title="机场价格变化、涨价、降价与套餐停售核验 | 机场观察"
+  h1="机场价格变化与涨降价核验"
+  description="专门承接机场价格变化、机场涨价、机场降价、机场套餐调整与机场套餐停售查询，解释同口径比较、折算陷阱与续费影响。"
+  lead="看到数字变大不一定是涨价，看到数字变小也不一定是降价。只有币种、周期、价格口径与适用用户完全一致，涨跌百分比才成立。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '价格变化与涨降价', url: '/changes/price-changes/' }]}
+  canonicalPath="/changes/price-changes/"
+  badge="P0 独立观察入口"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    {
+      q: '新购页面价格从 99 元/年变成 8.25 元/月均，是降价了吗？',
+      a: '不是。两者属于完全相同的资金口径，只是把年付总额除以 12 折算展示；在差异引擎中会被判定为口径不可比（INCOMPARABLE）。',
+    },
+    {
+      q: '套餐在新购页面消失，是不是一定停售跑路了？',
+      a: '不是。 missing 快照只能标记待核验（UNKNOWN），不少商家仅关闭新购入口而仍为老用户保留原档续费通道。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '新旧套餐版本比较工具', href: '/tools/plan-diff/', note: '自动拦截不同口径错误涨跌结论' },
+    { label: '续费规则专题', href: '/changes/renewal/', note: '区分新购涨价与老用户锁价' },
+    { label: '付款分支复杂度研究', href: '/research/billing-branches/', note: `${BILLING_RESEARCH.sampleSummary.multiPeriodPlanCount}/544 多周期高易混区` },
+  ]}
+>
+  <article class="prose">
+    <h2>机场涨价的四种显性与隐性形式</h2>
+    <ul>
+      <li><strong>显性调价：</strong>同一套餐、同一币种、同一账期下的标示总额直接上调。</li>
+      <li><strong>门槛上移：</strong>保留品牌但下架低价真月付入门档，改为季付或年付起购，推高首次现金支出。</li>
+      <li><strong>隐性减量与提倍率：</strong>价格不动，但月度流量缩水、取消结转或把常用节点从 1x 调至 2x—3x。</li>
+      <li><strong>优惠码收窄：</strong>取消循环折扣或将热门入门档移出可用折扣列表。</li>
+    </ul>
+    <h2>机场降价核验与“伪降价”识别</h2>
+    <p>遇到号称“降价一半”的宣传时，务必用<a href="/tools/cost/">价格计算器</a>依次核对三件事：是否把长期年付或三年付折算成月均冒充月付；是否叠加了仅限首单的新人优惠码；以及是否悄悄调低了流量额度或限制了同时在线公网 IP 数。</p>
+    <h2>套餐停售后的三步处理</h2>
+    <p>确认旧套餐是否彻底停用续费，需登录现有账户后台实际检查续费账单与官方公告，绝不单凭首页看不到商品卡片就断定停售。如确实需要迁移，建议结合<a href="/prices/monthly/">真实月付机场</a>或小额<a href="/backup/">备用一次性包</a>平稳过渡。</p>
+    <DeepBody />
+  </article>
+</ArticleLayout>

@@ -1,0 +1,32 @@
+---
+interface Props {
+  variant?: 'light' | 'dark';
+  size?: number;
+}
+const { variant = 'light', size = 48 } = Astro.props;
+const innerFill = variant === 'dark' ? '#0D0C0C' : '#FAF7F2';
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 100 100"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  style="flex-shrink:0;"
+>
+  <defs>
+    <clipPath id={`jw-ap-${variant}-${size}`}>
+      <circle cx="50" cy="50" r="46" />
+    </clipPath>
+  </defs>
+  <g clip-path={`url(#jw-ap-${variant}-${size})`} fill="#D71912">
+    <path d="M50 4 A46 46 0 0 1 88 24 L59 38 L44 6 Z" />
+    <path d="M90 29 A46 46 0 0 1 92 71 L62 56 L62 39 Z" />
+    <path d="M88 76 A46 46 0 0 1 52 96 L42 63 L60 58 Z" />
+    <path d="M46 96 A46 46 0 0 1 11 74 L41 60 L54 90 Z" />
+    <path d="M9 69 A46 46 0 0 1 10 28 L39 42 L39 59 Z" />
+    <path d="M13 23 A46 46 0 0 1 48 4 L55 37 L38 41 Z" />
+  </g>
+  <circle cx="50" cy="50" r="12.5" fill={innerFill} />
+</svg>

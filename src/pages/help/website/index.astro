@@ -1,0 +1,17 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/help-website.md';
+---
+<ArticleLayout
+  title="机场官网打不开怎么办？区分域名更换与异常核验 | 机场观察"
+  h1="官网打不开"
+  description="解释机场官网打不开但节点仍可用的常见技术原因，严禁仅凭单次不可达断定停止运营。"
+  lead="前端面板域名与后端节点入口通常分离部署。单次在某个网络出口无法打开官网，绝不等于品牌停止运营或跑路。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '故障排查', url: '/help/' }, { name: '官网打不开', url: '/help/website/' }]}
+  canonicalPath="/help/website/"
+  badge="故障排查"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

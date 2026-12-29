@@ -1,0 +1,15 @@
+---
+import { isPromoEnabled } from '@lib/data';
+const showPromo = isPromoEnabled();
+---
+{showPromo && (
+  <section class="promo-banner" aria-label="商业推广展示">
+    <div class="promo-banner-left">
+      <span class="promo-slash" aria-hidden="true"></span>
+      <span class="promo-brand">光速云</span>
+      <span class="promo-divider" aria-hidden="true">|</span>
+      <span class="promo-meta">商业推广 · 可能获得佣金（不影响客观核验结论与历史记录）</span>
+    </div>
+    <a href="/brands/guangsuyun/" class="promo-link">查看档案 &gt;</a>
+  </section>
+)}

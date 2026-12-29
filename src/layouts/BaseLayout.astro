@@ -1,0 +1,88 @@
+---
+import '@styles/global.css';
+import { SITE, isIndexable, formatDate } from '@lib/data';
+import Header from '@components/navigation/Header.astro';
+import Footer from '@components/navigation/Footer.astro';
+import { buildOrganizationLd, buildWebSiteLd } from '@lib/seo/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  dateModified?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  dateModified = SITE.lastBuildDate,
+  ogType = 'website',
+  jsonLd = [],
+  pagefindIgnore = false,
+} = Astro.props;
+
+const canonicalUrl = canonicalPath.startsWith('http')
+  ? canonicalPath
+  : `${SITE.siteUrl}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+
+const allowIndex = isIndexable() && !noindex;
+const robotsContent = allowIndex ? 'index, follow' : 'noindex, nofollow';
+
+const verifyGoogle = process.env.SITE_VERIFY_GOOGLE;
+const verifyBing = process.env.SITE_VERIFY_BING;
+const verifyBaidu = process.env.SITE_VERIFY_BAIDU;
+const verifyShenma = process.env.SITE_VERIFY_SHENMA;
+
+const graph = [buildOrganizationLd(), buildWebSiteLd(), ...jsonLd];
+const ldPayload = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsContent} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.brandNameZh} RSS`} href="/rss.xml" />
+    <meta property="og:site_name" content={SITE.brandNameZh} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={`${SITE.siteUrl}/images/og-default.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="机场观察 JichangWatch - 套餐改了，影响谁？" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE.siteUrl}/images/og-default.png`} />
+    <meta property="article:modified_time" content={formatDate(dateModified)} />
+    {verifyGoogle && <meta name="google-site-verification" content={verifyGoogle} />}
+    {verifyBing && <meta name="msvalidate.01" content={verifyBing} />}
+    {verifyBaidu && <meta name="baidu-site-verification" content={verifyBaidu} />}
+    {verifyShenma && <meta name="shenma-site-verification" content={verifyShenma} />}
+    <script type="application/ld+json" set:html={ldPayload} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">跳至正文内容</a>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : 'true'}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

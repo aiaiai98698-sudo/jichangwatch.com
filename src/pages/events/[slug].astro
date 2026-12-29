@@ -1,0 +1,81 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { EVENTS, getBrandById, statusLabelZh } from '@lib/data';
+
+export function getStaticPaths() {
+  return EVENTS.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+const { event } = Astro.props;
+const brand = getBrandById(event.brandId);
+const audienceText = event.affectedAudience.map((a) => statusLabelZh(a)).join('、');
+---
+<ArticleLayout
+  title={`${event.title} - 机场观察事件核验`}
+  h1={event.title}
+  description={event.summary}
+  lead={event.summary}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场状态', url: '/status/' },
+    { name: event.title, url: `/events/${event.slug}/` },
+  ]}
+  canonicalPath={`/events/${event.slug}/`}
+  badge={`${event.changeType} · ${statusLabelZh(event.status)}`}
+  dateModified={event.verifiedAt || event.observedAt}
+  evidenceId={event.evidenceId}
+  relatedLinks={[
+    { label: `查看 ${event.brandName} 品牌档案`, href: brand?.canonicalPath ?? '/airports/', note: '查看全部套餐与规则记录' },
+    { label: '在变更查询中打开', href: `/tools/change-check/?brand=${event.brandId}${event.planId ? `&plan=${event.planId}` : ''}`, note: '结合你的用户身份判断影响' },
+    { label: '价格变化 12 步核验清单', href: '/guides/airport-price-change-checklist/', note: '对照检查口径与冲突隔离原则' },
+    { label: '核验方法说明', href: '/methodology/', note: '了解冲突隔离与证据等级' },
+  ]}
+>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value" style="font-size:18px;">{event.announcedAt || '未提供'}</div><div class="stat-label">公告发布日期</div></div>
+    <div class="stat-card"><div class="stat-value" style="font-size:18px;">{event.observedAt}</div><div class="stat-label">首次观察日期</div></div>
+    <div class="stat-card"><div class="stat-value" style="font-size:18px;">{event.effectiveAt || '待核验'}</div><div class="stat-label">实际生效时间</div></div>
+    <div class="stat-card"><div class="stat-value" style="font-size:18px;">{event.reviewDueAt}</div><div class="stat-label">计划复核日期</div></div>
+  </div>
+
+  <article class="prose">
+    <h2>事件概述：发生了什么？</h2>
+    <p>{event.whatHappened}</p>
+    <p>本条事件归属于 <strong>{event.brandName}</strong>（稳定编号 {event.brandId}），证据编号为 {event.evidenceId}，当前核验状态为「{statusLabelZh(event.status)}」。机场观察将「公告发布日期」「本站首次观察日期」与「实际生效时间」三个时间戳严格分栏管理，绝不以文章更新日或观察日替代官方生效日。</p>
+
+    <h2>受影响套餐与范围边界</h2>
+    <p>{event.affectedPlans.length > 0 ? `根据当前掌握的资料，事件「${event.title}」直接涉及的具体对象为：${event.affectedPlans.join('、')}。` : `事件「${event.title}」作用于 ${event.brandName} 的品牌基础资料层，具体套餐是否连带受影响仍需逐档核对后台结算页。`}</p>
+
+    <h2>字段级前后对照记录</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>变更字段</th><th>原始值 / 参照</th><th>新值 / 冲突值</th><th>比对结论</th></tr></thead>
+        <tbody>
+          {event.fields.map((f) => (
+            <tr>
+              <td><strong>{f.field}</strong></td>
+              <td>{f.oldValue}</td>
+              <td>{f.newValue}</td>
+              <td><span class="badge badge-soft-red">{statusLabelZh(f.comparison)}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>适用用户分析（{event.brandName}）</h2>
+    <p>针对「{event.title}」，当前核验标记的适用用户范围为：{audienceText}。在尚未取得 {event.brandName} 官方书面公告明确界定覆盖条件之前，本站拒绝将新购页面的变化或单侧展示差异直接外推到续费用户及有效期内老用户身上。</p>
+
+    <h2>仍待核实的不确定项</h2>
+    <ul>
+      {event.uncertainties.map((u) => <li>{u}</li>)}
+    </ul>
+
+    <h2>受影响用户下一步建议</h2>
+    <p>{event.nextAction}</p>
+    <p>如果你正在评估 {event.brandName} 的续费或新购决策，建议在付款前截图留存当前套餐卡片、详情条款与收银台实付金额，并对照本页登记的计划复核日期（{event.reviewDueAt}）定期回查。如需向本站提交 {event.brandName} 的最新公告原文或纠错截图，请务必先隐去个人订阅链接、账号邮箱与支付信息。</p>
+  </article>
+</ArticleLayout>

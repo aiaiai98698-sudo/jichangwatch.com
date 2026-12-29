@@ -1,0 +1,236 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import {
+  BRANDS,
+  getPlansByBrand,
+  getOffersByPlan,
+  getConflictsByBrand,
+  getEventsByBrand,
+  getPromoForBrand,
+  formatPrice,
+  statusLabelZh,
+  type Brand,
+} from '@lib/data';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: Brand;
+}
+const { brand } = Astro.props;
+const plans = getPlansByBrand(brand.brandId);
+const conflicts = getConflictsByBrand(brand.brandId);
+const events = getEventsByBrand(brand.brandId);
+const promo = getPromoForBrand(brand.brandId);
+const peerIdx = (brand.order < BRANDS.length) ? brand.order : 0;
+const peerBrand = BRANDS[peerIdx] ?? BRANDS[0]!;
+
+const cleanPlans = plans.filter((p) => !p.isConflict && !p.isCustom && !p.isTopup && !p.isEligibility);
+const monthlyPlans = cleanPlans.filter((p) => p.hasTrueMonthly && p.trueMonthlyPrice !== null);
+const minMonthly = monthlyPlans.length > 0 ? Math.min(...monthlyPlans.map((p) => p.trueMonthlyPrice!)) : null;
+const annualPlans = cleanPlans.filter((p) => p.hasAnnual && p.annualPrice !== null);
+const minAnnual = annualPlans.length > 0 ? Math.min(...annualPlans.map((p) => p.annualPrice!)) : null;
+const oneTimeCount = cleanPlans.filter((p) => p.isOneTime).length;
+const multiPeriodCount = plans.filter((p) => p.distinctPeriodCount >= 2).length;
+const deviceKnownCount = plans.filter((p) => Boolean(p.deviceText)).length;
+const refundKnownCount = plans.filter((p) => Boolean(p.refundText)).length;
+const billingSummaryText = brand.historicalOnly
+  ? `${brand.name} 当前建档的 ${plans.length} 档套餐全部标注为历史留档报价，尚无法确认现行可购入口与续费金额，因此在做出任何现金投入前必须先通过官方渠道复核最新状态。`
+  : `${brand.name} 当前共收录 ${plans.length} 档套餐，其中 ${monthlyPlans.length} 档存在真实单月（或 30/31 天）购买分支${minMonthly !== null ? `，最低真月付列示为 ${formatPrice(minMonthly)}/月` : ''}；${annualPlans.length} 档具备明确年付分支${minAnnual !== null ? `，最低年付首次支出为 ${formatPrice(minAnnual)}/年` : ''}；另有 ${oneTimeCount} 档属于一次性按次扣减流量包，${multiPeriodCount} 档同时挂接两种及以上付款周期标签。`;
+const disclosureSummaryText = `在 ${brand.name} 的 ${plans.length} 档建档记录里，有 ${deviceKnownCount} 档写明了设备或在线限制说明，${refundKnownCount} 档给出了退款或售后线索，共检出 ${conflicts.length} 项资料冲突或待确认条目。对于尚未明确披露的字段，本档案统一视为「未知」，不会替 ${brand.name} 补写“无限设备”“随时可退”或“永久原价续费”。`;
+
+const title = `${brand.name}品牌档案、套餐价格与规则变化核验 - 机场观察`;
+const description = `${brand.name}（${brand.brandId}）观察档案：整理 ${plans.length} 档套餐、付款周期、流量与设备规则、资料冲突与变更记录。`;
+---
+<ArticleLayout
+  title={title}
+  h1={`${brand.name} 品牌档案与套餐核验`}
+  description={description}
+  lead={brand.summary}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场导航', url: '/airports/' },
+    { name: brand.name, url: brand.canonicalPath },
+  ]}
+  canonicalPath={brand.canonicalPath}
+  badge={`${brand.brandId} · ${brand.group === 'promo' ? '推广资料组' : '中立档案组'}`}
+  dateModified={brand.confirmedOn}
+  evidenceId={brand.evidenceId}
+  faqs={brand.faqs}
+  relatedLinks={[
+    { label: `查询 ${brand.name} 套餐变更`, href: `/tools/change-check/?brand=${brand.brandId}`, note: '按身份核对基线与冲突项' },
+    { label: `与 ${peerBrand.name} 同口径对比`, href: `/compare/?a=${brand.brandId}&b=${peerBrand.brandId}`, note: '直达双品牌参数并排对照表' },
+    { label: '返回 79 家品牌导航', href: '/airports/', note: '查看全部建档品牌' },
+  ]}
+>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">{plans.length}</div><div class="stat-label">建档套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{brand.foundingYear || '未载'}</div><div class="stat-label">资料记载年份</div></div>
+    <div class="stat-card"><div class="stat-value">{statusLabelZh(brand.liveSaleStatus)}</div><div class="stat-label">当前在售状态</div></div>
+    <div class="stat-card"><div class="stat-value">未测试</div><div class="stat-label">独立实测状态</div></div>
+  </div>
+
+  {brand.historicalOnly && (
+    <div class="callout-soft">
+      <strong>历史资料警示：</strong>本品牌（{brand.brandId}）当前收录的全部套餐报价仅属历史留档资料，最新在售状态与续费资格待核验，不参与当前可购价格榜。
+    </div>
+  )}
+
+  {promo && (
+    <section class="callout-soft" aria-label="授权商业推广信息">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <strong style="font-size:16px;">授权注册入口（{brand.name}）</strong>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary);">
+            含推广链接，通过链接注册可能为本站带来佣金。{promo.promoCode ? `优惠码：${promo.promoCode}。` : ''}{promo.specialNote}
+          </p>
+        </div>
+        <a
+          href={promo.promoUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="btn btn-primary"
+        >
+          前往官方注册入口 ↗
+        </a>
+      </div>
+    </section>
+  )}
+
+  {conflicts.length > 0 && (
+    <section style="margin:22px 0;">
+      <h2 style="font-size:21px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:6px;">
+        核验冲突与待确认项（{conflicts.length} 项）
+      </h2>
+      {conflicts.map((c) => (
+        <div class="panel" style="margin-top:10px;border-left:4px solid var(--primary);">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="badge badge-soft-red">{statusLabelZh(c.status)}</span>
+            <strong>{c.planName}{c.planId ? `（${c.planId}）` : ''}</strong>
+          </div>
+          <p style="margin:0 0 4px;font-size:14px;">{c.summary}</p>
+          <p style="margin:0;font-size:13px;color:var(--muted);">原始记录：{c.rawPrice} / {c.rawQuota} · 处理原则：{c.resolution}</p>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section style="margin:24px 0;">
+    <h2 style="font-size:21px;font-weight:900;border-bottom:2px solid var(--text);padding-bottom:6px;">
+      套餐基线与付款分支（{plans.length} 档）
+    </h2>
+    <p style="font-size:14px;color:var(--muted);margin:8px 0 12px;">
+      所有价格均源自授权资料基线（{brand.confirmedOn}），实际金额、优惠适用性与在售资格以实时结算页为准。一次性总量包与周期订阅已分开标注。
+    </p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>套餐ID</th><th>套餐名称</th><th>原始价格与周期</th><th>流量额度原文</th><th>报价分支</th><th>状态</th></tr></thead>
+        <tbody>
+          {plans.map((p) => {
+            const offers = getOffersByPlan(p.planId);
+            return (
+              <tr>
+                <td style="font-family:var(--font-mono);font-size:12px;white-space:nowrap;">{p.planId}</td>
+                <td>
+                  <strong>{p.rawName}</strong>
+                  {p.discountText && <div style="font-size:12px;color:var(--muted);margin-top:2px;">优惠：{p.discountText}</div>}
+                  {p.deviceText && <div style="font-size:12px;color:var(--muted);margin-top:2px;">设备：{p.deviceText}</div>}
+                </td>
+                <td>{p.pricePeriodText}</td>
+                <td>{p.quotaText}</td>
+                <td style="font-size:12px;">
+                  {offers.length > 0 ? (
+                    offers.map((o) => (
+                      <div>
+                        {o.billingPeriod}: {formatPrice(o.amount, o.currency)}
+                        {o.avgMonthly !== null ? `（月均 ${formatPrice(o.avgMonthly, o.currency)}）` : ''}
+                      </div>
+                    ))
+                  ) : (
+                    <span class="badge badge-soft-red">0 分支 / 需核对</span>
+                  )}
+                </td>
+                <td><span class={`badge ${p.isConflict ? 'badge-soft-red' : 'badge-muted'}`}>{statusLabelZh(p.observationStatus)}</span></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {events.length > 0 && (
+    <section style="margin:24px 0;">
+      <h2 style="font-size:21px;font-weight:900;border-bottom:2px solid var(--primary);padding-bottom:6px;">
+        观察时间线与已建档事件
+      </h2>
+      {events.map((ev) => (
+        <article class="panel" style="margin-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <a href={`/events/${ev.slug}/`} style="font-weight:900;font-size:16px;color:var(--primary-dark);">{ev.title}</a>
+            <span class={`badge ${ev.status === 'CONFLICT' ? 'badge-soft-red' : 'badge-red'}`}>{statusLabelZh(ev.status)}</span>
+          </div>
+          <p style="margin:0 0 4px;font-size:14px;">{ev.summary}</p>
+          <p style="margin:0;font-size:12px;color:var(--muted);">公告日期：{ev.announcedAt || '未提供'} · 观察日期：{ev.observedAt} · 生效时间：{ev.effectiveAt || '待核验'}</p>
+        </article>
+      ))}
+    </section>
+  )}
+
+  <section class="grid-2" style="margin-top:22px;">
+    <div class="panel">
+      <h3 style="margin:0 0 8px;font-size:17px;font-weight:900;">线路、地区与支付说明</h3>
+      <p style="font-size:14px;margin:0 0 8px;"><strong>支付方式：</strong>{brand.paymentMethods || '待核验'}</p>
+      {brand.paymentNotes && <p style="font-size:14px;margin:0 0 8px;color:var(--text-secondary);">{brand.paymentNotes}</p>}
+      {brand.nodeSummary && <p style="font-size:13px;margin:0;color:var(--muted);"><strong>地区与节点记载：</strong>{brand.nodeSummary}</p>}
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 8px;font-size:17px;font-weight:900;">客户端与研究焦点</h3>
+      <p style="font-size:14px;margin:0 0 8px;"><strong>研究方向：</strong>{brand.researchDirection || '基础档案观察'}</p>
+      {brand.clientSummary && <p style="font-size:13px;margin:0 0 8px;color:var(--text-secondary);"><strong>客户端说明：</strong>{brand.clientSummary}</p>}
+      <p style="font-size:13px;margin:0;color:var(--muted);"><strong>客观边界：</strong>{brand.nonPromotional ? '本品牌属中立收录档案，绝不投放推广链接或优惠码。' : '商业展示独立于事实核验结论与历史记录，关闭推广后数据保持一致。'}</p>
+    </div>
+  </section>
+
+  {brand.publicEvidenceNote && (
+    <section class="callout" style="margin-top:18px;">
+      <strong>公开活动与历史样本提示（非本站实测）：</strong>{brand.publicEvidenceNote}
+    </section>
+  )}
+
+  <article class="prose" style="margin-top:26px;">
+    <h2>{brand.name} 核验摘要与差异要点</h2>
+    <p>{brand.summary}</p>
+    {plans.length > 0 && (
+      <ul>
+        {plans.slice(0, 8).map((p) => (
+          <li>
+            <strong>{p.rawName}</strong>（{p.planId}）：{p.pricePeriodText} · {p.quotaText}
+            {p.isConflict ? '（资料冲突，暂停排序）' : p.isOneTime ? '（一次性按次包）' : p.hasTrueMonthly ? '（含真月付）' : ''}
+          </li>
+        ))}
+      </ul>
+    )}
+    {conflicts.length > 0 && (
+      <p><strong>待澄清冲突：</strong>{conflicts.map((c) => `${c.planName}（${c.summary}）`).join('；')}</p>
+    )}
+    {brand.paymentNotes && <p><strong>支付备注：</strong>{brand.paymentNotes}</p>}
+    {brand.publicEvidenceNote && <p><strong>公开样本记录（非本站实测）：</strong>{brand.publicEvidenceNote}</p>}
+  </article>
+
+  <section class="panel" style="margin-top:20px;" aria-label="核验数据概览与通用购前清单">
+    <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">{brand.name} 统计与购前自检清单</h3>
+    <p style="margin:0 0 8px;font-size:14px;color:var(--text-secondary);">{billingSummaryText}</p>
+    <p style="margin:0 0 10px;font-size:14px;color:var(--text-secondary);">{disclosureSummaryText}</p>
+    <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;">
+      <li>先在 <a href={`/tools/change-check/?brand=${brand.brandId}`}>变更查询系统</a> 按用户身份（新购/续费/有效期内）核对适用条件与优惠排除项。</li>
+      <li>下单前对比官方实时结算页与本页基线（{brand.confirmedOn}）的流量倍率、重置日及在线 IP 限制，留存截图备查。</li>
+      <li>如需横向对比同级候选，前往 <a href={`/compare/?a=${brand.brandId}&b=${peerBrand.brandId}`}>{brand.name} 与 {peerBrand.name} 同口径对照页</a> 检查差异。</li>
+    </ul>
+  </section>
+</ArticleLayout>

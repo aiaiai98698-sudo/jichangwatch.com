@@ -1,0 +1,297 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, CLIENTS, EVENTS } from '@lib/data';
+
+// Public, non-promo, clean entity & strategic intent directory for instant hybrid search
+const intentDirectory = [
+  { title: '机场推荐', url: '/recommend/', cat: '评测', desc: '按场景筛选已建档品牌与客观规则（含稳定、性价比、专线、老牌、多设备、月付、备用入口）。', terms: ['机场推荐', '推荐机场', '好用的机场', '靠谱机场', '稳定机场', '机场哪个好', '机场套餐推荐', '梯子推荐'] },
+  { title: '机场排行与客观筛选基准', url: '/rankings/', cat: '评测', desc: '拒绝虚构综合评分与商业置顶冒充第一，按字段覆盖率、冲突数与真月付起步价透明排序。', terms: ['机场推荐', '机场排行', '机场排行榜', '机场排名', '靠谱机场', '机场哪个好'] },
+  { title: '稳定机场核验清单', url: '/recommend/stable/', cat: '评测', desc: '筛选无已知双值冲突、非仅历史报价且规则说明完整的品牌（未实测不虚构稳定性排名）。', terms: ['机场推荐', '稳定机场', '靠谱机场', '稳定性'] },
+  { title: '性价比机场', url: '/recommend/value/', cat: '评测', desc: '同时展示首次实际支出与折算月均，避免仅凭低折算月均掩盖年付门槛。', terms: ['机场推荐', '机场性价比', '性价比机场', '划算机场', '便宜机场'] },
+  { title: '专线机场（IEPL / IPLC 声明汇总）', url: '/recommend/dedicated/', cat: '评测', desc: '整理资料中标称 IEPL 或 IPLC 专线的套餐与核验提示。', terms: ['机场推荐', '专线机场', 'IEPL', 'IPLC', '高速机场', '低延迟机场'] },
+  { title: '老牌机场（年份记载与冲突核验）', url: '/recommend/established/', cat: '评测', desc: '展示资料记载有运营年份的品牌并诚实提示年份冲突（如 JC-014）。', terms: ['机场推荐', '老牌机场', '靠谱机场', '运营年份'] },
+  { title: '多设备机场（设备与IP限制核验）', url: '/recommend/multi-device/', cat: '评测', desc: '筛选明确记载设备说明的套餐；未知限制绝不补写为无限设备。', terms: ['机场推荐', '多设备机场', '不限设备', '软路由机场'] },
+  { title: '机场评测（79 家品牌独立观察档案）', url: '/reviews/', cat: '评测', desc: '浏览全部 79 家机场品牌的观察档案、套餐基线、核验冲突与未实测状态。', terms: ['机场推荐', '机场评测', '机场测评', '品牌评测'] },
+  { title: '机场导航（79 家品牌完整目录）', url: '/airports/', cat: '品牌', desc: '完整收录 34 家授权推广资料组与 45 家中立档案组，支持按名称、编号与分组实时筛选。', terms: ['机场推荐', '机场导航', '机场大全', '机场列表', '机场品牌'] },
+  { title: '机场对比（同口径双品牌参数对照）', url: '/compare/', cat: '评测', desc: '支持 URL 参数预填的双品牌并排参数对照表，客观比较真月付、一次性包与冲突数。', terms: ['机场推荐', '机场对比', '机场比较', 'VS'] },
+  { title: '机场价格（716 个报价分支全量视图）', url: '/prices/', cat: '评测', desc: '全量收录 716 个报价分支，支持按品牌、套餐与周期实时筛选与渐进分页。', terms: ['机场推荐', '机场价格', '机场多少钱', '套餐价格', '季付机场', '年付机场'] },
+  { title: '月付机场（严格真月付口径）', url: '/prices/monthly/', cat: '评测', desc: '严格剔除仅支持年付折算月均的套餐，仅列示真实可单月（或30/31天）购买分支。', terms: ['机场推荐', '月付机场', '真月付', '按月付费机场'] },
+  { title: '备用机场（一次性不限时流量包）', url: '/backup/', cat: '评测', desc: '汇总按次总量扣减的备用流量包并单列冲突条目，与周期订阅分表。', terms: ['机场推荐', '备用机场', '防失联', '不限时流量包', '按量计费'] },
+  { title: '便宜机场（低首付与低折算月均分表）', url: '/prices/budget/', cat: '评测', desc: '按人民币首付从低到高排序，区分按次包与周期订阅。', terms: ['机场推荐', '便宜机场', '低价机场', '平价机场'] },
+  { title: '一元机场 / 一分机场与超低价风险核验', url: '/prices/ultra-low/', cat: '评测', desc: '客观列示首付 ≤15 元记录并警示超售、高倍率与短周期试用陷阱。', terms: ['一元机场', '一分机场', '低价机场', '便宜机场', '超低价'] },
+  { title: '大流量机场', url: '/prices/high-data/', cat: '评测', desc: '筛选 500GB/月、1TB/月及以上周期套餐，提示核对节点倍率。', terms: ['机场推荐', '大流量机场', '1TB流量'] },
+  { title: '年付机场', url: '/prices/annual/', cat: '评测', desc: '按年结算周期套餐对照，提示首付总额与资金锁定风险。', terms: ['机场推荐', '年付机场', '长期套餐'] },
+  { title: '不限时机场', url: '/prices/traffic-packs/', cat: '评测', desc: '仅列示按次总量扣减套餐，提醒核实有效期上限。', terms: ['机场推荐', '不限时机场', '永久流量', '一次性流量包'] },
+  { title: '机场优惠与授权优惠码规则', url: '/offers/', cat: '评测', desc: '展示授权推广组优惠码及排除条款（如光速云 AMM 排除永久C与轻量B）。', terms: ['机场优惠', '机场优惠码', '机场优惠更新', '折扣码'] },
+  { title: '机场选购指南（规则优先五步法）', url: '/guides/how-to-choose/', cat: '教程', desc: '按首次支出、真月付、冲突披露、客户端兼容与备用策略建立稳健选型流程。', terms: ['机场推荐', '机场怎么选', '新手选机场', '选购指南'] },
+  { title: '月付机场与年付机场怎么选？', url: '/articles/monthly-vs-annual/', cat: '教程', desc: '以光速云真实套餐为例拆解真月付、年付折算月均与锁钱风险。', terms: ['机场推荐', '月付还是年付', '月付机场', '年付机场'] },
+  { title: '机场套餐变更完整指南（S++ 24章 12,149字）', url: '/changes/plans/', cat: '变化记录', desc: '系统拆解套餐变更类型、三层事实版本、首付与周期、续费、流量、设备与退款核验。', terms: ['机场套餐变更', '套餐变更', '套餐调整', '机场套餐调整', '老用户权益'] },
+  { title: '机场动态与公告追踪', url: '/changes/announcements/', cat: '变化记录', desc: '集中追踪 5 项证据化观察事件与 19 项冲突待复核记录。', terms: ['机场动态', '机场公告', '机场观察', '机场运营状态'] },
+  { title: '机场价格变化与涨降价核验', url: '/changes/price-changes/', cat: '变化记录', desc: '专门拆解机场涨价、降价、折算陷阱与套餐停售核验逻辑。', terms: ['机场价格变化', '机场涨价', '机场降价', '机场套餐停售', '停售'] },
+  { title: '续费规则（首购与续费差异）', url: '/changes/renewal/', cat: '变化记录', desc: '核对老用户续费锁价、优惠到期与断期失效等隐性条件。', terms: ['机场续费', '续费规则', '机场老用户续费', '老用户续费'] },
+  { title: '流量重置规则', url: '/changes/traffic/', cat: '变化记录', desc: '自然月、购买日 30 天滚动、手动重置与倍率计算全解析。', terms: ['流量重置', '机场流量重置', '流量结转', '流量倍率'] },
+  { title: '设备限制变化', url: '/changes/devices/', cat: '变化记录', desc: '拆分设备绑定数、同时在线公网 IP 与并发连接限制。', terms: ['设备限制', '机场设备限制变化', '在线IP限制', '同时在线'] },
+  { title: '线路调整核验', url: '/changes/routes/', cat: '变化记录', desc: '区分架构变化、节点缩减与宣传文案改写。', terms: ['线路调整', '机场线路调整', '节点调整'] },
+  { title: '客户端更新与兼容变化', url: '/changes/clients/', cat: '变化记录', desc: '追踪 Clash/Mihomo 与 sing-box 内核迁移对订阅的影响。', terms: ['客户端更新', '订阅兼容'] },
+  { title: '退款条件核验', url: '/changes/refunds/', cat: '变化记录', desc: '排查短窗口限制、仅退站内余额与通道手续费条款。', terms: ['退款条件', '机场退款', '售后条款'] },
+  { title: '机场状态核验', url: '/status/', cat: '变化记录', desc: '服务异常、官网不可达与恢复核对记录；无证据绝不断定跑路。', terms: ['机场状态', '机场运营状态', '跑路', '失联'] },
+  { title: '品牌及套餐变更查询系统', url: '/tools/change-check/', cat: '工具', desc: '按品牌、套餐、付款周期与用户身份查询基线、冲突与复制核验摘要。', terms: ['查变更', '变更查询', '机场套餐变更', '机场推荐'] },
+  { title: '付款分支复杂度研究', url: '/research/billing-branches/', cat: '研究', desc: '复算 544 个有分支套餐与 716 个报价分支（71 个多周期占 13.05%）。', terms: ['付款分支', '研究', '多周期套餐'] },
+  { title: '消费信息披露完整度研究', url: '/research/disclosure/', cat: '研究', desc: '79 家品牌 × 12 项字段披露状态全量盘点（绝不包装为安全评分）。', terms: ['信息披露', '披露完整度', '研究'] },
+  { title: '真实月付 vs 年付折算月均实证研究', url: '/research/monthly-pricing-audit/', cat: '研究', desc: '复算单月、季付、半年付与年付首付及折算月均中位数。', terms: ['月付机场', '年付机场', '机场价格', '折算月均'] },
+  { title: '机场涨价/降价/停售 12 步核验清单', url: '/guides/airport-price-change-checklist/', cat: '教程', desc: '可打印核验对照表，逐项排除折算与优惠到期误判。', terms: ['机场涨价', '机场降价', '机场套餐停售', '核验清单'] },
+  { title: '第一次买机场新手零踩坑五步路线图', url: '/guides/first-time-airport-buying/', cat: '教程', desc: '零基础选购路线图：真月付试错、查冲突、装官方客户端。', terms: ['机场推荐', '新手买机场', '第一次买机场'] },
+  { title: '换机场怎么平稳迁移？（七步完整指南）', url: '/guides/airport-migration-guide/', cat: '教程', desc: '旧配置备份、真月付并行验证、分流规则迁移、紧急撤离与旧密钥退场。', terms: ['换机场', '机场迁移', '更换机场', '停售迁移', '旧订阅备份'] },
+  { title: '主流代理协议对比（SS/VMess/VLESS/Trojan/HY2/TUIC）', url: '/knowledge/proxy-protocols/', cat: '教程', desc: '对比六类主流代理协议传输特征与客户端兼容注意。', terms: ['代理协议', 'Shadowsocks', 'VMess', 'VLESS', 'Trojan', 'Hysteria2', 'TUIC'] },
+  { title: '代理客户端大全（28 款）', url: '/clients/', cat: '客户端', desc: '六大平台 28 款主流代理客户端实体档案与官方维护仓库入口。', terms: ['客户端', 'Clash', 'Mihomo', 'sing-box', 'Shadowrocket', 'v2rayN'] },
+  { title: '核验方法', url: '/methodology/', cat: '研究', desc: '公开三层实体模型、7 种比对结论与 6 道自动化防失真闸门。', terms: ['核验方法', '证据分级', '可比口径'] },
+];
+
+const hybridPayload = JSON.stringify({
+  intents: intentDirectory,
+  brands: BRANDS.map((b) => ({ id: b.brandId, name: b.name, path: b.canonicalPath, dir: b.researchDirection })),
+  plans: PLANS.map((p) => ({ id: p.planId, brandId: p.brandId, name: p.rawName, price: p.pricePeriodText, quota: p.quotaText })),
+  clients: CLIENTS.map((c) => ({ name: c.name, path: c.canonicalPath, plat: c.platformsRaw, topic: c.researchTopic })),
+  events: EVENTS.map((e) => ({ title: e.title, path: `/events/${e.slug}/`, summary: e.summary, brand: e.brandName })),
+});
+---
+<ArticleLayout
+  title="全站搜索 - 机场观察"
+  h1="全站搜索"
+  description="混合检索机场观察全部公开页面、79 家品牌、560 档套餐、28 款客户端与核心搜索意图直达入口。"
+  lead="优先展示最匹配的意图专题、品牌/套餐/客户端实体与 Pagefind 本地全文结果。结果排除导航噪声、重复推广、私有原始证据与测试数据。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '全站搜索', url: '/search/' }]}
+  canonicalPath="/search/"
+  badge="混合站内检索"
+  noindex={true}
+  pagefindIgnore={true}
+>
+  <section class="panel" style="padding:20px;max-width:100%;overflow:hidden;">
+    <form id="pf-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <label for="pf-input" class="sr-only">输入搜索词</label>
+      <input
+        id="pf-input"
+        type="search"
+        class="input"
+        style="flex:1 1 260px;min-width:0;"
+        placeholder="输入品牌名、套餐、变更类型、客户端（如 机场推荐、光速云、套餐变更、Clash）"
+      />
+      <button type="submit" class="btn btn-primary">搜索</button>
+      <button type="button" id="pf-clear" class="btn btn-outline">清空</button>
+    </form>
+
+    <div id="pf-cats" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;" role="group" aria-label="结果分类筛选">
+      {['全部', '品牌', '变化记录', '评测', '教程', '研究', '工具', '客户端'].map((c, idx) => (
+        <button type="button" data-cat={c} class={`btn ${idx === 0 ? 'btn-primary' : 'btn-outline'}`} style="height:32px;padding:0 12px;font-size:13px;">
+          {c}
+        </button>
+      ))}
+    </div>
+
+    <div id="pf-status" style="font-size:14px;color:var(--muted);margin-bottom:12px;">输入关键词开始检索（支持意图直达、品牌别名、套餐 ID 与全文检索）。</div>
+    <div id="pf-results" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+    <noscript>
+      <p style="margin-top:16px;color:var(--muted);">
+        当前未启用 JavaScript，请直接使用 <a href="/sitemap/">HTML 网站地图</a> 或 <a href="/airports/">79 家机场导航目录</a> 浏览内容。
+      </p>
+    </noscript>
+  </section>
+
+  <script type="application/json" id="jw-hybrid-search-data" set:html={hybridPayload} />
+  <script>
+    const hybrid = JSON.parse(document.getElementById('jw-hybrid-search-data')?.textContent || '{}');
+    const input = document.getElementById('pf-input') as HTMLInputElement | null;
+    const form = document.getElementById('pf-form');
+    const clearBtn = document.getElementById('pf-clear');
+    const statusEl = document.getElementById('pf-status');
+    const resultsEl = document.getElementById('pf-results');
+    const catBtns = Array.from(document.querySelectorAll('#pf-cats button')) as HTMLButtonElement[];
+
+    let pf: any = null;
+    let activeCat = '全部';
+
+    const CAT_URL_MAP: Record<string, string[]> = {
+      品牌: ['/brands/', '/airports/'],
+      变化记录: ['/changes/', '/events/', '/status/'],
+      评测: ['/reviews/', '/recommend/', '/compare/', '/rankings/', '/prices/', '/backup/', '/offers/'],
+      教程: ['/guides/', '/help/', '/knowledge/', '/articles/'],
+      研究: ['/research/', '/methodology/'],
+      工具: ['/tools/'],
+      客户端: ['/clients/'],
+    };
+
+    const brandMap = Object.fromEntries((hybrid.brands || []).map((b: any) => [b.id, b]));
+
+    async function loadPagefind() {
+      if (pf) return pf;
+      try {
+        const path = '/pagefind/pagefind.js';
+        pf = await import(/* @vite-ignore */ path);
+        await pf.init?.();
+        return pf;
+      } catch {
+        return null;
+      }
+    }
+
+    function matchCat(url: string, explicitCat?: string): boolean {
+      if (activeCat === '全部') return true;
+      if (explicitCat && explicitCat === activeCat) return true;
+      return (CAT_URL_MAP[activeCat] || []).some((prefix) => url.startsWith(prefix));
+    }
+
+    function renderCard(item: { title: string; url: string; excerpt: string; badge?: string }) {
+      const card = document.createElement('a');
+      card.href = item.url;
+      card.className = 'panel';
+      card.style.cssText = 'display:block;text-decoration:none;padding:14px 16px;min-width:0;overflow-wrap:break-word;';
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;';
+      const title = document.createElement('strong');
+      title.style.cssText = 'font-size:16px;color:var(--primary-dark);';
+      title.textContent = item.title;
+      head.appendChild(title);
+      if (item.badge) {
+        const b = document.createElement('span');
+        b.className = 'badge badge-soft-red';
+        b.style.cssText = 'font-size:11px;padding:1px 7px;';
+        b.textContent = item.badge;
+        head.appendChild(b);
+      }
+      const urlSpan = document.createElement('div');
+      urlSpan.style.cssText = 'font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--font-mono);';
+      urlSpan.textContent = item.url;
+      const ex = document.createElement('div');
+      ex.style.cssText = 'font-size:14px;color:var(--text-secondary);line-height:1.6;';
+      ex.innerHTML = item.excerpt;
+      card.appendChild(head);
+      card.appendChild(urlSpan);
+      card.appendChild(ex);
+      return card;
+    }
+
+    async function runSearch(query: string) {
+      const q = query.trim();
+      const ql = q.toLowerCase();
+      if (!resultsEl || !statusEl) return;
+      resultsEl.innerHTML = '';
+      if (!q) {
+        statusEl.textContent = '请输入关键词开始检索（如：机场推荐、光速云、套餐变更、续费、Clash、节点超时、JC-030-P11）。';
+        return;
+      }
+
+      const merged: Array<{ title: string; url: string; excerpt: string; badge?: string; cat?: string; score: number }> = [];
+      const seen = new Set<string>();
+      const push = (it: { title: string; url: string; excerpt: string; badge?: string; cat?: string; score: number }) => {
+        if (!it.url || seen.has(it.url)) return;
+        seen.add(it.url);
+        merged.push(it);
+      };
+
+      // 1. Strategic intent curated direct hits (guarantees canonical #1!)
+      for (const it of hybrid.intents || []) {
+        const exactTitle = it.title.toLowerCase() === ql || (it.terms || []).some((t: string) => t.toLowerCase() === ql);
+        const partial = it.title.toLowerCase().includes(ql) || it.desc.toLowerCase().includes(ql) || (it.terms || []).some((t: string) => t.toLowerCase().includes(ql) || ql.includes(t.toLowerCase()));
+        if (exactTitle || partial) {
+          push({
+            title: it.title,
+            url: it.url,
+            excerpt: it.desc,
+            badge: exactTitle ? '意图直达' : '相关专题',
+            cat: it.cat,
+            score: it.title.toLowerCase() === ql ? 100 : exactTitle ? 85 : 60,
+          });
+        }
+      }
+
+      // 2. Brands & Plans & Clients & Events exact/substring hits
+      for (const b of hybrid.brands || []) {
+        if (b.name.toLowerCase().includes(ql) || b.id.toLowerCase() === ql) {
+          push({ title: `${b.name}（${b.id}）品牌档案`, url: b.path, excerpt: `研究焦点：${b.dir || '基础观察档案'}`, badge: '品牌档案', cat: '品牌', score: b.name.toLowerCase() === ql ? 98 : 75 });
+        }
+      }
+      for (const p of hybrid.plans || []) {
+        if (p.id.toLowerCase() === ql || p.name.toLowerCase().includes(ql)) {
+          const br = brandMap[p.brandId];
+          if (br) {
+            push({ title: `${br.name} · ${p.name}（${p.id}）`, url: br.path, excerpt: `${p.price} · ${p.quota}`, badge: '套餐直达', cat: '品牌', score: p.id.toLowerCase() === ql ? 99 : 68 });
+          }
+        }
+      }
+      for (const c of hybrid.clients || []) {
+        if (c.name.toLowerCase().includes(ql) || c.topic.toLowerCase().includes(ql)) {
+          push({ title: `${c.name} 客户端档案`, url: c.path, excerpt: `${c.plat} · ${c.topic}`, badge: '客户端', cat: '客户端', score: c.name.toLowerCase() === ql ? 95 : 70 });
+        }
+      }
+      for (const e of hybrid.events || []) {
+        if (e.title.toLowerCase().includes(ql) || e.summary.toLowerCase().includes(ql) || e.brand.toLowerCase().includes(ql)) {
+          push({ title: e.title, url: e.path, excerpt: e.summary, badge: '观察事件', cat: '变化记录', score: 78 });
+        }
+      }
+
+      // 3. Pagefind full-text results (fills in deeper content hits)
+      const engine = await loadPagefind();
+      if (engine) {
+        try {
+          const res = await engine.search(q);
+          const items = await Promise.all(res.results.slice(0, 60).map((r: any) => r.data()));
+          for (const it of items) {
+            push({
+              title: it.meta?.title || it.url,
+              url: it.url,
+              excerpt: it.excerpt || '',
+              badge: '全文匹配',
+              score: 50,
+            });
+          }
+        } catch {}
+      }
+
+      const filtered = merged
+        .filter((it) => matchCat(it.url, it.cat))
+        .sort((a, b) => b.score - a.score);
+
+      if (filtered.length === 0) {
+        statusEl.textContent = `未找到与 “${q}” 匹配的${activeCat === '全部' ? '' : activeCat}结果。建议尝试更短的关键词或切换至“全部”。`;
+        return;
+      }
+      statusEl.textContent = `共找到 ${filtered.length} 条${activeCat === '全部' ? '' : activeCat}匹配结果（按相关度排序）。`;
+      for (const item of filtered.slice(0, 40)) {
+        resultsEl.appendChild(renderCard(item));
+      }
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || '全部';
+        catBtns.forEach((b) => {
+          b.className = b === btn ? 'btn btn-primary' : 'btn btn-outline';
+          b.style.cssText = 'height:32px;padding:0 12px;font-size:13px;';
+        });
+        runSearch(input?.value || '');
+      });
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input?.value || '';
+      const u = new URL(window.location.href);
+      if (q.trim()) u.searchParams.set('q', q.trim());
+      else u.searchParams.delete('q');
+      window.history.replaceState({}, '', u.toString());
+      runSearch(q);
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      if (input) input.value = '';
+      runSearch('');
+    });
+
+    const initialQ = new URLSearchParams(window.location.search).get('q') || '';
+    if (input && initialQ) {
+      input.value = initialQ;
+      runSearch(initialQ);
+    }
+  </script>
+</ArticleLayout>

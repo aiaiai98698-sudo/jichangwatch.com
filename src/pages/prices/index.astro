@@ -1,0 +1,129 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, OFFERS, PLANS, formatPrice } from '@lib/data';
+
+const brandMap = Object.fromEntries(BRANDS.map((b) => [b.brandId, b]));
+const planMap = Object.fromEntries(PLANS.map((p) => [p.planId, p]));
+const rows = OFFERS.map((o) => ({
+  ...o,
+  brand: brandMap[o.brandId],
+  plan: planMap[o.planId],
+}));
+const periods = ['全部', '月', '季', '半年', '年', '次', '30天', '31天', '90天', '两年', '三年'];
+---
+<ArticleLayout
+  title="机场价格 - 716个报价分支原价与折算月均全量视图 | 机场观察"
+  h1="机场价格"
+  description="全量展示716个已解析报价分支的币种、首次应付金额、付款周期与折算月均；一次性包与周期套餐严格分开标注。"
+  lead="严禁跨币种直接排序，也严禁将年付折算月均与真实单月价混为一谈。下方完整收录全部 716 条授权基线报价分支，支持按品牌、套餐名与付款周期实时筛选。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场价格', url: '/prices/' }]}
+  canonicalPath="/prices/"
+  badge="全量 716 分支"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '真实月付机场', href: '/prices/monthly/', note: '仅包含可单独按月购买的分支' },
+    { label: '便宜机场筛选', href: '/prices/budget/', note: '区分低首付与低折算月均' },
+    { label: '年付机场', href: '/prices/annual/', note: '按年结算周期对照' },
+    { label: '不限时流量包', href: '/prices/traffic-packs/', note: '一次性按次总量包' },
+    { label: '超低价/一元风险核验', href: '/prices/ultra-low/', note: '核查首付≤15元记录与周期陷阱' },
+  ]}
+>
+  <div class="grid-4" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">716</div><div class="stat-label">报价分支总数</div></div>
+    <div class="stat-card"><div class="stat-value">{OFFERS.filter((o) => o.billingPeriod === '月').length}</div><div class="stat-label">单月周期分支</div></div>
+    <div class="stat-card"><div class="stat-value">{OFFERS.filter((o) => o.billingPeriod === '年').length}</div><div class="stat-label">年付周期分支</div></div>
+    <div class="stat-card"><div class="stat-value">{OFFERS.filter((o) => o.billingPeriod === '次').length}</div><div class="stat-label">一次性按次分支</div></div>
+  </div>
+
+  <section class="panel" style="margin-bottom:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+    <label for="pr-search" class="sr-only">筛选报价</label>
+    <input id="pr-search" type="search" class="input" style="flex:1 1 240px;" placeholder="搜索品牌、套餐名或报价ID..." />
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" id="pr-periods">
+      {periods.map((p, i) => (
+        <button type="button" data-p={p} class={`btn ${i === 0 ? 'btn-primary' : 'btn-outline'}`} style="height:32px;padding:0 10px;font-size:12px;">{p}</button>
+      ))}
+    </div>
+  </section>
+  <p id="pr-count" style="font-size:13px;color:var(--muted);margin:0 0 8px;">共 {rows.length} 条报价分支（默认展示前 50 条以提升移动端流畅度；搜索或筛选可命中全部 {rows.length} 条）。</p>
+
+  <div class="table-wrap">
+    <table class="data-table" id="pr-table">
+      <thead><tr><th>报价ID</th><th>品牌</th><th>套餐</th><th>列示首付</th><th>周期</th><th>折算月均</th><th>额度原文</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-q={`${r.offerId} ${r.brand?.name ?? ''} ${r.plan?.rawName ?? ''}`.toLowerCase()} data-p={r.billingPeriod}>
+            <td style="font-family:var(--font-mono);font-size:12px;white-space:nowrap;">{r.offerId}</td>
+            <td>{r.brand ? <a href={r.brand.canonicalPath} style="font-weight:700;color:var(--primary-dark);">{r.brand.name}</a> : r.brandId}</td>
+            <td>{r.plan?.rawName ?? r.planId}</td>
+            <td style="white-space:nowrap;">{formatPrice(r.amount, r.currency)}</td>
+            <td style="white-space:nowrap;">{r.billingPeriod}</td>
+            <td style="white-space:nowrap;">{r.avgMonthly !== null ? `${formatPrice(r.avgMonthly, r.currency)}/月` : '不适用（按次）'}</td>
+            <td style="font-size:13px;">{r.plan?.quotaText ?? '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div id="pr-pager" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px;">
+    <button type="button" id="pr-more" class="btn btn-outline">显示更多 (+50)</button>
+    <button type="button" id="pr-all" class="btn btn-soft">展开全部 {rows.length} 条</button>
+  </div>
+
+  <article class="prose" style="margin-top:28px;">
+    <h2>阅读全量报价表的三项防误判原则</h2>
+    <p>第一，<strong>同币种比较</strong>：表中以人民币列示为主，若涉及其他币种会明确标注货币代码，请勿忽略汇率差异直接按数字排序。第二，<strong>首付总额与折算月均分离</strong>：年付、两年付和三年付分支的折算月均通常偏低，但不代表存在按该价格单独月付的入口，务必同时检查首次实际现金支出。第三，<strong>隔离冲突与特殊行</strong>：全库 560 个套餐中另有 16 条未拆出报价分支（14 条卡片与详情双值冲突、1 条免费资格行、1 条补差链接），未强行补入本表，以免掩盖核验风险。</p>
+
+    <h2>如何用本表高效筛选出适合自己的真实报价</h2>
+    <p>面对 716 条横跨多种周期的报价分支，不建议直接靠肉眼从头翻到尾。最有效率的筛选路径是先用上方周期按钮锁定可接受的现金锁定期：如果你是第一次接触某个品牌，优先点选“月”“30天”或“31天”只看真实单月入口；如果你在寻找低频防失联应急方案，直接点选“次”查看一次性按量包（并注意与<a href="/backup/">备用机场页</a>交叉核对有效期）；如果你已经验证稳定准备控制长期预算，再点击“年”比较各品牌首次年付支出与折算月均差异。</p>
+    <p>选中候选报价后，建议顺手核对三样关联信息：第一是<a href="/tools/traffic/">流量倍率规则</a>（扣除 2x/3x 高倍率后的真实单 GB 成本可能翻倍）；第二是<a href="/tools/cost/">价格计算器</a>中的次期续费原价；第三是对应品牌档案页里是否存在双值冲突或仅历史资料标注。配合这套流程看表，比盲目追逐单一低价排行可靠得多。</p>
+
+    <h2>七种常见计费标签的口径对照与避坑提醒</h2>
+    <p>本表完整保留授权数据库里的原始付款周期标签，不做粗糙合并：<strong>月 / 30天 / 31天</strong>代表接近单月的可独立结算周期，但跨年累积结算次数略有差额，详见<a href="/prices/monthly/">真实月付筛选页</a>；<strong>季 / 90天 / 半年</strong>属于中短期锁价周期，适合已经通过单月验证稳定但不想一次押满一年的用户；<strong>年 / 两年 / 三年</strong>虽然往往拉低了表中的“折算月均”，却伴随最高的首付资金锁定与规则变更敞口；<strong>次</strong>则专指按总量扣减的一次性不限时流量包，表格中折算月均统一标记为“不适用”，避免制造失真对比。</p>
+    <p>如果你正打算对比同一个套餐在两个不同时期是否涨价，请务必先前往<a href="/tools/plan-diff/">新旧套餐版本比较工具</a>锁定相同品牌 ID、套餐 ID、币种与周期标签。跨周期直接比较总额，或者把“年付折算月均”与“真月付标价”直接相减，是行业比价中最常见的两大算术错误。若发现某品牌最新收银台报价与本表基线存在差异，欢迎先截图留证并通过<a href="/contact/">联系与纠错页</a>提交脱敏信息。</p>
+  </article>
+
+  <script>
+    const qEl = document.getElementById('pr-search') as HTMLInputElement;
+    const cntEl = document.getElementById('pr-count')!;
+    const pagerEl = document.getElementById('pr-pager')!;
+    const moreBtn = document.getElementById('pr-more')!;
+    const allBtn = document.getElementById('pr-all')!;
+    const trs = Array.from(document.querySelectorAll('#pr-table tbody tr')) as HTMLTableRowElement[];
+    const btns = Array.from(document.querySelectorAll('#pr-periods button')) as HTMLButtonElement[];
+    let period = '全部';
+    let limit = 50;
+    const apply = () => {
+      const q = qEl.value.trim().toLowerCase();
+      const filtering = Boolean(q) || period !== '全部';
+      let matched = 0;
+      let shown = 0;
+      for (const tr of trs) {
+        const ok = (!q || (tr.dataset.q || '').includes(q)) && (period === '全部' || tr.dataset.p === period);
+        if (ok) {
+          matched++;
+          if (filtering || shown < limit) {
+            tr.style.display = '';
+            shown++;
+          } else {
+            tr.style.display = 'none';
+          }
+        } else {
+          tr.style.display = 'none';
+        }
+      }
+      cntEl.textContent = filtering
+        ? `筛选命中 ${matched} / ${trs.length} 条报价分支（已全部展示）。`
+        : `当前展示 ${shown} / ${trs.length} 条报价分支。`;
+      pagerEl.style.display = !filtering && shown < matched ? 'flex' : 'none';
+    };
+    moreBtn.addEventListener('click', () => { limit += 50; apply(); });
+    allBtn.addEventListener('click', () => { limit = trs.length; apply(); });
+    qEl.addEventListener('input', apply);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      period = b.dataset.p || '全部';
+      btns.forEach((x) => { x.className = x === b ? 'btn btn-primary' : 'btn btn-outline'; x.style.cssText = 'height:32px;padding:0 10px;font-size:12px;'; });
+      apply();
+    }));
+    apply();
+  </script>
+</ArticleLayout>

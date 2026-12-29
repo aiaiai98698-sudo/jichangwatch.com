@@ -1,0 +1,114 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { DISCLOSURE_RESEARCH } from '@lib/data';
+import { buildDatasetLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="消费信息披露完整度研究 - 79家品牌全量统计 | 机场观察"
+  h1={DISCLOSURE_RESEARCH.title}
+  description="逐品牌及套餐统计 12 项消费决策关键字段的记载状态（已核验、明确待复核、未知、冲突、不适用），完整展示全部 79 家品牌。"
+  lead={DISCLOSURE_RESEARCH.disclaimer}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '原创研究', url: '/research/' },
+    { name: '信息披露完整度', url: '/research/disclosure/' },
+  ]}
+  canonicalPath="/research/disclosure/"
+  badge="研究二 · 全量 79 品牌"
+  dateModified={DISCLOSURE_RESEARCH.asOfDate}
+  evidenceId={DISCLOSURE_RESEARCH.evidenceId}
+  jsonLd={[buildDatasetLd({ name: DISCLOSURE_RESEARCH.title, description: '79家品牌560档套餐12项字段披露状态统计', url: '/research/disclosure/', dateModified: DISCLOSURE_RESEARCH.asOfDate })]}
+  faqs={[
+    {
+      q: '信息披露覆盖率高的品牌，就代表速度更快或绝不会停运吗？',
+      a: '绝对不代表。覆盖率仅反映当前授权资料中留存了多少清晰字段，不构成安全评级、稳定性评分或晚高峰测速背书。',
+    },
+    {
+      q: '为什么一次性总量包在“续费价格”和“重置周期”里记为不适用？',
+      a: '因为按次总量包不存在按月自动清零和强制周期续费机制，将其算入“未知缺失”会歪曲品牌的真实披露完整度。',
+    },
+    {
+      q: '遇到表格里存在“冲突格 > 0”的品牌应该怎么处理？',
+      a: '先点击进入品牌档案和变更查询系统查看冲突原文，在获得官方明确书面答复前暂停大额年付并暂缓确定排序。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '付款分支复杂度研究', href: '/research/billing-branches/', note: '复算544个套餐的多周期结构' },
+    { label: '月付vs年付实证研究', href: '/research/monthly-pricing-audit/', note: '分离首付门槛与折算月均差异' },
+    { label: '套餐变更影响研究', href: '/research/change-impact/', note: '查看28/90/365天长期追踪框架' },
+    { label: '机场排行与核验基准', href: '/rankings/', note: '按客观字段覆盖率与冲突数浏览' },
+  ]}
+>
+  <h2 style="font-size:21px;font-weight:900;">12 项字段总体披露状态（共 560 档套餐）</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>核对维度</th><th>已核验</th><th>明确待复核</th><th>未知</th><th>资料冲突</th><th>不适用</th></tr></thead>
+      <tbody>
+        {DISCLOSURE_RESEARCH.dimensions.map((d) => (
+          <tr>
+            <td><strong>{d.label}</strong></td>
+            <td>{d.verified}</td>
+            <td>{d.statedPending}</td>
+            <td>{d.unknown}</td>
+            <td>{d.conflict > 0 ? <strong style="color:var(--primary-dark);">{d.conflict}</strong> : 0}</td>
+            <td>{d.notApplicable}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:21px;font-weight:900;margin-top:26px;">全部 79 家品牌字段记载汇总</h2>
+  <div class="panel" style="margin-bottom:12px;">
+    <label for="disc-search" class="sr-only">搜索品牌</label>
+    <input id="disc-search" type="search" class="input" style="width:100%;" placeholder="输入品牌名称或编号筛选..." />
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="disc-table">
+      <thead><tr><th>编号</th><th>品牌</th><th>套餐数</th><th>已核验格</th><th>待复核格</th><th>未知格</th><th>冲突格</th><th>字段记载覆盖率</th></tr></thead>
+      <tbody>
+        {DISCLOSURE_RESEARCH.brands.map((b) => (
+          <tr data-q={`${b.brandId} ${b.brandName}`.toLowerCase()}>
+            <td style="font-family:var(--font-mono);font-size:12px;">{b.brandId}</td>
+            <td><a href={`/brands/${b.slug}/`} style="font-weight:700;color:var(--primary-dark);">{b.brandName}</a></td>
+            <td>{b.planCount}</td>
+            <td>{b.verified}</td>
+            <td>{b.statedPending}</td>
+            <td>{b.unknown}</td>
+            <td>{b.conflict > 0 ? <strong style="color:var(--primary-dark);">{b.conflict}</strong> : 0}</td>
+            <td>{b.coveragePct}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>研究方法与 6,720 个检查单元的分类规则</h2>
+    <p>本研究对授权基线内的 79 家品牌共计 560 档套餐执行 12 个消费决策关键维度的自动化状态盘点，总计生成 6,720 个检查单元。每个单元格严格划入五种互斥状态，绝不混算：</p>
+    <ul>
+      <li><strong>已核验：</strong>授权资料中字段含义清晰、边界明确且没有与其他来源产生数值矛盾。</li>
+      <li><strong>明确待复核：</strong>商家展示页或说明中确实给出了表述，但涉及实时变化或缺少独立二次核实（如在售状态、退款承诺或宣传解锁范围）。</li>
+      <li><strong>未知：</strong>当前原始资料未提供对应字段，本站严格保留空白而绝不猜测补全（例如未写设备限制绝不视为无限设备）。</li>
+      <li><strong>资料冲突：</strong>同一品牌或套餐在不同位置存在彼此矛盾的数值或描述（典型如卡片写 650GB 而详情写 1000GB），需按隔离流程暂停确定排序。</li>
+      <li><strong>不适用：</strong>根据计费属性本身不存在该维度，例如一次性总量包天然不适用“周期续费价格”与“月度重置日”。</li>
+    </ul>
+
+    <h2>从数据分布看机场消费最常见的透明短板</h2>
+    <p>把 12 个维度摊开看就能发现一个普遍的行业规律：绝大多数品牌在“首次应付价格”和“名义流量总额”这类吸引下单的正面字段上标注得非常显眼，但一旦涉及“节点倍率细则”“老用户续费优惠资格”“同时在线公网 IP 阈值”以及“退款窗口与扣费规则”等直接影响长期成本与退出自由的条款，未知与待复核占比就会大幅攀升。</p>
+    <p>这也解释了为什么很多消费纠纷并不是商家一开卖就藏着恶意，而是消费者在下单前习惯了只扫一眼海报大字，忽略了缺失条款所代表的隐性不确定性。借助上方 79 家品牌明细表，读者可以在 10 秒内识别哪些品牌的字段记录相对完整、哪些品牌存在必须提前问清的未知格与冲突格。</p>
+
+    <h2>如何正确使用“字段覆盖率”避免误读</h2>
+    <p><strong>核心限制：</strong>覆盖率百分比仅仅代表当前授权资料中成功记载了多少明确文字字段，<strong>绝对不代表安全性更高、跑路风险更低、客服态度更好或晚高峰速度更快。</strong>同样，推广资料组因为随授权包附带了更完整的套餐与使用说明，天然在记载数量上往往高于仅含基础档案的中立组，因此在跨组对比时必须清楚这一样本来源差异。</p>
+    <p>对普通读者最实用的落脚点是：遇到覆盖率较低或冲突格不为零的品牌，不要一棒子打死，也不要盲目重仓年付；正确动作是把未知格变成工单确认清单，并把首次试用预算锁死在自己完全能承受的小额短期账期内。如需继续了解定价结构差异，可一并参阅<a href="/research/billing-branches/">付款分支复杂度研究</a>与<a href="/research/monthly-pricing-audit/">真实月付 vs 年付折算月均实证研究</a>。</p>
+  </article>
+
+  <script>
+    const el = document.getElementById('disc-search') as HTMLInputElement;
+    const rows = Array.from(document.querySelectorAll('#disc-table tbody tr')) as HTMLTableRowElement[];
+    el.addEventListener('input', () => {
+      const q = el.value.trim().toLowerCase();
+      rows.forEach((tr) => { tr.style.display = !q || (tr.dataset.q || '').includes(q) ? '' : 'none'; });
+    });
+  </script>
+</ArticleLayout>

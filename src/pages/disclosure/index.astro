@@ -1,0 +1,23 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="推广披露 - 机场观察商业展示与客观独立政策"
+  h1="推广披露"
+  description="公开机场观察的商业推广范围、光速云主推说明、推广链接属性及关闭推广后的功能独立性保证。"
+  lead="本站严格区分“商业展示”“编辑核验”“客观价格排序”与“独立性能实测”。佣金关系绝不改变变化记录、资料冲突或不利条件披露。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '推广披露', url: '/disclosure/' }]}
+  canonicalPath="/disclosure/"
+  badge="商业透明"
+>
+  <article class="prose">
+    <h2>推广组与中立档案组边界</h2>
+    <ul>
+      <li><strong>授权推广组（JC-001 至 JC-034，共 34 家）：</strong>仅在标注“含推广链接，通过链接注册可能为本站带来佣金”的前提下保留原始授权链接，所有外链均设置 <code>rel="nofollow sponsored noopener"</code> 与 <code>target="_blank"</code>。</li>
+      <li><strong>当前主推品牌：</strong>光速云（JC-001）。首页保留独立推广横幅，但主推位置绝不代表实测第一或免于规则核验；其优惠码排除条款（如永久C与轻量B不支持折扣）均如实披露。</li>
+      <li><strong>中立档案组（JC-035 至 JC-079，共 45 家）：</strong>永不自动补入任何推广链接、优惠码或购买引导。</li>
+    </ul>
+    <h2>关闭推广后的完全独立性</h2>
+    <p>本站构建管线内置 <code>PROMO_ENABLED=false</code> 隔离模式。关闭全部推广后，变更查询、品牌档案、价格计算、流量计算、研究结论与客观筛选排序保持 100% 一致。</p>
+  </article>
+</ArticleLayout>

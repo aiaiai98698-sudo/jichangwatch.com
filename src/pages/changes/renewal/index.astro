@@ -1,0 +1,30 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { DISCLOSURE_RESEARCH } from '@lib/data';
+import { Content as DeepBody } from '../../../content/topics-deep/renewal.md';
+const renewDim = DISCLOSURE_RESEARCH.dimensions.find((d) => d.key === 'renewal');
+---
+<ArticleLayout
+  title="续费规则 - 首购与续费差异、优惠到期与锁价核验 | 机场观察"
+  h1="续费规则"
+  description="核对机场首购与续费价格差异、一次性新人优惠码到期、老用户原价锁定条件与公告证据要求。"
+  lead="未取得品牌官方续费公告前，绝不能假设老用户自动保留原价，也不得由新购改价推断老用户同步涨价。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '变化追踪', url: '/changes/' }, { name: '续费规则', url: '/changes/renewal/' }]}
+  canonicalPath="/changes/renewal/"
+  badge="变化追踪"
+  evidenceId="EV-SRC-BRAND-V411"
+  relatedLinks={[
+    { label: '续费影响核对器', href: '/tools/renewal/', note: '按用户身份输出待确认清单' },
+    { label: '套餐变更万字指南', href: '/changes/plans/', note: '查看第 05—06 章续费深度分析' },
+    { label: '机场优惠规则', href: '/offers/', note: '核查首购码与排除条款' },
+  ]}
+>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value">{renewDim?.unknown ?? 0}</div><div class="stat-label">续费政策字段未知套餐数</div></div>
+    <div class="stat-card"><div class="stat-value">{renewDim?.notApplicable ?? 0}</div><div class="stat-label">一次性按次包（不适用续费）</div></div>
+    <div class="stat-card"><div class="stat-value">{renewDim?.verified ?? 0}</div><div class="stat-label">已核验锁价公告数</div></div>
+  </div>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

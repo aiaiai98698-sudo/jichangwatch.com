@@ -1,0 +1,42 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+
+const tools = [
+  { name: '品牌及套餐变更查询', href: '/tools/change-check/', desc: '按品牌、具体套餐、付款周期与用户身份查询基线记录、资料冲突、影响范围与证据来源。', tag: '核心工具' },
+  { name: '新旧套餐版本比较', href: '/tools/plan-diff/', desc: '选择任意两个真实套餐或版本进行字段对照，保留冲突与口径差异，禁止不同周期直接算涨跌。', tag: '版本引擎' },
+  { name: '续费影响核对器', href: '/tools/renewal/', desc: '区分新购、续费与有效期内用户，列出已知续费条件与待向商家确认的问题清单。', tag: '决策核验' },
+  { name: '价格与周期计算器', href: '/tools/cost/', desc: '计算首次应付金额、折算月均与真实月付资格，避免将年付折算月均误作真月付。', tag: '价格工具' },
+  { name: '流量倍率计算器', href: '/tools/traffic/', desc: '区分实际传输量与已计费流量；已计费流量不再重复乘倍率。', tag: '流量工具' },
+  { name: '设备规则核对器', href: '/tools/device-limit/', desc: '拆解设备绑定数、同时在线 IP 数与并发连接数，未知状态绝不标为无限设备。', tag: '规则工具' },
+  { name: '客户端更新核对', href: '/tools/client-check/', desc: '按运行平台、客户端名称与核对日期筛选 28 款代理客户端档案与官方入口。', tag: '客户端' },
+  { name: '网络异常自查向导', href: '/tools/diagnosis/', desc: '按本地网络、客户端配置、账户状态与服务端表现逐级排查常见连接异常。', tag: '故障诊断' },
+];
+---
+<ArticleLayout
+  title="观察与核验工具中心 - 机场观察"
+  h1="观察与核验工具中心"
+  description="8 款浏览器本地运行的机场套餐变更查询、价格周期计算、流量倍率与网络异常排查工具。"
+  lead="全部工具默认在浏览器本地计算，不上传私人订阅地址、账号、密码或令牌，关闭推广后结果完全一致。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '观察工具', url: '/tools/' }]}
+  canonicalPath="/tools/"
+  badge="工具中心"
+  jsonLd={[buildSoftwareAppLd({ name: '机场观察工具中心', description: '本地运行消费决策与变更核验工具集', url: '/tools/' })]}
+>
+  <div class="grid-2">
+    {tools.map((t) => (
+      <a href={t.href} class="panel" style="text-decoration:none;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <h2 style="margin:0;font-size:20px;font-weight:900;color:var(--text);">{t.name}</h2>
+          <span class="badge badge-red">{t.tag}</span>
+        </div>
+        <p style="margin:0;font-size:14px;color:var(--text-secondary);">{t.desc}</p>
+        <span style="font-size:14px;font-weight:700;color:var(--primary-dark);margin-top:auto;">打开工具 →</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="callout" style="margin-top:24px;">
+    <strong>隐私与客观性说明：</strong>本站所有工具均为纯前端本地计算，无外部 API 调用、无后端记录订阅信息、无虚构评分。涉及未知值或资料冲突时，结果将明确标注“待核验”或“资料冲突”。
+  </div>
+</ArticleLayout>

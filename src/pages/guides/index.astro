@@ -1,0 +1,43 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+---
+<ArticleLayout
+  title="使用教程 - 机场选购、订阅核验与客户端入门指南 | 机场观察"
+  h1="使用教程"
+  description="面向中文用户的机场选购决策、套餐变更查证、客户端配置与故障自查指南。"
+  lead="所有教程聚焦可操作的核验步骤与真实风险边界，避免盲目推荐或省略前提条件。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '使用教程', url: '/guides/' }]}
+  canonicalPath="/guides/"
+  badge="使用与核验"
+>
+  <div class="grid-2">
+    <a href="/guides/how-to-verify-plan/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">如何快速查证套餐是否已变更 →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">从官方公告、账单记录、订阅信息与客户端提示四个维度核实真实变更。</p>
+    </a>
+    <a href="/guides/how-to-choose/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">机场选购指南（规则优先） →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">按首次支出、真月付分支、设备限制、退款透明度与备用策略建立决策流程。</p>
+    </a>
+    <a href="/changes/plans/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">套餐变更完整指南（S++ 万字支柱） →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">23 章完整拆解价格、流量、设备、续费政策与老用户权益核验。</p>
+    </a>
+    <a href="/knowledge/vpn-vs-airport/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">VPN 与机场有什么区别？ →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">从计费方式、协议形态、隐私条款与客户端生态客观比较。</p>
+    </a>
+    <a href="/guides/airport-price-change-checklist/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">价格变化 12 步核验清单 →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">逐项打勾排查涨价、降价、停售与折算口径差异。</p>
+    </a>
+    <a href="/guides/first-time-airport-buying/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">第一次买机场新手路线图 →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">五步避坑指南：真月付试错、查冲突、下官方客户端。</p>
+    </a>
+    <a href="/guides/airport-migration-guide/" class="panel" style="text-decoration:none;">
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;color:var(--primary-dark);">换机场平稳迁移七步指南 →</h2>
+      <p style="margin:0;font-size:14px;color:var(--text-secondary);">旧配置备份、真月付并行验证、分流规则迁移与旧密钥退场。</p>
+    </a>
+  </div>
+</ArticleLayout>

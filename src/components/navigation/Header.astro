@@ -1,0 +1,79 @@
+---
+import { NAV, SITE } from '@lib/data';
+import Logo from '@components/brand/Logo.astro';
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = Astro.url.pathname } = Astro.props;
+---
+<header class="site-header" data-pagefind-ignore="all">
+  <div class="container">
+    <div class="header-top">
+      <a href="/" class="brand-lockup" aria-label={`${SITE.brandNameZh}首页`}>
+        <Logo variant="light" size={46} />
+        <span class="brand-text">
+          <span class="brand-zh">{SITE.brandNameZh}</span>
+          <span class="brand-domain">{SITE.domain}</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <form action="/search/" method="get" class="header-search-form" role="search" aria-label="站内搜索">
+          <svg class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <label for="global-search-input" class="sr-only">站内搜索</label>
+          <input
+            id="global-search-input"
+            type="search"
+            name="q"
+            class="header-search-input"
+            placeholder="站内搜索"
+            autocomplete="off"
+          />
+        </form>
+        <a href="/tools/change-check/" class="btn btn-primary">查变更</a>
+      </div>
+    </div>
+
+    <nav class="topic-nav" aria-label="全站24个核心专题导航">
+      {NAV.groups.map((group) => (
+        <div class="nav-row">
+          <span class="nav-group-label">{group.label}</span>
+          <ul class="nav-links">
+            {group.items.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <nav class="mobile-nav" aria-label="移动端分组导航">
+      {NAV.groups.map((group) => (
+        <details>
+          <summary>{group.label}</summary>
+          <div class="mobile-nav-grid">
+            {group.items.map((item) => (
+              <a
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.name}
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+    </nav>
+  </div>
+</header>

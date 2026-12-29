@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-preview/
+dist-nopromo/
+dist-prod/
+.astro/
+.DS_Store
+*.log
+*.zip
+.env
+.env.*
+private/
+private-release/
+screenshots/
+test-results/
+playwright-report/
+coverage/

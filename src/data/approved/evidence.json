@@ -1,0 +1,24 @@
+[
+  {
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "sourceType": "owner_authorized",
+    "title": "通用机场品牌数据库 V4.1.1 项目方核实通过版",
+    "fileName": "通用机场品牌数据库_V4.1.1_项目方核实通过版.txt",
+    "sha256": "550d10ab61a12f1f8a9b65ee9b41b5ad0f2a4b09c4ca7ae2c408814e49f52f12",
+    "confirmedOn": "2026-12-27",
+    "scope": "79家品牌、560条套餐记录、716个报价分支、34家推广资料",
+    "caveat": "记录项目方确认的资料基线，不代表实时在售状态或独立网络实测结果。",
+    "permission": "approved_internal_with_clean_projection"
+  },
+  {
+    "evidenceId": "EV-SRC-CLIENTS-V41",
+    "sourceType": "owner_authorized",
+    "title": "通用机场代理客户端大全与 SEO/GEO/AEO 知识库 V4.1",
+    "fileName": "通用机场代理客户端大全与SEO_GEO_AEO知识库_V4.1.txt",
+    "sha256": "7d40a7151402a3ae64d90880b428c4edb0a220fa732f2e0d548ac9fc44c376bd",
+    "confirmedOn": "2026-12-09",
+    "scope": "28款六大平台代理客户端实体档案",
+    "caveat": "软件功能与官方入口核对日为 2026-12-09，具体版本安装包与签名待发布前复核。",
+    "permission": "approved_internal_with_clean_projection"
+  }
+]

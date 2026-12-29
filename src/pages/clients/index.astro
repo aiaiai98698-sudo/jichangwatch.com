@@ -1,0 +1,57 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { CLIENTS } from '@lib/data';
+import { buildDatasetLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="代理客户端大全 - 六大平台28款客户端档案与官方入口 | 机场观察"
+  h1="客户端"
+  description="收录 Windows、macOS、Android、iOS/iPadOS、Linux 与 OpenWrt 六大平台共 28 款主流代理客户端实体档案、研究焦点与官方维护入口。"
+  lead="将客户端软件自身功能与机场订阅权限、套餐权益严格分开核验。点击任意客户端查看独立档案、官方仓库与常见问答。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '客户端', url: '/clients/' }]}
+  canonicalPath="/clients/"
+  badge="28款客户端档案"
+  dateModified="2026-12-09"
+  evidenceId="EV-SRC-CLIENTS-V41"
+  jsonLd={[buildDatasetLd({ name: '机场观察代理客户端实体档案', description: '28款代理客户端平台、官方入口与兼容说明', url: '/clients/', dateModified: '2026-12-09' })]}
+>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;" id="cl-filters">
+    {['全部', 'Windows', 'macOS', 'Android', 'iOS', 'Linux', 'OpenWrt'].map((p, i) => (
+      <button type="button" data-plat={p} class={`btn ${i === 0 ? 'btn-primary' : 'btn-outline'}`} style="height:34px;padding:0 12px;font-size:13px;">
+        {p}
+      </button>
+    ))}
+  </div>
+
+  <div class="grid-3" id="cl-grid">
+    {CLIENTS.map((c) => (
+      <article class="panel" data-plats={c.platforms.join(',')} style="padding:16px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <a href={c.canonicalPath} style="font-size:18px;font-weight:900;color:var(--primary-dark);text-decoration:none;">{c.name}</a>
+          <span class="badge badge-muted" style="font-size:11px;">{c.checkedOn}</span>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--text-secondary);">{c.platformsRaw}</p>
+        <p style="margin:0;font-size:13px;color:var(--muted);">{c.researchTopic}</p>
+        <a href={c.canonicalPath} style="font-size:13px;font-weight:700;margin-top:auto;">查看档案与核验问答 →</a>
+      </article>
+    ))}
+  </div>
+
+  <script>
+    const btns = Array.from(document.querySelectorAll('#cl-filters button')) as HTMLButtonElement[];
+    const cards = Array.from(document.querySelectorAll('#cl-grid article')) as HTMLElement[];
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = b.dataset.plat || '全部';
+        btns.forEach((x) => {
+          x.className = x === b ? 'btn btn-primary' : 'btn btn-outline';
+          x.style.cssText = 'height:34px;padding:0 12px;font-size:13px;';
+        });
+        cards.forEach((c) => {
+          const list = (c.dataset.plats || '').split(',');
+          c.style.display = p === '全部' || list.includes(p) ? 'flex' : 'none';
+        });
+      }),
+    );
+  </script>
+</ArticleLayout>

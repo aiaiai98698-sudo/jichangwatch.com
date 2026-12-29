@@ -1,0 +1,385 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, PLANS, OFFERS, EVENTS, CONFLICTS, SITE } from '@lib/data';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+
+const payload = JSON.stringify({
+  brands: BRANDS.map((b) => ({
+    id: b.brandId,
+    name: b.name,
+    slug: b.slug,
+    path: b.canonicalPath,
+    group: b.group,
+    historicalOnly: b.historicalOnly,
+    confirmedOn: b.confirmedOn,
+    foundingYear: b.foundingYear,
+    liveSaleStatus: b.liveSaleStatus,
+  })),
+  plans: PLANS.map((p) => ({
+    id: p.planId,
+    brandId: p.brandId,
+    name: p.rawName,
+    priceText: p.pricePeriodText,
+    quotaText: p.quotaText,
+    isOneTime: p.isOneTime,
+    isConflict: p.isConflict,
+    isCustom: p.isCustom,
+    hasTrueMonthly: p.hasTrueMonthly,
+    lowestAvgMonthly: p.lowestAvgMonthly,
+    deviceText: p.deviceText,
+    routeText: p.routeText,
+    refreshText: p.refreshText,
+    discountText: p.discountText,
+    refundText: p.refundText,
+    status: p.observationStatus,
+    confirmedOn: p.confirmedOn,
+    evidenceId: p.evidenceId,
+  })),
+  offers: OFFERS.map((o) => ({
+    offerId: o.offerId,
+    planId: o.planId,
+    currency: o.currency,
+    amount: o.amount,
+    period: o.billingPeriod,
+    avgMonthly: o.avgMonthly,
+  })),
+  events: EVENTS,
+  conflicts: CONFLICTS,
+});
+---
+<ArticleLayout
+  title="品牌及套餐变更查询系统 - 机场观察"
+  h1="品牌及套餐变更查询"
+  description="输入机场品牌、具体套餐、付款周期与用户身份，核对当前基线资料、历史变化记录、资料冲突与影响范围。"
+  lead="选择品牌与套餐后，结合新购、续费或有效期内身份，系统将返回真实基线记录、已核验冲突与证据来源。缺乏多期快照时绝不虚构“价格从未变化”。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '变更查询', url: '/tools/change-check/' },
+  ]}
+  canonicalPath="/tools/change-check/"
+  badge="核心查询系统"
+  dateModified={SITE.lastBuildDate}
+  evidenceId="EV-SRC-BRAND-V411"
+  jsonLd={[buildSoftwareAppLd({ name: '机场观察变更查询系统', description: '查询机场品牌与套餐变化、适用用户、生效时间与证据状态', url: '/tools/change-check/' })]}
+  faqs={[
+    {
+      q: '查询结果提示“暂未取得足够历史记录”是什么意思？',
+      a: '当前版本以 2026-12-27 授权基线为观察起点，尚未取得连续多期外部快照。在只有单期资料时，本站禁止输出“价格从未变化”或“长期稳定”。',
+    },
+    {
+      q: '新购价格变化会自动影响老用户续费吗？',
+      a: '不能自动推断。只有取得官方公告明确说明覆盖续费或有效期内用户时，系统才会标记为受影响；否则统一标注为待核验或未知。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '新旧套餐版本比较', href: '/tools/plan-diff/', note: '手工或选库对比两套套餐口径差异' },
+    { label: '套餐变更万字指南', href: '/changes/plans/', note: '系统理解变更类型、设备与续费规则' },
+    { label: '79家品牌导航', href: '/airports/', note: '按字母或分组检索全部品牌档案' },
+  ]}
+>
+  <section class="panel" aria-label="变更查询条件">
+    <form id="cc-form" class="form-grid">
+      <div class="field">
+        <label for="cc-brand">1. 选择或搜索品牌</label>
+        <input id="cc-brand" type="text" list="cc-brand-list" class="input" placeholder="输入品牌名或 JC 编号（如 光速云）" autocomplete="off" />
+        <datalist id="cc-brand-list">
+          {BRANDS.map((b) => <option value={b.name}>{b.brandId}</option>)}
+        </datalist>
+      </div>
+      <div class="field">
+        <label for="cc-plan">2. 选择具体套餐</label>
+        <select id="cc-plan" class="select">
+          <option value="">全部套餐 / 请先选品牌</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cc-period">3. 付款周期</label>
+        <select id="cc-period" class="select">
+          <option value="">全部周期</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="cc-audience">4. 你的用户身份</label>
+        <select id="cc-audience" class="select">
+          <option value="UNKNOWN">尚未确认身份</option>
+          <option value="NEW_PURCHASE">新购用户</option>
+          <option value="RENEWAL">续费用户</option>
+          <option value="ACTIVE_SUBSCRIBER">有效期内用户</option>
+        </select>
+      </div>
+    </form>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+      <button type="button" id="cc-run" class="btn btn-primary">查询变更记录</button>
+      <button type="button" id="cc-copy" class="btn btn-outline">复制核验摘要</button>
+      <button type="button" id="cc-reset" class="btn btn-outline">清空重置</button>
+      <button type="button" id="cc-sample-gsy" class="btn btn-soft">示例：光速云 · 轻量B版</button>
+      <button type="button" id="cc-sample-hqt" class="btn btn-soft">示例：环球梯 · 冲突套餐 P11</button>
+      <span id="cc-copy-msg" aria-live="polite" style="font-size:13px;color:var(--primary-dark);align-self:center;font-weight:700;"></span>
+    </div>
+  </section>
+
+  <section id="cc-output" style="margin-top:22px;" aria-live="polite">
+    <div class="callout">
+      请输入或选择品牌后点击“查询变更记录”。也可以点击上方示例按钮查看<strong>首次观察基线</strong>与<strong>资料冲突隔离</strong>两种典型输出。
+    </div>
+  </section>
+
+  <noscript>
+    <div class="callout" style="margin-top:16px;">
+      未启用 JavaScript 时，请直接访问 <a href="/airports/">机场导航目录</a> 或查看已建档事件记录（如 <a href="/events/huanqiuti-p11-quota-conflict/">环球梯 JC-030-P11 额度冲突</a>、<a href="/events/guangsuyun-v411-baseline/">光速云基线记录</a>）。
+    </div>
+  </noscript>
+
+  <script type="application/json" id="cc-data" set:html={payload} />
+  <script>
+    const db = JSON.parse(document.getElementById('cc-data')?.textContent || '{}');
+    const brandInput = document.getElementById('cc-brand') as HTMLInputElement;
+    const planSelect = document.getElementById('cc-plan') as HTMLSelectElement;
+    const periodSelect = document.getElementById('cc-period') as HTMLSelectElement;
+    const audienceSelect = document.getElementById('cc-audience') as HTMLSelectElement;
+    const out = document.getElementById('cc-output')!;
+
+    const STATUS_ZH: Record<string, string> = {
+      VERIFIED: '已核验',
+      CONFLICT: '资料冲突',
+      PENDING: '待核验',
+      UNKNOWN: '未知',
+      FIRST_OBSERVATION: '首次观察',
+      UNCHANGED: '未见变化',
+      REPORTED: '已报告',
+    };
+
+    const AUDIENCE_ZH: Record<string, string> = {
+      NEW_PURCHASE: '新购用户',
+      RENEWAL: '续费用户',
+      ACTIVE_SUBSCRIBER: '有效期内用户',
+      UNKNOWN: '尚未确认身份',
+    };
+
+    function findBrand(q: string) {
+      const v = q.trim().toLowerCase();
+      if (!v) return null;
+      return (
+        db.brands.find((b: any) => b.name.toLowerCase() === v || b.id.toLowerCase() === v || b.slug.toLowerCase() === v) ||
+        db.brands.find((b: any) => b.name.toLowerCase().includes(v)) ||
+        null
+      );
+    }
+
+    function esc(s: unknown): string {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncPlans(presetPlanId = '') {
+      const b = findBrand(brandInput.value);
+      planSelect.innerHTML = '<option value="">全部套餐</option>';
+      periodSelect.innerHTML = '<option value="">全部周期</option>';
+      if (!b) return null;
+      const bPlans = db.plans.filter((p: any) => p.brandId === b.id);
+      for (const p of bPlans) {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (${p.id})`;
+        planSelect.appendChild(opt);
+      }
+      if (presetPlanId) planSelect.value = presetPlanId;
+      syncPeriods();
+      return b;
+    }
+
+    function syncPeriods() {
+      periodSelect.innerHTML = '<option value="">全部周期</option>';
+      const pid = planSelect.value;
+      if (!pid) return;
+      const offers = db.offers.filter((o: any) => o.planId === pid);
+      const seen = new Set<string>();
+      for (const o of offers) {
+        if (seen.has(o.period)) continue;
+        seen.add(o.period);
+        const opt = document.createElement('option');
+        opt.value = o.period;
+        opt.textContent = `${o.period}付 · ${o.amount} ${o.currency}`;
+        periodSelect.appendChild(opt);
+      }
+    }
+
+    function renderQuery() {
+      const q = brandInput.value.trim();
+      const b = findBrand(q);
+      if (!b) {
+        out.innerHTML = `<div class="callout-soft"><strong>未匹配到品牌：</strong>未在 79 个已建档品牌中找到 “${esc(q || '空输入')}”。请检查拼写或从下拉列表选择品牌。</div>`;
+        return;
+      }
+
+      const selectedPlanId = planSelect.value;
+      const selectedPeriod = periodSelect.value;
+      const audience = audienceSelect.value;
+      const bPlans = db.plans.filter((p: any) => p.brandId === b.id);
+      const targetPlans = selectedPlanId ? bPlans.filter((p: any) => p.id === selectedPlanId) : bPlans;
+      const targetPlanIds = new Set(targetPlans.map((p: any) => p.id));
+
+      const relConflicts = db.conflicts.filter(
+        (c: any) => c.brandId === b.id && (!c.planId || !selectedPlanId || targetPlanIds.has(c.planId)),
+      );
+      const relEvents = db.events.filter((e: any) => e.brandId === b.id);
+
+      let html = `
+        <div class="panel" style="margin-bottom:18px;border-top:3px solid var(--primary);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+            <div>
+              <h2 style="margin:0;font-size:24px;font-weight:900;">${esc(b.name)}（${esc(b.id)}）</h2>
+              <p style="margin:6px 0 0;font-size:14px;color:var(--muted);">
+                观察起点：${esc(b.confirmedOn)} · 档案组别：${b.group === 'promo' ? '推广资料组' : '中立档案组'} · 当前在售状态：${b.historicalOnly ? '仅历史资料' : '待实核'} · 选定身份：<strong>${esc(AUDIENCE_ZH[audience])}</strong>
+              </p>
+            </div>
+            <a href="${esc(b.path)}" class="btn btn-outline">查看完整品牌档案 →</a>
+          </div>
+          <div class="callout" style="margin-bottom:0;">
+            <strong>历史记录诚实说明：</strong>暂未取得足够历史记录（当前仅含 ${esc(b.confirmedOn)} 授权单期基线）。本站<strong>不会</strong>据此输出“价格从未变化”或“长期稳定”。
+          </div>
+        </div>
+      `;
+
+      // Audience impact box
+      if (audience === 'RENEWAL' || audience === 'ACTIVE_SUBSCRIBER') {
+        html += `<div class="callout-soft"><strong>老用户/续费影响提示：</strong>未取得 ${esc(b.name)} 官方公告明确说明老用户锁价或同步调整规则前，即使新购报价存在变化，本站也不得推断续费或有效期内用户同步涨价。</div>`;
+      }
+
+      // Conflicts
+      if (relConflicts.length > 0) {
+        html += `<h3 style="font-size:19px;font-weight:900;margin:20px 0 10px;">核验冲突与待确认项（${relConflicts.length} 项）</h3>`;
+        for (const c of relConflicts) {
+          html += `
+            <div class="panel" style="margin-bottom:10px;border-left:4px solid var(--primary);">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+                <span class="badge badge-soft-red">${esc(STATUS_ZH[c.status] || c.status)}</span>
+                <strong>${esc(c.planName)}${c.planId ? `（${esc(c.planId)}）` : ''}</strong>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;">${esc(c.summary)}</p>
+              <p style="margin:0;font-size:13px;color:var(--muted);">原始记录：${esc(c.rawPrice)} / ${esc(c.rawQuota)} · 处理原则：${esc(c.resolution)} · 观察日期：${esc(c.observedOn)}</p>
+            </div>
+          `;
+        }
+      }
+
+      // Events
+      if (relEvents.length > 0) {
+        html += `<h3 style="font-size:19px;font-weight:900;margin:20px 0 10px;">已建档观察事件（${relEvents.length} 项）</h3>`;
+        for (const ev of relEvents) {
+          html += `
+            <div class="panel" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                <a href="/events/${esc(ev.slug)}/" style="font-weight:900;font-size:16px;color:var(--primary-dark);">${esc(ev.title)}</a>
+                <span class="badge ${ev.status === 'CONFLICT' ? 'badge-soft-red' : 'badge-red'}">${esc(STATUS_ZH[ev.status] || ev.status)}</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;">${esc(ev.summary)}</p>
+              <p style="margin:0;font-size:13px;color:var(--muted);">公告日期：${esc(ev.announcedAt || '未提供')} · 观察日期：${esc(ev.observedAt)} · 生效时间：${esc(ev.effectiveAt || '待核验')} · 复核日期：${esc(ev.reviewDueAt)}</p>
+            </div>
+          `;
+        }
+      }
+
+      // Plans table
+      html += `<h3 style="font-size:19px;font-weight:900;margin:20px 0 10px;">套餐基线字段（${targetPlans.length} 档）</h3>`;
+      html += `<div class="table-wrap"><table class="data-table"><thead><tr><th>套餐ID</th><th>名称</th><th>原始价格与周期</th><th>流量额度</th><th>核验状态</th><th>付款分支</th><th>设备/规则说明</th></tr></thead><tbody>`;
+      for (const p of targetPlans) {
+        const offers = db.offers.filter((o: any) => o.planId === p.id && (!selectedPeriod || o.period === selectedPeriod));
+        const offerDesc = offers.length > 0
+          ? offers.map((o: any) => `${o.period}:${o.amount}${o.currency}`).join(' / ')
+          : '0（冲突或特殊行）';
+        html += `<tr>
+          <td style="font-family:var(--font-mono);font-size:12px;">${esc(p.id)}</td>
+          <td><strong>${esc(p.name)}</strong></td>
+          <td>${esc(p.priceText)}</td>
+          <td>${esc(p.quotaText)}</td>
+          <td><span class="badge ${p.isConflict ? 'badge-soft-red' : 'badge-muted'}">${esc(STATUS_ZH[p.status] || p.status)}</span></td>
+          <td style="font-size:13px;">${esc(offerDesc)}</td>
+          <td style="font-size:13px;color:var(--muted);">${esc(p.deviceText || '未知（不可推断为无限设备）')}</td>
+        </tr>`;
+      }
+      html += `</tbody></table></div>`;
+      out.innerHTML = html;
+    }
+
+    brandInput.addEventListener('change', () => syncPlans());
+    brandInput.addEventListener('input', () => {
+      if (findBrand(brandInput.value)) syncPlans();
+    });
+    planSelect.addEventListener('change', syncPeriods);
+    document.getElementById('cc-run')?.addEventListener('click', renderQuery);
+    document.getElementById('cc-copy')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('cc-copy-msg');
+      const b = findBrand(brandInput.value);
+      const pid = planSelect.value;
+      const aud = AUDIENCE_ZH[audienceSelect.value] || '尚未确认身份';
+      const txt = b
+        ? [
+            `【机场观察核验摘要】`,
+            `品牌：${b.name}（${b.id}）`,
+            `套餐：${pid || '全部套餐'}`,
+            `用户身份：${aud}`,
+            `观察起点：${b.confirmedOn}（单期基线，暂未取得连续多期历史）`,
+            `冲突项数：${db.conflicts.filter((c: any) => c.brandId === b.id).length} 项`,
+            `来源：https://jichangwatch.com/tools/change-check/?brand=${b.id}${pid ? `&plan=${pid}` : ''}`,
+            `提示：实时价格与续费资格以官方结算页为准。`,
+          ].join('\n')
+        : '请先选择品牌后再复制核验摘要。';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(txt);
+          if (msgEl) { msgEl.textContent = '已复制核验摘要 ✓'; setTimeout(() => { msgEl.textContent = ''; }, 2400); }
+        } else {
+          throw new Error('clipboard unavailable');
+        }
+      } catch {
+        const existing = document.getElementById('cc-copy-fallback') as HTMLTextAreaElement | null;
+        if (existing) existing.remove();
+        const ta = document.createElement('textarea');
+        ta.id = 'cc-copy-fallback';
+        ta.value = txt;
+        ta.readOnly = true;
+        ta.rows = 6;
+        ta.style.cssText = 'width:100%;margin-top:10px;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--surface);';
+        out.prepend(ta);
+        ta.focus();
+        ta.select();
+        if (msgEl) { msgEl.textContent = '请按 Ctrl/⌘+C 复制下方摘要'; setTimeout(() => { msgEl.textContent = ''; }, 4000); }
+      }
+    });
+    document.getElementById('cc-reset')?.addEventListener('click', () => {
+      brandInput.value = '';
+      planSelect.innerHTML = '<option value="">全部套餐 / 请先选品牌</option>';
+      periodSelect.innerHTML = '<option value="">全部周期</option>';
+      audienceSelect.value = 'UNKNOWN';
+      out.innerHTML = '<div class="callout">已重置。请输入或选择品牌开始查询。</div>';
+    });
+    document.getElementById('cc-sample-gsy')?.addEventListener('click', () => {
+      brandInput.value = '光速云';
+      syncPlans('JC-001-P02');
+      audienceSelect.value = 'RENEWAL';
+      renderQuery();
+    });
+    document.getElementById('cc-sample-hqt')?.addEventListener('click', () => {
+      brandInput.value = '环球梯';
+      syncPlans('JC-030-P11');
+      audienceSelect.value = 'NEW_PURCHASE';
+      renderQuery();
+    });
+
+    // Hydrate from URL params (from homepage!)
+    const params = new URLSearchParams(window.location.search);
+    const paramBrand = params.get('brand') || params.get('brandQuery') || '';
+    const paramPlan = params.get('plan') || '';
+    if (paramBrand) {
+      const b = findBrand(paramBrand);
+      brandInput.value = b ? b.name : paramBrand;
+      syncPlans(paramPlan);
+      renderQuery();
+    }
+  </script>
+</ArticleLayout>

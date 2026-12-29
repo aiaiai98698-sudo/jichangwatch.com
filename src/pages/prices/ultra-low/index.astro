@@ -1,0 +1,78 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { BRANDS, OFFERS, PLANS, formatPrice } from '@lib/data';
+
+const brandMap = Object.fromEntries(BRANDS.map((b) => [b.brandId, b]));
+const planMap = Object.fromEntries(PLANS.map((p) => [p.planId, p]));
+const ultraLow = OFFERS.filter((o) => {
+  const p = planMap[o.planId];
+  const b = brandMap[o.brandId];
+  return p && b && !p.isConflict && !p.isTopup && !p.isEligibility && !b.historicalOnly && o.currency === 'CNY' && o.amount !== null && o.amount > 0 && o.amount <= 15;
+}).sort((a, b) => a.amount! - b.amount!).slice(0, 40);
+---
+<ArticleLayout
+  title="一元机场、一分机场与超低价机场风险核验 | 机场观察"
+  h1="一元机场 / 一分机场与超低价风险核验"
+  description="客观解析搜索“一元机场”“一分机场”“低价机场”时必须核查的超售、高倍率、短周期与隐私风险，并列示授权库中首付≤15元的真实记录。"
+  lead="低价本身不是原罪，但显著低于跨境带宽合理成本的“一分/一元机场”往往伴随着严重超售、节点高倍率、临时失效、无售后或数据隐私风险。"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '机场价格', url: '/prices/' }, { name: '超低价风险核验', url: '/prices/ultra-low/' }]}
+  canonicalPath="/prices/ultra-low/"
+  badge="P1 风险核验入口"
+  evidenceId="EV-SRC-BRAND-V411"
+  faqs={[
+    {
+      q: '一元机场或一分机场能当主力长期使用吗？',
+      a: '通常不建议。超低价方案常存在线路拥堵、频繁换域名、晚高峰丢包与缺乏退款保障问题，若预算有限也应优先核验规则透明度并做好备用分离。',
+    },
+    {
+      q: '下方列出的 ≤15 元报价都是月付吗？',
+      a: '不一定。表中保留原始计费周期标签（如 1天、10天、月、季或按次），请务必同时看周期列，避免把短期试用价误看作月付。',
+    },
+  ]}
+  relatedLinks={[
+    { label: '便宜机场筛选', href: '/prices/budget/', note: '区分低首付与低折算月均' },
+    { label: '真实月付机场', href: '/prices/monthly/', note: '剔除仅年付折算月均方案' },
+    { label: '备用一次性流量包', href: '/backup/', note: '低频用户更稳妥的控预算方式' },
+  ]}
+>
+  <div class="callout-soft">
+    <strong>诚实声明：</strong>本站不收录来源不明的“一分/一元”野站，也绝不背书超低价服务稳定性。以下仅按授权数据库 V4.1.1 客观列示首次列示金额 ≤15 元的记录，排序仅反映金额高低。
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>品牌</th><th>套餐</th><th>列示金额</th><th>原始周期</th><th>额度原文</th><th>提醒</th></tr></thead>
+      <tbody>
+        {ultraLow.map((o) => (
+          <tr>
+            <td><a href={brandMap[o.brandId]!.canonicalPath} style="font-weight:700;color:var(--primary-dark);">{brandMap[o.brandId]!.name}</a></td>
+            <td>{planMap[o.planId]!.rawName}</td>
+            <td><strong>{formatPrice(o.amount, o.currency)}</strong></td>
+            <td>{o.billingPeriod}</td>
+            <td style="font-size:13px;">{planMap[o.planId]!.quotaText}</td>
+            <td style="font-size:12px;color:var(--muted);">实测未执行，核对倍率与周期</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <article class="prose" style="margin-top:24px;">
+    <h2>超低价套餐下单前必查的五条红线</h2>
+    <p>很多新手被“一元机场”“一分机场”的极低标价吸引，但在真实跨境带宽与中转服务器成本面前，明显低于行业合理区间的报价几乎必然在别的维度做了取舍。下单前务必逐条对照以下五条红线：</p>
+    <ul>
+      <li><strong>周期障眼法：</strong>标价“1 元”或“5 元”可能只是 1 天试用、10 天体验包或小额流量包，切勿直接将其等同于整月可用订阅，务必同时看表格里的“原始周期”列。</li>
+      <li><strong>节点高倍率消耗：</strong>页面宣称赠送 100GB 甚至 500GB，但如果主力可用节点大多标注 3 倍或 5 倍计费，真实可用流量会缩水到只剩几分之一，单 GB 实际成本未必比常规套餐低。</li>
+      <li><strong>晚高峰重度超售：</strong>超低价套餐通常将大量用户压缩在有限公网直连或低配共享入口上，白天偶有好速度，到了工作日晚上 20:00 至 23:00 却极易出现严重丢包与视频卡顿。</li>
+      <li><strong>售后与退款缺失：</strong>极低客单价难以覆盖持续工单响应与规范退款处理，遇到域名频繁变更或短时异常时，用户往往既找不到正式公告也难以追回余款。</li>
+      <li><strong>账号安全与隐私风险：</strong>切勿在来历不明的超低价野站复用常用主力邮箱、核心密码或绑定重要支付信息，也不要把未经核验的出口用于关键办公、代码仓库权限或敏感资金操作。</li>
+    </ul>
+
+    <h2>预算有限时，怎样控成本才更理智？</h2>
+    <p>如果你确实想把每月支出压到最低，比追逐“一分/一元野站”更稳妥的策略有两种：第一，对于只是偶尔查资料、低频应急的用户，直接在<a href="/backup/">备用一次性流量包</a>里挑选条款清晰的按次包，虽然单次支出十多元或几十元，但没有月度清零浪费，摊到一年反而更省心；第二，对于每天高频使用的用户，优先在<a href="/prices/monthly/">真实月付机场</a>中筛选存在单月购买分支、规则透明且无未解双值冲突的常规低价入门档，用<a href="/tools/traffic/">流量倍率计算器</a>算清真实单 GB 价格后，再按个人晚高峰实感决定是否续费。</p>
+    <p>需要再次说明的是，本页表格严格按授权资料中首次列示金额 ≤15 元的人民币记录客观汇总，未收录来源不明的外部野站，也未对任何低价套餐开展独立测速，<strong>金额排序靠前绝不代表速度最快、最稳或值得无脑购买。</strong></p>
+
+    <h2>如何用最小试错成本告别“反复踩超低价坑”</h2>
+    <p>很多新手为了省下十几元差价，连续买了三四个来源不明的“一元体验包”，结果不是晚高峰完全刷不动网页，就是三天后域名打不开，累计花掉的时间与金额反而超过直接买一个规则透明的常规入门真月付档。更高效的做法是先把需求简化成一句话——高频使用就选无冲突的真月付入门档，低频应急就选写明有效期的按量备用包——并用<a href="/tools/cost/">价格计算器</a>提前算清完整周期的真实支出。</p>
+  </article>
+</ArticleLayout>

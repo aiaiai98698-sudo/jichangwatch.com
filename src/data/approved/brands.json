@@ -1,0 +1,4325 @@
+[
+  {
+    "brandId": "JC-001",
+    "order": 1,
+    "name": "光速云",
+    "slug": "guangsuyun",
+    "canonicalPath": "/brands/guangsuyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": true,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2020年",
+    "summary": "光速云的年付轻量B版每月刷新额度，永久C套餐则扣减同一份247GB总量。选购时先看用量是否集中在少数月份。",
+    "researchDirection": "年付轻量与永久总量",
+    "rawPlanCount": 7,
+    "paymentMethods": "支付宝 / 微信 / USDT（以收银台为准）。",
+    "clientSummary": "AI、流媒体与客户端 平台支持（商家页面列举） • 前六款均列出 Netflix、Disney+、ChatGPT、TikTok。未提供各地区的登录、播放、内容库或直播测试结果。 • 定制套餐列出 ChatGPT、Claude、TikTok 直播和流媒体访问等场景，未逐项列出 Netflix、Disney+ 的支持情况。 客户端入口 平台｜页面标注系统版本｜客户端数量｜下载方式 Android｜5.0+｜2 个｜直接下载、扫码 iOS｜12.0+｜1 个｜直接下载、扫码 macOS｜10.15+｜1 个｜直接下载、扫码 Windows｜10+｜1 个｜直接下载、扫码 仪表盘可见知识库、购买订阅、节点状态、我的工单及流量明细等入口。 页面可确认提供上述下载入口。客户端开发归属、具体软件名称、第三方订阅兼容性和实机安装结果待核实。 优惠与付款说明 特殊套餐：永久C套餐和轻量B版明确标注不支持优惠打折。 长期订阅优惠：适用套餐及具体折扣以购买页面为准。 大额付款：页面提示，超过 500 元的套餐若一次性支付失败，需联系人工客服处理。 新人优惠码：AMM（",
+    "nodeSummary": "常规地区清单｜永久C套餐、极速A版、流光C版、量子B版、无界A版 香港 ×20、台湾 ×5、日本 ×10、新加坡 ×10、美国 ×10、马来西亚 ×2，另列英国、法国、德国、土耳其、泰国、巴西等。 有明确数量的地区合计 57 个节点，其余地区未标数量。四款常规月付均标注 60+，永久C套餐未单列总数。 轻量B版地区清单 香港 ×20、台湾 ×10、日本 ×10、新加坡 ×10、美国 ×10、韩国 ×2、阿根廷 ×2，另列马来西亚、越南、菲律宾、泰国、印度、德国、法国、英国等。 有明确数量的地区合计 64 个节点。马来西亚未单列数量，页面总览标注 60+。 共同说明 前六款均标注智能路由自动择优、原生 IP、单节点峰值 2.5 Gbps、全节点 1 倍计费和客服支持。峰值不能推算实际下载速度。 并发公网 IP 数、账号共享规则与实时在线节点数量以实际服务条件为准。",
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "光速云机场",
+      "光速云评测",
+      "光速云怎么样",
+      "光速云注册链接",
+      "光速云客户端",
+      "光速云使用教程",
+      "光速云 Clash订阅",
+      "光速云 Shadowrocket兼容",
+      "光速云节点与线路",
+      "光速云退款政策",
+      "光速云适合什么人",
+      "光速云 IEPL和IPLC",
+      "光速云 ChatGPT可用性",
+      "光速云优惠码",
+      "光速云套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "光速云 · 极速A版，25 元/月，168 GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "致敬斯诺克147永久C套餐，147 元/次，共 247 GB。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "光速云 · 极速A版的设备说明为“全节点 1 倍计费，多设备不限量同时在线，列举电脑、手机和路由器。”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及Clash、Shadowrocket；具体系统及套餐限制需核对。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "AMM。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "光速云的年付轻量B版每月刷新额度，永久C套餐则扣减同一份247GB总量。选购时先看用量是否集中在少数月份。"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "3c6b4aa41f0d7f51"
+  },
+  {
+    "brandId": "JC-002",
+    "order": 2,
+    "name": "暮光加速",
+    "slug": "twilight",
+    "canonicalPath": "/brands/twilight/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2023年",
+    "summary": "暮光加速同时提供常规订阅、三款不限时包和独享节点。定制档的费用包含独立带宽及公网IP，单看每GB成本不便比较。",
+    "researchDirection": "定制带宽与整包额度",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "AI、流媒体与客户端 平台支持范围 • 年付轻量版明确列出 TikTok。独享私人定制节点将 TikTok 直播列为应用场景。 • 基础版逐项列出 Netflix、Hulu、HBO、Disney+、DAZN，其他套餐的笼统流媒体说明无法确认每个平台均可用。 • 四档常规月付和三档不限时包均提及 ChatGPT、Claude。年付轻量版明确列出 ChatGPT。 • 无登录、播放、API 调用或晚高峰测速的原始测试记录，具体可用性待验证。 客户端下载 平台｜页面标注系统版本｜下载按钮｜其他入口 Android｜5.0+｜arm64-v8a｜二维码 iOS｜12.0+｜Nextin｜二维码 macOS｜10.15+｜macOS 客户端｜二维码 Windows｜10+｜Windows 客户端｜二维码 页面使用说明提及安装后可通过订阅链接或二维码导入配置。仪表盘可见知识库、节点状态、我的订单、我的邀请、我的工单和流量明细。 客户端开发归属和实际安装兼容性以软件及设备条件为准。 优惠与付款说明 优惠码：muguang5555。具体折扣、有效期、适用套餐及叠",
+    "nodeSummary": "年付轻量版 已标数量：香港 ×20、台湾 ×10、日本 ×10、新加坡 ×10、美国 ×10、韩国 ×2、阿根廷 ×2，合计 64 个。 另列地区：马来西亚、越南、菲律宾、泰国、印度、德国、法国、英国等，未注明各地数量。 以上清单仅对应年付轻量版。截图没有明确全品牌节点总数、各地实时在线数量或其他套餐能否使用相同节点。 其他套餐 四档常规月付均写明 BGP 调度或路由与 Shadowsocks 协议，未分别标注 IPLC 或 IEPL。三档不限时包和定制节点未展示具体协议。 刷新与结转：仅年付轻量版明确从购买日起每 30 天刷新。其他月付套餐按月列出流量，具体重置日、剩余流量结转和超额处理规则待核实。",
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "暮光加速机场",
+      "暮光加速评测",
+      "暮光加速怎么样",
+      "暮光加速注册链接",
+      "暮光加速客户端",
+      "暮光加速使用教程",
+      "暮光加速节点与线路",
+      "暮光加速退款政策",
+      "暮光加速适合什么人",
+      "暮光加速运营状态",
+      "暮光加速 定制节点",
+      "暮光加速 暮光基础版",
+      "暮光加速 暮光标准版",
+      "暮光加速 BGP调度",
+      "暮光加速 muguang5555",
+      "暮光加速 AI办公"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "暮光·基础版，20 元/月，120 GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "暮光·不限时轻量包，219 元/次，共 150 GB。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "暮光·基础版的设备说明为“未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。资料列Windows、macOS、iOS、Android、Linux及多设备在线；具体第三方订阅未确认。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "muguang5555。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "暮光加速同时提供常规订阅、三款不限时包和独享节点。定制档的费用包含独立带宽及公网IP，单看每GB成本不便比较。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "cb7a96cd1a2cb5c5"
+  },
+  {
+    "brandId": "JC-003",
+    "order": 3,
+    "name": "飞猫云",
+    "slug": "flycat",
+    "canonicalPath": "/brands/flycat/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2023年",
+    "summary": "飞猫云学生版适合月用量在50GB以内的用户。不限时套餐提供1000GB总量，手动重置需另付612元。",
+    "researchDirection": "学生版与手动重置",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "AI、流媒体与客户端 平台支持范围 • 学生版及四款常规月付列出 Netflix、Disney+、ChatGPT、TikTok。 • 不限时套餐列出 ChatGPT、TikTok 和各大流媒体。 • 定制套餐将 TikTok 直播列为应用场景，但未提供其他平台的逐项解锁列表。 具体平台可用性因节点、平台及使用条件而异。 客户端下载与页面推荐 平台｜标注最低系统版本｜下载入口数量｜页面推荐客户端 Android｜5.0+｜2 个（arm64-v8a、armeabi-v7a）｜v2rayNG iOS｜12.0+｜1 个｜Shadowrocket macOS｜10.15+｜1 个｜ClashX Windows｜10+｜1 个｜Clash for Windows 页面支持直接下载及扫码，并说明安装后通过订阅链接或二维码导入配置。 客户端下载入口及第三方客户端推荐名称均有截图可核对。可将“页面推荐 Clash for Windows、ClashX、Shadowrocket、v2rayNG”作为兼容性资料；是否支持 Clash Verge Rev、Mihom",
+    "nodeSummary": "常规地区清单｜学生版、星耀版、星环版、银河版、宇宙版 已标数量：香港 ×20、台湾 ×10、日本 ×10、新加坡 ×10、美国 ×10、韩国 ×3，合计 63 个。 另列地区：马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，数量未注明。 不限时套餐地区清单 已标数量：香港 ×20、台湾 ×10、日本 ×10、新加坡 ×10、美国 ×10、韩国 ×2、越南 ×1、菲律宾 ×1、泰国 ×1、印度 ×1、德国 ×1、法国 ×1、英国 ×1、阿根廷 ×2，合计 71 个。 另列马来西亚，未标数量。 两份节点清单为不同套餐的页面描述，不能相加作为品牌节点总数，也不能当作实时在线数量。 网络与设备说明 • 七款套餐均有全 IPLC 的页面描述。前六款均标注单档最高/最大 2.5 Gbps 或提供最高 2.5 Gbps 的速率，并列出全节点 1 倍计费及多设备使用。 • 学生版和四款常规月付均列出智能流量分配与路由优化。标称最高速率不保证逐设备实测速率。 • 定制套餐独立带宽未列数值；常规不限设备未同时给出并发公网 IP 数、账号共享范围或公平",
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "飞猫云机场",
+      "飞猫云评测",
+      "飞猫云怎么样",
+      "飞猫云注册链接",
+      "飞猫云客户端",
+      "飞猫云使用教程",
+      "飞猫云 专属客户端",
+      "飞猫云 第三方订阅",
+      "飞猫云节点与线路",
+      "飞猫云退款政策",
+      "飞猫云适合什么人",
+      "飞猫云运营状态",
+      "飞猫云 登录使用",
+      "飞猫云 flycat888",
+      "飞猫云 新手机场",
+      "飞猫云优惠码"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "飞猫·星耀版，25 元/月，150 GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "飞猫·不限时套餐，680 元/次，共 1000 GB。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "飞猫·星耀版的设备说明为“全 IPLC，页面标注最高 2.5 Gbps、所有节点 1 倍计费、高峰时段不降速，不限设备连接数量。”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。专属客户端下载登录；第三方订阅政策未明确。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "flycat888。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "飞猫云学生版适合月用量在50GB以内的用户。不限时套餐提供1000GB总量，手动重置需另付612元。"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "289ba4e002b00f97"
+  },
+  {
+    "brandId": "JC-004",
+    "order": 4,
+    "name": "微风网络",
+    "slug": "breezenet",
+    "canonicalPath": "/brands/breezenet/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2023年",
+    "summary": "微风网络把按月使用的套餐和一次性流量包分开。清风年费99元，微风不限时包100元，两者付款接近，流量规则不同。",
+    "researchDirection": "相近首付与不同周期",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "AI、流媒体与客户端 平台可用性 AI 工具及流媒体：具体平台支持及可用节点以服务实际情况为准。 客服与运维：控制台提供支持入口，具体服务时间与响应方式以客服说明为准。 客户端下载 平台｜页面标注系统版本｜下载入口数量｜可见详情 Android｜5.0+｜2 个｜arm64-v8a、armeabi-v7a，直接下载或扫码 iOS｜12.0+｜1 个｜侧栏列出平台和入口数量，具体软件名称未展开 macOS｜10.15+｜1 个｜侧栏列出平台和入口数量，具体软件名称未展开 Windows｜10+｜1 个｜侧栏列出平台和入口数量，具体软件名称未展开 下载区说明按设备选择对应架构，支持直接下载和扫码。本次仅 Android 页签展开；其他平台入口的具体软件、安装包、订阅格式及实机安装结果待核实。未见 Clash、Shadowrocket、v2rayNG 等具体推荐名单，不默认兼容或宣称自研。 控制台可见总览、支持、订阅、财务和账户区域。未录入账户邮箱、余额、佣金及个人使用量。 优惠与付款说明 新人优惠码：flat888，具体折扣、适用范围及有效期以结算页",
+    "nodeSummary": "当前截图明确：全部七款套餐标注 IPLC 专线。 节点地区和数量：未提供节点列表或状态清单。 协议：截图未写明 VLESS、Shadowsocks 或其他协议，不能由线路类型反推。 网络性能：实际速率、延迟及稳定性取决于节点和本地网络条件。",
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "微风网络机场",
+      "微风网络评测",
+      "微风网络怎么样",
+      "微风网络注册链接",
+      "微风网络客户端",
+      "微风网络使用教程",
+      "微风网络节点与线路",
+      "微风网络退款政策",
+      "微风网络适合什么人",
+      "微风网络运营状态",
+      "微风网络 信风不限时",
+      "微风网络 长风不限时",
+      "微风网络 flat888",
+      "微风网络 IEPL",
+      "微风网络 VLESS",
+      "微风网络 原生IP"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "乘风（Riding），25 元/月，200 GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "微风·不限时，100 元/次，共 100 GB。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "乘风（Riding）的设备说明为“全 IPLC 专线，不限速、不限制设备同时接入，具体并发 IP 数待确认。”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。原清单未统一明确具体订阅客户端名单。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "flat888。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "微风网络把按月使用的套餐和一次性流量包分开。清风年费99元，微风不限时包100元，两者付款接近，流量规则不同。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "5fb779b092732d89"
+  },
+  {
+    "brandId": "JC-005",
+    "order": 5,
+    "name": "大佬云",
+    "slug": "dalaoyun",
+    "canonicalPath": "/brands/dalaoyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "大佬云的两个年付包分别提供每月60GB和120GB。需要按月付款时，可以从财云福利版开始比较。",
+    "researchDirection": "两档年付额度",
+    "rawPlanCount": 8,
+    "paymentMethods": "待确认",
+    "clientSummary": "资料列自研客户端及第三方订阅，具体软件未列 优惠活动：新人月付8折，限时活动 iOS识别码：dly（公告显示） 支付方式：待确认 新人月付活动标注八折，使用前请确认适用档位。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "大佬云机场",
+      "大佬云评测",
+      "大佬云怎么样",
+      "大佬云注册链接",
+      "大佬云客户端",
+      "大佬云使用教程",
+      "大佬云 第三方订阅",
+      "大佬云节点与线路",
+      "大佬云退款政策",
+      "大佬云适合什么人",
+      "大佬云运营状态",
+      "大佬云 dly888",
+      "大佬云 IEPL",
+      "大佬云 VLESS",
+      "大佬云 轻量预算",
+      "大佬云 同价位比较"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "财云·福利版，19.99元/月，100GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "大佬·专线（200GB档），268元/次，200GB总量，页面标注终身。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "财云·福利版的设备说明为“不限设备；页面标注不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "资料列自研客户端及第三方订阅，具体软件未列。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "dly88。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "大佬云的两个年付包分别提供每月60GB和120GB。需要按月付款时，可以从财云福利版开始比较。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "698b150f2f94400e"
+  },
+  {
+    "brandId": "JC-006",
+    "order": 6,
+    "name": "星岛梦",
+    "slug": "xingdaomeng",
+    "canonicalPath": "/brands/xingdaomeng/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2020年",
+    "summary": "星岛梦既有每30天刷新的周期套餐，也有支持手动重置的一次性流量包。美国家宽定制面向需要固定地区IP的用户。",
+    "researchDirection": "30天刷新与手动重置",
+    "rawPlanCount": 9,
+    "paymentMethods": "待确认",
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。品牌资料称不限设备，实际同时在线及第三方订阅条件未明 支付方式：待确认 Android：5.0+，提供arm64-v8a及armeabi-v7a下载，页面推荐v2rayNG。 iOS：12.0+，页面推荐Shadowrocket。 macOS：10.15+，页面推荐ClashX。 Windows：10+，页面推荐Clash for Windows。 常规订阅标称年付八折、两年付七折、三年付六折，特价及定制档需另行确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "星岛梦机场",
+      "星岛梦评测",
+      "星岛梦怎么样",
+      "星岛梦注册链接",
+      "星岛梦客户端",
+      "星岛梦使用教程",
+      "星岛梦节点与线路",
+      "星岛梦退款政策",
+      "星岛梦适合什么人",
+      "星岛梦运营状态",
+      "星岛梦 贴心小包",
+      "星岛梦 旗舰1T",
+      "星岛梦 永久不限时100",
+      "星岛梦 永久不限时1TB",
+      "星岛梦 nmw888",
+      "星岛梦 IEPL"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "超量150G，25元/月，150GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "永久不限时100，100元/次，100GB总量，不限时，用完即止，手动重置90元。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "超量150G的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。品牌资料称不限设备，实际同时在线及第三方订阅条件未明。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "nmw888。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "星岛梦既有每30天刷新的周期套餐，也有支持手动重置的一次性流量包。美国家宽定制面向需要固定地区IP的用户。"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "c4d8066b234cb3fc"
+  },
+  {
+    "brandId": "JC-007",
+    "order": 7,
+    "name": "极连云",
+    "slug": "jilianyun",
+    "canonicalPath": "/brands/jilianyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "极连云的部分套餐卡片与详情页额度不一致，购买前应核对订单最终写明的流量和重置费用。",
+    "researchDirection": "卡片与详情差异",
+    "rawPlanCount": 8,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方客户端资料，具体软件未明确 Android 5.0+：arm64-v8a、armeabi-v7a，推荐v2rayNG。 iOS 12.0+：推荐Shadowrocket。 macOS 10.15+：推荐ClashX。 Windows 10+：推荐Clash for Windows（截图所示）。 常规订阅标称年付八折、两年付七折、三年付六折，特价及定制档需另行确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "极连云机场",
+      "极连云评测",
+      "极连云怎么样",
+      "极连云注册链接",
+      "极连云客户端",
+      "极连云使用教程",
+      "极连云 协议类型",
+      "极连云 自研客户端",
+      "极连云 第三方客户端",
+      "极连云节点与线路",
+      "极连云退款政策",
+      "极连云适合什么人",
+      "极连云运营状态",
+      "极连云 ji8888",
+      "极连云 IEPL",
+      "极连云与光年梯"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "极连云·基础套餐，18元/月，卡片120GB/月，详情100GB/月，需确认，季付及以上自购买日起每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "极连云·不限时（限量购买），卡片168元/次，详情680元，售价及重置费需确认，总计200GB，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "极连云·基础套餐的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方客户端资料，具体软件未明确。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "ji8888。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "极连云的部分套餐卡片与详情页额度不一致，购买前应核对订单最终写明的流量和重置费用。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "82e469dc68d42310"
+  },
+  {
+    "brandId": "JC-008",
+    "order": 8,
+    "name": "速界",
+    "slug": "speedworld",
+    "canonicalPath": "/brands/speedworld/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "速界的单月试用提供50GB，不参加长期折扣。极速版与更高档的多年付折扣不同。",
+    "researchDirection": "试用与长期折扣",
+    "rawPlanCount": 5,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。资料列自研客户端与第三方订阅，具体软件支持待核对 Android：arm64-v8a、armeabi-v7a；iOS、macOS、Windows各一个下载版本。共4个平台5个版本，支持直接下载和扫码安装。具体客户端名称、第三方客户端兼容性待核实。 单月试用不参加优惠。 极速版年付八折、两年付七折、三年付六折。超速版、光速版、跃迁版分别为九折、八折、七折。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "速界机场",
+      "速界评测",
+      "速界怎么样",
+      "速界注册链接",
+      "速界客户端",
+      "速界使用教程",
+      "速界 第三方订阅",
+      "速界节点与线路",
+      "速界退款政策",
+      "速界适合什么人",
+      "速界运营状态",
+      "速界 节点可用性",
+      "速界 sss1111",
+      "速界 IEPL",
+      "速界 VLESS",
+      "速界 ChatGPT网络"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "单月试用，15元/月，50GB/月，每月刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "跃迁版，200元/月，1000GB/月，每月刷新。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "单月试用的设备说明为“不限设备”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。资料列自研客户端与第三方订阅，具体软件支持待核对。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "sss1111。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "速界的单月试用提供50GB，不参加长期折扣。极速版与更高档的多年付折扣不同。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "e33faf7b5f4124d7"
+  },
+  {
+    "brandId": "JC-009",
+    "order": 9,
+    "name": "隐形人",
+    "slug": "invisible",
+    "canonicalPath": "/brands/invisible/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "隐形人的四档常规订阅覆盖144GB至1600GB，另有独立带宽定制。使用第三方客户端前需先确认是否提供订阅链接。",
+    "researchDirection": "常规流量与定制带宽",
+    "rawPlanCount": 5,
+    "paymentMethods": null,
+    "clientSummary": "使用专属客户端，不提供订阅链接 Android：主下载arm64-v8a，页面描述双架构安装包。 iOS：App Store安装，适合iPhone及iPad。 macOS：桌面客户端，适合MacBook及iMac。 Windows：桌面客户端。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "隐形人机场",
+      "隐形人评测",
+      "隐形人怎么样",
+      "隐形人注册链接",
+      "隐形人客户端",
+      "隐形人使用教程",
+      "隐形人 专属客户端",
+      "隐形人 不提供订阅",
+      "隐形人 Clash支持情况",
+      "隐形人节点与线路",
+      "隐形人退款政策",
+      "隐形人适合什么人",
+      "隐形人运营状态",
+      "隐形人 IPLC",
+      "隐形人 moon80",
+      "隐形人 yxr888"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "白银纪元，24元/月，144GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "王者定制版，680元/月，500GB/月。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "白银纪元的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "使用专属客户端，不提供订阅链接。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "yxr888、moon80。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "隐形人的四档常规订阅覆盖144GB至1600GB，另有独立带宽定制。使用第三方客户端前需先确认是否提供订阅链接。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "924c50dc5ca80107"
+  },
+  {
+    "brandId": "JC-010",
+    "order": 10,
+    "name": "U1s1",
+    "slug": "u1s1",
+    "canonicalPath": "/brands/u1s1/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2025年",
+    "summary": "U1s1的常规订阅和288GB不限时包均标注BGP优化与IEPL出口。定制包需要先确认流量额度。",
+    "researchDirection": "288GB总量与周期订阅",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。品牌称不限设备同时连接；具体客户端及协议未明确 Android 5.0+：arm64-v8a、armeabi-v7a；面板推荐v2rayNG。 iOS 12.0+：面板推荐Shadowrocket。 macOS 10.15+：面板推荐ClashX。 Windows 10+：面板推荐Clash for Windows。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "U1S1机场",
+      "U1S1评测",
+      "U1S1怎么样",
+      "U1S1注册链接",
+      "U1S1客户端",
+      "U1S1使用教程",
+      "U1S1节点与线路",
+      "U1S1退款政策",
+      "U1S1适合什么人",
+      "U1S1运营状态",
+      "U1S1 2000Mbps标称",
+      "U1S1 akaka",
+      "U1S1 IPLC",
+      "U1S1 普通人真够了包",
+      "U1S1 我全都要包",
+      "U1s1优惠码"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "普通人真够了包，24.50元/月，150GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "不限时包，168元/次，288GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "普通人真够了包的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。品牌称不限设备同时连接；具体客户端及协议未明确。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "akaka。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "U1s1的常规订阅和288GB不限时包均标注BGP优化与IEPL出口。定制包需要先确认流量额度。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "f28ba08c7ee51ae8"
+  },
+  {
+    "brandId": "JC-011",
+    "order": 11,
+    "name": "唯兔云",
+    "slug": "weitu",
+    "canonicalPath": "/brands/weitu/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2023年",
+    "summary": "唯兔云的两款年付方案分别为45GB和65GB每月。永久不限时系列按总量使用，续费规则单独计算。",
+    "researchDirection": "双年付档与总量包",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。品牌称不限设备，具体客户端兼容名单未给出 长期优惠：普通版、进阶版、专业版、至尊版详情标注1年付8折、2年付7折、3年付6折；节日活动可在基础折扣上继续打折（以实际活动及结算为准）。 Android 5.0+：arm64-v8a、armeabi-v7a，推荐v2rayNG。 iOS 12.0+：iOS客户端，推荐Shadowrocket。 macOS 10.15+：macOS客户端，推荐ClashX。 Windows 10+：Windows客户端，推荐Clash for Windows。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "唯兔云机场",
+      "唯兔云评测",
+      "唯兔云怎么样",
+      "唯兔云注册链接",
+      "唯兔云客户端",
+      "唯兔云使用教程",
+      "唯兔云节点与线路",
+      "唯兔云退款政策",
+      "唯兔云适合什么人",
+      "唯兔云运营状态",
+      "唯兔云 Trojan",
+      "唯兔云 IPLC",
+      "唯兔云 weitu666",
+      "唯兔云 限量款",
+      "唯兔云优惠码",
+      "唯兔云套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "唯兔云·普通版，24.90元/月，165GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "唯兔云·永久不限时（265GB），165元/次，总计265GB，不限时，用完即止，续费九折。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "唯兔云·普通版的设备说明为“不限设备”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。品牌称不限设备，具体客户端兼容名单未给出。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "weitu666。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "唯兔云的两款年付方案分别为45GB和65GB每月。永久不限时系列按总量使用，续费规则单独计算。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "a296c892720b9ff8"
+  },
+  {
+    "brandId": "JC-012",
+    "order": 12,
+    "name": "光年梯",
+    "slug": "guangnianti",
+    "canonicalPath": "/brands/guangnianti/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2025年",
+    "summary": "光年梯有两个89元选项。年付版每月50GB，不限时版共200GB，七款套餐均注明不退款。",
+    "researchDirection": "同价89元的两种账期",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方订阅；具体兼容软件需核对 Android 5.0+：arm64-v8a、armeabi-v7a，推荐v2rayNG。 iOS 12.0+：推荐Shadowrocket。 macOS 10.15+：推荐ClashX。 Windows 10+：推荐Clash for Windows（截图所示）。 常规订阅标称年付八折、两年付七折、三年付六折，特价及定制档需另行确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "光年梯机场",
+      "光年梯评测",
+      "光年梯怎么样",
+      "光年梯注册链接",
+      "光年梯客户端",
+      "光年梯使用教程",
+      "光年梯 第三方订阅",
+      "光年梯 自研客户端",
+      "光年梯 协议兼容",
+      "光年梯节点与线路",
+      "光年梯退款政策",
+      "光年梯适合什么人",
+      "光年梯运营状态",
+      "光年梯与极连云",
+      "光年梯 同价位机场",
+      "光年梯 gnt6666"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "光年梯 入门版，18元/月，110GB/月，季付及以上自购买日起每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "长期有效·不限时套餐，89元/次，总计200GB，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "光年梯 入门版的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方订阅；具体兼容软件需核对。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "gnt6666。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "光年梯有两个89元选项。年付版每月50GB，不限时版共200GB，七款套餐均注明不退款。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "5c8a54065e419f58"
+  },
+  {
+    "brandId": "JC-013",
+    "order": 13,
+    "name": "快狸",
+    "slug": "kuaili",
+    "canonicalPath": "/brands/kuaili/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "快狸月付从50GB起。年付30GB档未注明流量刷新周期，不能直接按每月30GB计算全年额度。",
+    "researchDirection": "年付30GB刷新疑点",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": "自研客户端；Clash与Shadowrocket仅限一次性订阅，当前无对应一次性价格表",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "快狸机场",
+      "快狸评测",
+      "快狸怎么样",
+      "快狸注册链接",
+      "快狸客户端",
+      "快狸使用教程",
+      "快狸 Clash仅限一次性",
+      "快狸 Shadowrocket订阅",
+      "快狸 套餐兼容",
+      "快狸节点与线路",
+      "快狸退款政策",
+      "快狸适合什么人",
+      "快狸运营状态",
+      "快狸 kl888",
+      "快狸 VLESS",
+      "快狸 kuaili101"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "月付50GB档，15元/月，50GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "年付30GB档，120元/年，折合10元/月，30GB，刷新周期未注明。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "月付50GB档的设备说明为“未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "自研客户端；Clash与Shadowrocket仅限一次性订阅，当前无对应一次性价格表。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "kl888（八折）、kuaili101（三年付六折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "快狸月付从50GB起。年付30GB档未注明流量刷新周期，不能直接按每月30GB计算全年额度。"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "13bcc858b050d46a"
+  },
+  {
+    "brandId": "JC-014",
+    "order": 14,
+    "name": "二猫云",
+    "slug": "ermaoyun",
+    "canonicalPath": "/brands/ermaoyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2023年",
+    "summary": "二猫云四款常规套餐均标注IEPL线路和每30天刷新。选档主要看每月用量，以及需要的节点地区。",
+    "researchDirection": "运营年份与30天刷新",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。定制客户端；具体通用订阅范围未明确 Android：arm64-v8a、armeabi-v7a两个下载版本。 iOS：App Store安装入口，适合iPhone与iPad。 macOS：桌面客户端下载，适合MacBook与iMac。 Windows：桌面客户端下载。 常规订阅标称年付八折、两年付七折、三年付六折，特价及定制档需另行确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "二猫云机场",
+      "二猫云评测",
+      "二猫云怎么样",
+      "二猫云注册链接",
+      "二猫云客户端",
+      "二猫云使用教程",
+      "二猫云 定制客户端",
+      "二猫云节点与线路",
+      "二猫云退款政策",
+      "二猫云适合什么人",
+      "二猫云运营状态",
+      "二猫云 橘猫畅玩版",
+      "二猫云 牛奶猫尊享版",
+      "二猫云 ermao5555",
+      "二猫云 IEPL",
+      "二猫云 VLESS"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "二猫云·白猫套餐，20元/月，130GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "二猫云·黑猫重度用户版，160元/月，850GB/月，每30天刷新。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "二猫云·白猫套餐的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。定制客户端；具体通用订阅范围未明确。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "ermao5555。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "二猫云四款常规套餐均标注IEPL线路和每30天刷新。选档主要看每月用量，以及需要的节点地区。"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "306790db0c839f6c"
+  },
+  {
+    "brandId": "JC-015",
+    "order": 15,
+    "name": "Roxi",
+    "slug": "roxi",
+    "canonicalPath": "/brands/roxi/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2026年",
+    "summary": "Roxi的VIP和SVIP分别支持3台和5台设备，路由器也占用名额。免费方案按日限额，适合先体验。",
+    "researchDirection": "设备名额与路由器",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "VIP 3台、SVIP 5台、免费1台同时在线；客户端和协议未给出",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "Roxi机场",
+      "Roxi评测",
+      "Roxi怎么样",
+      "Roxi注册链接",
+      "Roxi客户端",
+      "Roxi使用教程",
+      "Roxi节点与线路",
+      "Roxi退款政策",
+      "Roxi适合什么人",
+      "Roxi运营状态",
+      "Roxi 住宅IP",
+      "Roxi 48小时退款条件",
+      "Roxi优惠码",
+      "Roxi套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "VIP 月付，18.75元/月，300GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "免费套餐，免费，每日限额，具体额度未列出。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "VIP 月付的设备说明为“3台（含路由器）”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "VIP 3台、SVIP 5台、免费1台同时在线；客户端和协议未给出。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "leon（邀请码）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "Roxi的VIP和SVIP分别支持3台和5台设备，路由器也占用名额。免费方案按日限额，适合先体验。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "705f512fba71eddc"
+  },
+  {
+    "brandId": "JC-016",
+    "order": 16,
+    "name": "小明Cloud",
+    "slug": "xiaoming-cloud",
+    "canonicalPath": "/brands/xiaoming-cloud/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "小明Cloud的365天总量包和年付月刷套餐采用不同的扣量规则。多设备用户还要核对同时在线台数。",
+    "researchDirection": "365天总量与年付月刷",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": "资料列Clash、Shadowrocket第三方订阅",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "小明 Cloud机场",
+      "小明 Cloud评测",
+      "小明 Cloud怎么样",
+      "小明 Cloud注册链接",
+      "小明 Cloud客户端",
+      "小明 Cloud使用教程",
+      "小明 Cloud Clash订阅",
+      "小明 Cloud节点与线路",
+      "小明 Cloud退款政策",
+      "小明 Cloud适合什么人",
+      "小明 Cloud运营状态",
+      "小明Cloud",
+      "小明 Cloud xm688",
+      "小明 Cloud VLESS",
+      "小明Cloud优惠码",
+      "小明Cloud套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "【福利】月付-1500G，7.90元/月，支持月/季/半年/年，1500GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "【特惠】365天-600G，19.90元/年，支持年付，600GB（365天总量，不按月重置）。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "【福利】月付-1500G的设备说明为“3台”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "资料列Clash、Shadowrocket第三方订阅。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "xm688。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "小明Cloud的365天总量包和年付月刷套餐采用不同的扣量规则。多设备用户还要核对同时在线台数。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "c688642cf51a48ab"
+  },
+  {
+    "brandId": "JC-017",
+    "order": 17,
+    "name": "无忧链接",
+    "slug": "worryfree",
+    "canonicalPath": "/brands/worryfree/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2025年",
+    "summary": "无忧链接的常规套餐分为多档IPLC和IEPL线路。差价链接仅供定制补款，不能作为普通套餐单独选购。",
+    "researchDirection": "补差价与常规订阅",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。使用专属客户端 Android 5.0+：arm64-v8a、armeabi-v7a。 iOS 12.0+：iOS客户端。 macOS 10.15+：macOS客户端。 Windows 10+：Windows客户端。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "无忧链接机场",
+      "无忧链接评测",
+      "无忧链接怎么样",
+      "无忧链接注册链接",
+      "无忧链接客户端",
+      "无忧链接使用教程",
+      "无忧链接 专属客户端",
+      "无忧链接 订阅政策",
+      "无忧链接节点与线路",
+      "无忧链接退款政策",
+      "无忧链接适合什么人",
+      "无忧链接运营状态",
+      "无忧链接 wuyou666",
+      "无忧链接 低预算备用",
+      "无忧链接优惠码",
+      "无忧链接套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "舒心链接，25元/月，160GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "差价链接，100元/月（页面标价），页面标注1GB。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "舒心链接的设备说明为“未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。使用专属客户端。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "wuyou666。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "无忧链接的常规套餐分为多档IPLC和IEPL线路。差价链接仅供定制补款，不能作为普通套餐单独选购。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "6e8d1997550e2dc8"
+  },
+  {
+    "brandId": "JC-018",
+    "order": 18,
+    "name": "Firefly",
+    "slug": "firefly",
+    "canonicalPath": "/brands/firefly/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "Firefly年付版每月60GB，当月用完可付15元重置。偶尔使用可单独比较100GB不限时包。",
+    "researchDirection": "年付重置费用",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。正文注明专属客户端且无订阅；其他宣传称不限客户端，需核对 Android 5.0+：arm64-v8a、armeabi-v7a。 iOS 12.0+：1个下载项。 macOS 10.15+：1个下载项。 Windows 10+：1个下载项。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "Firefly机场",
+      "Firefly评测",
+      "Firefly怎么样",
+      "Firefly注册链接",
+      "Firefly客户端",
+      "Firefly使用教程",
+      "Firefly 专属客户端",
+      "Firefly节点与线路",
+      "Firefly退款政策",
+      "Firefly适合什么人",
+      "Firefly运营状态",
+      "Firefly萤火虫",
+      "Firefly IPLC",
+      "Firefly VLESS",
+      "Firefly优惠码",
+      "Firefly套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "Firefly Lite，25元/月，150GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "Firefly不限时，100元/次，总计100GB，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "Firefly Lite的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。正文注明专属客户端且无订阅；其他宣传称不限客户端，需核对。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "firefly（新用户八折，年付版除外）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "Firefly年付版每月60GB，当月用完可付15元重置。偶尔使用可单独比较100GB不限时包。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "928bffca3385aa79"
+  },
+  {
+    "brandId": "JC-019",
+    "order": 19,
+    "name": "宇宙云",
+    "slug": "yuzoucloud",
+    "canonicalPath": "/brands/yuzoucloud/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "宇宙云四档月付覆盖160GB至1500GB，均按30天刷新。商家标称的单节点峰值不代表个人实际下载速度。",
+    "researchDirection": "月付容量与标称峰值",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。 长期优惠：商家标注年付8折、两年付7折、三年付6折；两年及三年付款入口未在截图展示，实际结算价格待确认。 Android：arm64-v8a、armeabi-v7a两个版本。 iOS：1个下载项，标注App Store安装，适用于iPhone及iPad。 macOS：1个下载项，适用于MacBook及iMac。 Windows：1个下载项，适用于Windows设备。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "宇宙云机场",
+      "宇宙云评测",
+      "宇宙云怎么样",
+      "宇宙云注册链接",
+      "宇宙云客户端",
+      "宇宙云使用教程",
+      "宇宙云 客户端支持情况",
+      "宇宙云节点与线路",
+      "宇宙云退款政策",
+      "宇宙云适合什么人",
+      "宇宙云 YUZHOU553",
+      "宇宙云 运营状态查询",
+      "宇宙云 替代方案",
+      "宇宙云优惠码",
+      "宇宙云套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "行星基础版（Basic Plan），25元/月，160GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "寰宇旗舰版（Ultimate Plan），200元/月，1500GB/月，每30天刷新。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "行星基础版（Basic Plan）的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "YUZHOU553（新用户八折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "宇宙云四档月付覆盖160GB至1500GB，均按30天刷新。商家标称的单节点峰值不代表个人实际下载速度。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "7b7cbbbd598538d3"
+  },
+  {
+    "brandId": "JC-020",
+    "order": 20,
+    "name": "灵猫网络",
+    "slug": "civetnet",
+    "canonicalPath": "/brands/civetnet/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "灵猫网络将150GB和300GB分别做成月付、季付和年付方案，适合在同一额度下比较付款周期。",
+    "researchDirection": "同流量跨周期",
+    "rawPlanCount": 10,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。专属客户端登录，不提供订阅链接 Android 5.0+：arm64-v8a、armeabi-v7a，推荐 v2rayNG。 iOS 12.0+：推荐 Shadowrocket。 macOS 10.15+：推荐 ClashX。 Windows 10+：提供 Windows 客户端下载；推荐栏名称显示异常，具体软件待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "灵猫网络机场",
+      "灵猫网络评测",
+      "灵猫网络怎么样",
+      "灵猫网络注册链接",
+      "灵猫网络客户端",
+      "灵猫网络使用教程",
+      "灵猫网络 专属客户端",
+      "灵猫网络 不提供订阅",
+      "灵猫网络节点与线路",
+      "灵猫网络退款政策",
+      "灵猫网络适合什么人",
+      "灵猫网络运营状态",
+      "灵猫网络 lingmao",
+      "灵猫网络 lmao888",
+      "灵猫网络优惠码",
+      "灵猫网络套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "灵猫·月付Small，25元/月，150GB/月，按订单日重置，可购买加油包。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "灵猫·不限时Small，100元/次，总计100GB，不限时，用完即止，重置九折。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "灵猫·月付Small的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。专属客户端登录，不提供订阅链接。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "lmao888、lingmao（后者八折，年付小包除外）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "灵猫网络将150GB和300GB分别做成月付、季付和年付方案，适合在同一额度下比较付款周期。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "270ea5ae32267c9c"
+  },
+  {
+    "brandId": "JC-021",
+    "order": 21,
+    "name": "一翻云",
+    "slug": "yifanyun",
+    "canonicalPath": "/brands/yifanyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2025年",
+    "summary": "一翻云的轻享版季付有常规价和活动价。两者每月同为150GB，选择前需确认活动是否仍可用。",
+    "researchDirection": "季付活动与常规价格",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。具体订阅格式及客户端清单未给出；品牌称不限设备 Android：arm64-v8a、armeabi-v7a。 iOS：App Store安装，适用于iPhone与iPad。 macOS：桌面客户端。 Windows：桌面客户端。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "一翻云机场",
+      "一翻云评测",
+      "一翻云怎么样",
+      "一翻云注册链接",
+      "一翻云客户端",
+      "一翻云使用教程",
+      "一翻云 协议兼容",
+      "一翻云节点与线路",
+      "一翻云退款政策",
+      "一翻云适合什么人",
+      "一翻云运营状态",
+      "一翻云 1FLYYUN",
+      "一翻云 Hysteria 2",
+      "一翻云 VLESS-Reality",
+      "一翻云 Shadowsocks",
+      "一翻云 住宅IP"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "轻享版，20元/月，55元/季，98元/半年，168元/年，150GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "轻享版·不限时包，100元/次，总计100GB，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "轻享版的设备说明为“不限设备”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。具体订阅格式及客户端清单未给出；品牌称不限设备。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "1FLYYUN（九折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "一翻云的轻享版季付有常规价和活动价。两者每月同为150GB，选择前需确认活动是否仍可用。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "ed836346dabeb201"
+  },
+  {
+    "brandId": "JC-022",
+    "order": 22,
+    "name": "SOGO云",
+    "slug": "sogoyun",
+    "canonicalPath": "/brands/sogoyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "SOGO云基础版与顶级专线版均为每月150GB，购买前应比较线路权益。两款大容量不限时包的说明与卡片存在差异。",
+    "researchDirection": "同额度专线权益",
+    "rawPlanCount": 10,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端，资料列四大系统及主流软路由；正文注明不提供订阅 Android：arm64-v8a、armeabi-v7a。 iOS：App Store安装入口。 macOS：桌面客户端。 Windows：桌面客户端。 常规订阅标称年付八折、两年付七折、三年付六折，特价及定制档需另行确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "SOGO云机场",
+      "SOGO云评测",
+      "SOGO云怎么样",
+      "SOGO云注册链接",
+      "SOGO云客户端",
+      "SOGO云使用教程",
+      "SOGO云节点与线路",
+      "SOGO云退款政策",
+      "SOGO云适合什么人",
+      "SOGO云运营状态",
+      "SOGO云 顶配1.1TB",
+      "SOGO云 SOGO10000",
+      "SOGO云 sss777",
+      "SOGO云 IEPL",
+      "SOGO云 BGP",
+      "SOGO云 VLESS"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "基础版，25元/月，150GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "SOGO基础餐不限时版，120元/次，总计120GB，不限时，用完即止，手动重置108元。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "基础版的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端，资料列四大系统及主流软路由；正文注明不提供订阅。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "SOGO10000、sss777（前者九折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "SOGO云基础版与顶级专线版均为每月150GB，购买前应比较线路权益。两款大容量不限时包的说明与卡片存在差异。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "e35721a24b8bfc6b"
+  },
+  {
+    "brandId": "JC-023",
+    "order": 23,
+    "name": "可信云",
+    "slug": "kexinyun",
+    "canonicalPath": "/brands/kexinyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "可信云的前三档分别提供每月150GB、300GB、600GB。旗舰版的卡片和说明标注不同，需先确认实际额度。",
+    "researchDirection": "旗舰额度冲突",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。资料列第三方客户端支持，软件名单与自研情况未给 Android：arm64-v8a、armeabi-v7a；iOS：App Store客户端；macOS：桌面客户端；Windows：桌面客户端。共4个平台、5个版本，支持直接下载和扫码安装。具体协议及第三方客户端兼容性待核实。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "可信云机场",
+      "可信云评测",
+      "可信云怎么样",
+      "可信云注册链接",
+      "可信云客户端",
+      "可信云使用教程",
+      "可信云 第三方客户端",
+      "可信云 协议兼容",
+      "可信云节点与线路",
+      "可信云退款政策",
+      "可信云适合什么人",
+      "可信云运营状态",
+      "可信云 节点资料",
+      "可信云 kkk333",
+      "可信云 IEPL",
+      "可信云 VLESS"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "基础版 Basic，25元/月，150GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "旗舰版 Ultimate，200元/月，卡片标注1.5TB/月，详情标注1.2TB/月，下单前确认，每30天刷新。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "基础版 Basic的设备说明为“不限设备”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。资料列第三方客户端支持，软件名单与自研情况未给。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "kkk333。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "可信云的前三档分别提供每月150GB、300GB、600GB。旗舰版的卡片和说明标注不同，需先确认实际额度。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "298fd9c753da0d26"
+  },
+  {
+    "brandId": "JC-024",
+    "order": 24,
+    "name": "闪跃",
+    "slug": "flashleap",
+    "canonicalPath": "/brands/flashleap/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "闪跃有两档年付、四档月付和两档不限时包。优惠码仅标注适用于四档常规月付产品。",
+    "researchDirection": "优惠适用档位",
+    "rawPlanCount": 8,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。专属客户端登录，不提供订阅链接 Android 5.0+：arm64-v8a、armeabi-v7a；iOS 12.0+；macOS 10.15+；Windows 10+。共4个平台5个下载项，支持扫码下载。是否为自研客户端未确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "闪跃机场",
+      "闪跃评测",
+      "闪跃怎么样",
+      "闪跃注册链接",
+      "闪跃客户端",
+      "闪跃使用教程",
+      "闪跃 专属客户端",
+      "闪跃 不提供订阅",
+      "闪跃节点与线路",
+      "闪跃退款政策",
+      "闪跃适合什么人",
+      "闪跃运营状态",
+      "闪跃 IPLC",
+      "闪跃 原生IP资料",
+      "闪跃优惠码",
+      "闪跃套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "闪动（Flicker），24元/月，150GB/月，每月刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "闪跃不限时版，150元/次，100GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "闪动（Flicker）的设备说明为“未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。专属客户端登录，不提供订阅链接。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "shanyue（闪动、飞跃、瞬移、跃迁八折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "闪跃有两档年付、四档月付和两档不限时包。优惠码仅标注适用于四档常规月付产品。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "556817e7a31bad03"
+  },
+  {
+    "brandId": "JC-025",
+    "order": 25,
+    "name": "全球云",
+    "slug": "globalcloud",
+    "canonicalPath": "/brands/globalcloud/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "全球云的轻量版采用IPLC线路，常规月付采用BGP多线调度。需要独立公网IP可查看独享私人专线节点。",
+    "researchDirection": "轻量档两种额度",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。专属客户端，无订阅链接 Android 5.0+：arm64-v8a、armeabi-v7a；推荐v2rayNG。 iOS 12.0+：推荐Shadowrocket。 macOS 10.15+：推荐ClashX。 Windows 10+：推荐Clash for Windows。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "全球云机场",
+      "全球云评测",
+      "全球云怎么样",
+      "全球云注册链接",
+      "全球云客户端",
+      "全球云使用教程",
+      "全球云 专属客户端",
+      "全球云节点与线路",
+      "全球云退款政策",
+      "全球云适合什么人",
+      "全球云运营状态",
+      "全球云 60+节点",
+      "全球云 Trojan",
+      "全球云 Shadowsocks",
+      "全球云 IPLC和IEPL",
+      "全球云 qq88"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "BGP 智能优化·入门方案，20元/月，120GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "BGP 智能优化·不限时轻量包，100元/次，100GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "BGP 智能优化·入门方案的设备说明为“支持多端，数量未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。专属客户端，无订阅链接。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "qq88、qqy7777（前者八折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "全球云的轻量版采用IPLC线路，常规月付采用BGP多线调度。需要独立公网IP可查看独享私人专线节点。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "61a725535ee08af4"
+  },
+  {
+    "brandId": "JC-026",
+    "order": 26,
+    "name": "闪电鼠",
+    "slug": "shandianshu",
+    "canonicalPath": "/brands/shandianshu/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "闪电鼠提供年付小包、常规月付和不限时专线包。独享带宽是否包含独享公网IP，需另行确认。",
+    "researchDirection": "带宽与公网IP",
+    "rawPlanCount": 8,
+    "paymentMethods": null,
+    "clientSummary": "自研客户端与第三方订阅；具体软件未知",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "闪电鼠机场",
+      "闪电鼠评测",
+      "闪电鼠怎么样",
+      "闪电鼠注册链接",
+      "闪电鼠客户端",
+      "闪电鼠使用教程",
+      "闪电鼠 第三方订阅",
+      "闪电鼠节点与线路",
+      "闪电鼠退款政策",
+      "闪电鼠适合什么人",
+      "闪电鼠运营状态",
+      "闪电鼠 sd88",
+      "闪电鼠 IEPL",
+      "闪电鼠 VLESS",
+      "闪电鼠 真实支付金额",
+      "闪电鼠 轻量机场"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "性价版，19.88元/月，100GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "专线独享（200GB），198元/次，200GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "性价版的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "自研客户端与第三方订阅；具体软件未知。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "sd88。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "闪电鼠提供年付小包、常规月付和不限时专线包。独享带宽是否包含独享公网IP，需另行确认。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "8a363e72ba501149"
+  },
+  {
+    "brandId": "JC-027",
+    "order": 27,
+    "name": "云界线",
+    "slug": "yunjiexian",
+    "canonicalPath": "/brands/yunjiexian/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "云界线的常规订阅列有首单价格。估算持续使用成本时，应按原价计算后续月份。",
+    "researchDirection": "首单与后续成本",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅，具体软件未知 下载中心：Android、iOS、Windows、macOS。套餐提及平板、软路由。具体客户端名称、版本、协议及下载链接待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "云界线机场",
+      "云界线评测",
+      "云界线怎么样",
+      "云界线注册链接",
+      "云界线客户端",
+      "云界线使用教程",
+      "云界线 第三方订阅",
+      "云界线节点与线路",
+      "云界线退款政策",
+      "云界线适合什么人",
+      "云界线运营状态",
+      "云界线 入口核查",
+      "云界线 yjx888",
+      "云界线 两个注册链接",
+      "云界线 IEPL",
+      "云界线 VLESS"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "性价版，19.88元/月，首单15.91元，100GB/月，每30天刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "50G不限时包，48.88元/次，50GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "性价版的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅，具体软件未知。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "yjx888（常规套餐首单八折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "云界线的常规订阅列有首单价格。估算持续使用成本时，应按原价计算后续月份。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "cc5dbab42fa14665"
+  },
+  {
+    "brandId": "JC-028",
+    "order": 28,
+    "name": "榴莲云",
+    "slug": "liulianyun",
+    "canonicalPath": "/brands/liulianyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "榴莲云的四个常规档位均列出月、季、半年和年付价格。延长付款周期不会提高每月额度。",
+    "researchDirection": "四种周期与月额度",
+    "rawPlanCount": 8,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅资料，具体软件未给 iOS识别码：lly Android、iOS、Windows、macOS；品质猫山王描述提及Clash、小火箭。其他客户端兼容性待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "榴莲云机场",
+      "榴莲云评测",
+      "榴莲云怎么样",
+      "榴莲云注册链接",
+      "榴莲云客户端",
+      "榴莲云使用教程",
+      "榴莲云 协议未知",
+      "榴莲云 第三方订阅",
+      "榴莲云 自研客户端",
+      "榴莲云 客户端兼容",
+      "榴莲云节点与线路",
+      "榴莲云退款政策",
+      "榴莲云适合什么人",
+      "榴莲云运营状态",
+      "榴莲云 ll88",
+      "榴莲云 IEPL"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "小榴莲，24元/月，季付64.80元，半年付122.40元，年付230.40元，140GB/月，每月刷新。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "专线独享—防腐小榴莲，99元/次，100GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "小榴莲的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅资料，具体软件未给。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "ll88。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "榴莲云的四个常规档位均列出月、季、半年和年付价格。延长付款周期不会提高每月额度。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "87e8b25f4ae9a791"
+  },
+  {
+    "brandId": "JC-029",
+    "order": 29,
+    "name": "神行加速",
+    "slug": "shenxing",
+    "canonicalPath": "/brands/shenxing/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "神行加速提供60GB年付版、四档常规订阅及三档不限时包。多周期方案可以直接比较实际标价。",
+    "researchDirection": "年付小包与按次总量",
+    "rawPlanCount": 8,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方订阅，具体软件未知 Android双架构、iOS App Store、Windows、macOS，共4平台5版本。Clash、Shadowrocket、v2rayN、sing-box兼容性待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "神行加速机场",
+      "神行加速评测",
+      "神行加速怎么样",
+      "神行加速注册链接",
+      "神行加速客户端",
+      "神行加速使用教程",
+      "神行加速 自研客户端",
+      "神行加速 第三方订阅",
+      "神行加速节点与线路",
+      "神行加速退款政策",
+      "神行加速适合什么人",
+      "神行加速运营状态",
+      "神行加速 xs0077",
+      "神行加速 IEPL",
+      "神行加速 VLESS",
+      "神行加速 中低预算"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "性价比包，19.88元/月，季付53.88元，半年付101.88元，年付190.88元，100GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "不限时小包，99元/次，100GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "性价比包的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端与第三方订阅，具体软件未知。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "xs0077。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "神行加速提供60GB年付版、四档常规订阅及三档不限时包。多周期方案可以直接比较实际标价。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "aeff0a8f6acef036"
+  },
+  {
+    "brandId": "JC-030",
+    "order": 30,
+    "name": "环球梯",
+    "slug": "huanqiuti",
+    "canonicalPath": "/brands/huanqiuti/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2024年",
+    "summary": "环球梯的部分周期套餐允许付费重置。轻享、畅游及专线独享包存在两种流量标注，下单前需确认。",
+    "researchDirection": "重置费与额度冲突",
+    "rawPlanCount": 11,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅，具体软件未知 客户端：Android双架构、iOS App Store、Windows、macOS；后台显示4平台5版本。Clash、Shadowrocket、v2rayN、sing-box兼容性待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "环球梯机场",
+      "环球梯评测",
+      "环球梯怎么样",
+      "环球梯注册链接",
+      "环球梯客户端",
+      "环球梯使用教程",
+      "环球梯 自研客户端",
+      "环球梯 通用订阅核查",
+      "环球梯节点与线路",
+      "环球梯退款政策",
+      "环球梯适合什么人",
+      "环球梯运营状态",
+      "环球梯 HQ66",
+      "环球梯 IEPL",
+      "环球梯 VLESS",
+      "环球梯 原始入口"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "环球轻享，19元/月，卡片标注110GB/月，详情标注120GB/月，下单前确认；重置18元/次。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "环球备用包，39元/次，30GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "环球轻享的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。自研客户端及第三方订阅，具体软件未知。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "HQ66（限量八折）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "环球梯的部分周期套餐允许付费重置。轻享、畅游及专线独享包存在两种流量标注，下单前需确认。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "a86dede709f98278"
+  },
+  {
+    "brandId": "JC-031",
+    "order": 31,
+    "name": "梯子云",
+    "slug": "tiziyun",
+    "canonicalPath": "/brands/tiziyun/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "2025年",
+    "summary": "梯子云从基础中转到企业级专线分档。需要专属公网IP时，可重点核对定制专线的交付时间和维护方式。",
+    "researchDirection": "中转与企业专线",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。全平台自研客户端与通用订阅，具体软件格式仍待核对 Android（截图显示arm64-v8a，描述称双架构）、iOS（App Store，iPhone/iPad）、Windows、macOS；直接下载或扫码安装。Clash、Shadowrocket、v2rayN、sing-box兼容性待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "梯子云机场",
+      "梯子云评测",
+      "梯子云怎么样",
+      "梯子云注册链接",
+      "梯子云客户端",
+      "梯子云使用教程",
+      "梯子云 自研全平台客户端",
+      "梯子云 通用订阅",
+      "梯子云 兼容性",
+      "梯子云节点与线路",
+      "梯子云退款政策",
+      "梯子云适合什么人",
+      "梯子云运营状态",
+      "梯子云 60+节点",
+      "梯子云 500Mbps冗余",
+      "梯子云 tiziyun"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "初阶网络·基础视界，25元/月，125GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "云端买断·永不限时轻量包，169元/次，120GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "初阶网络·基础视界的设备说明为“不限设备”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。全平台自研客户端与通用订阅，具体软件格式仍待核对。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "tiziyun。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "梯子云从基础中转到企业级专线分档。需要专属公网IP时，可重点核对定制专线的交付时间和维护方式。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "be540cde1035abb9"
+  },
+  {
+    "brandId": "JC-032",
+    "order": 32,
+    "name": "灵动云",
+    "slug": "lingdongcloud",
+    "canonicalPath": "/brands/lingdongcloud/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "灵动云的常规订阅每月100GB至1500GB，另有三档不限时流量包。飞云档标注较高线路优先级。",
+    "researchDirection": "线路优先级与实测",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。 Android（双架构说明，截图显示arm64-v8a）、iOS（App Store）、Windows、macOS；支持直接下载及扫码安装。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "灵动云机场",
+      "灵动云评测",
+      "灵动云怎么样",
+      "灵动云注册链接",
+      "灵动云客户端",
+      "灵动云使用教程",
+      "灵动云节点与线路",
+      "灵动云退款政策",
+      "灵动云适合什么人",
+      "灵动云 平台地区差异",
+      "灵动云优惠码",
+      "灵动云套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "灵动·拂风，20元/月，100GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "灵动·闲云（小流量包），199元/次，150GB总量，不限时，用完即止。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "灵动·拂风的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。"
+      },
+      {
+        "q": "有可用优惠码吗？",
+        "a": "资料中没有可确认的优惠码。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "灵动云的常规订阅每月100GB至1500GB，另有三档不限时流量包。飞云档标注较高线路优先级。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "bbd42efb96b975f3"
+  },
+  {
+    "brandId": "JC-033",
+    "order": 33,
+    "name": "浪网（WaveNet）",
+    "slug": "wavenet",
+    "canonicalPath": "/brands/wavenet/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": "未注明",
+    "summary": "浪网（WaveNet）年付标准版采用IPLC，常规月付采用BGP调度。小流量包的设备数和有效期需要单独确认。",
+    "researchDirection": "年付与月付线路差别",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。 Android 5.0+：v2rayNG，arm64-v8a及armeabi-v7a。 iOS 12.0+：Nextin。 macOS 10.15+：无忧链接 macOS。 Windows 10+：无忧链接 Windows。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "浪网机场",
+      "浪网评测",
+      "浪网怎么样",
+      "浪网注册链接",
+      "浪网客户端",
+      "浪网使用教程",
+      "浪网节点与线路",
+      "浪网退款政策",
+      "浪网适合什么人",
+      "浪网 定制线路包",
+      "浪网（WaveNet）优惠码",
+      "浪网（WaveNet）套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "入门，30元/月，150GB/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "小流量包，239元/次，180GB总量，有效期需确认。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "入门的设备说明为“不限设备，标称不限速”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "提供Android、iOS、macOS和Windows客户端下载。第三方订阅兼容性需单独确认。"
+      },
+      {
+        "q": "有可用优惠码吗？",
+        "a": "资料中没有可确认的优惠码。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "浪网（WaveNet）年付标准版采用IPLC，常规月付采用BGP调度。小流量包的设备数和有效期需要单独确认。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "48ca7875786d3b1b"
+  },
+  {
+    "brandId": "JC-034",
+    "order": 34,
+    "name": "边缘节点",
+    "slug": "edgenova",
+    "canonicalPath": "/brands/edgenova/",
+    "group": "promo",
+    "promoEnabled": true,
+    "nonPromotional": false,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": true,
+    "foundingYear": "未注明",
+    "summary": "边缘节点的资料包含四档常规套餐以及两档限时方案。常规档位按付款周期分别报价，当前是否在售尚未确认。",
+    "researchDirection": "历史报价与在售状态",
+    "rawPlanCount": 18,
+    "paymentMethods": null,
+    "clientSummary": "具体客户端、协议、设备条件未给 资料列出支付宝、微信、USDT，当前可用方式待确认。",
+    "nodeSummary": null,
+    "publicEvidenceNote": null,
+    "paymentNotes": null,
+    "keywords": [
+      "边缘节点机场",
+      "边缘节点评测",
+      "边缘节点怎么样",
+      "边缘节点注册链接",
+      "边缘节点客户端",
+      "边缘节点使用教程",
+      "边缘节点 客户端未知",
+      "边缘节点节点与线路",
+      "边缘节点退款政策",
+      "边缘节点适合什么人",
+      "边缘节点 多线路",
+      "边缘节点优惠码",
+      "边缘节点套餐价格"
+    ],
+    "faqs": [
+      {
+        "q": "月付可以先看哪一档？",
+        "a": "限时月付（月付），15元/月，72G/月。"
+      },
+      {
+        "q": "另一个值得比较的选项是什么？",
+        "a": "极界·极限（年付），2300元/年，折合191.667元/月，1000G/月。"
+      },
+      {
+        "q": "可以同时连接几台设备？",
+        "a": "限时月付（月付）的设备说明为“未注明”。"
+      },
+      {
+        "q": "如何选择客户端？",
+        "a": "具体客户端、协议、设备条件未给。"
+      },
+      {
+        "q": "有哪些优惠信息？",
+        "a": "TH888（八折，待确认）。适用范围和有效期以结算页为准。"
+      },
+      {
+        "q": "比较这两档时，优先看什么？",
+        "a": "边缘节点的资料包含四档常规套餐以及两档限时方案。常规档位按付款周期分别报价，当前是否在售尚未确认。 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 第二部分 仅供收录，不作推广 035—079 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "historical_only",
+    "contentHash": "962ae5a44252c76d"
+  },
+  {
+    "brandId": "JC-035",
+    "order": 35,
+    "name": "魔戒",
+    "slug": "jc-035",
+    "canonicalPath": "/brands/jc-035/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "按量不限时，流量用完即止，页面标注不限设备。",
+    "researchDirection": "按次总量与设备限制",
+    "rawPlanCount": 7,
+    "paymentMethods": "微信、支付宝",
+    "clientSummary": "客户端及支持：页面提供工单入口 支付方式：微信、支付宝",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共157次用户检测。来源网络数：67；节点样本数：3582。 末次保存样本中在线数 / 总数：0 / 27。部分全未通任务未纳入平台汇总。 快照协议：vmess。地区示例：香港、新加坡、台湾、美国、加拿大、英国、日本、德国。快照和末次任务可能不同。 复核提示：单次全未通，需换样本复核。检查检测来源和样本重复情况 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "魔戒套餐价格",
+      "魔戒流量重置",
+      "魔戒设备数量",
+      "魔戒节点地区",
+      "魔戒客户端",
+      "魔戒公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "量包 · 2GB，1元/次，2GB，一次性总量，不限时，用完为止。 问：比较套餐需要注意什么？ 答：按量不限时，流量用完即止，页面标注不限设备。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共157次用户检测。来源网络数：67；节点样本数：3582。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "df0b8f2cf5982792"
+  },
+  {
+    "brandId": "JC-036",
+    "order": 36,
+    "name": "良心云",
+    "slug": "jc-036",
+    "canonicalPath": "/brands/jc-036/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "设备数和标称速率随档位变化，团队版与同容量一次性包分开计费。",
+    "researchDirection": "团队版与个人容量",
+    "rawPlanCount": 12,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：帮助页列出Clash订阅",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共116次用户检测。来源网络数：81；节点样本数：2569。 末次保存样本中在线数 / 总数：34 / 34。部分全未通任务未纳入平台汇总。 快照协议：vless / hysteria2。地区示例：日本、美国、新加坡、香港、英国、台湾。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "良心云套餐价格",
+      "良心云流量重置",
+      "良心云设备数量",
+      "良心云节点地区",
+      "良心云客户端",
+      "良心云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "月包 · 100GB，2元/月，100GB/月。 问：比较套餐需要注意什么？ 答：设备数和标称速率随档位变化，团队版与同容量一次性包分开计费。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共116次用户检测。来源网络数：81；节点样本数：2569。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "7592098b56dc5115"
+  },
+  {
+    "brandId": "JC-037",
+    "order": 37,
+    "name": "SakuraCat",
+    "slug": "jc-037",
+    "canonicalPath": "/brands/jc-037/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "基础节点与进阶节点分别计价。不限时包按整包总额计算。",
+    "researchDirection": "基础与进阶节点",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：帮助中心列出SakuraCat专用客户端及Clash Meta for Android",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共104次用户检测。来源网络数：60；节点样本数：4929。 末次保存样本中在线数 / 总数：50 / 50。部分全未通任务未纳入平台汇总。 快照协议：trojan。地区示例：香港、新加坡、台湾、日本、韩国、英国、法国、德国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "SakuraCat套餐价格",
+      "SakuraCat流量重置",
+      "SakuraCat设备数量",
+      "SakuraCat节点地区",
+      "SakuraCat客户端",
+      "SakuraCat公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "微量X基础 · 10GB，3.8元/月，10GB/月。 问：比较套餐需要注意什么？ 答：基础节点与进阶节点分别计价。不限时包按整包总额计算。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共104次用户检测。来源网络数：60；节点样本数：4929。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "5c0a09040c3b2f9f"
+  },
+  {
+    "brandId": "JC-038",
+    "order": 38,
+    "name": "iKuuu",
+    "slug": "jc-038",
+    "canonicalPath": "/brands/jc-038/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "VIP分单日和30天档，单日额度不延续为月额度。",
+    "researchDirection": "单日与30天额度",
+    "rawPlanCount": 2,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料关联Clash系列、v2rayN与v2rayNG教程",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共78次用户检测。来源网络数：34；节点样本数：3096。 末次保存样本中在线数 / 总数：7 / 46。部分全未通任务未纳入平台汇总。 快照协议：ss / vmess。地区示例：日本、香港、新加坡、美国、台湾、英国、阿根廷、俄罗斯。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "iKuuu套餐价格",
+      "iKuuu流量重置",
+      "iKuuu设备数量",
+      "iKuuu节点地区",
+      "iKuuu客户端",
+      "iKuuu公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "VIP一日 · 30GB，1元/1天，30GB，本期共用。 问：比较套餐需要注意什么？ 答：VIP分单日和30天档，单日额度不延续为月额度。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共78次用户检测。来源网络数：34；节点样本数：3096。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "d661b6c50eace114"
+  },
+  {
+    "brandId": "JC-039",
+    "order": 39,
+    "name": "GLaDOS",
+    "slug": "jc-039",
+    "canonicalPath": "/brands/jc-039/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "自然月刷新。个人、团队和企业档同时在线上限不同。",
+    "researchDirection": "自然月和同时在线",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出Clash Verge Rev和v2rayN",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共54次用户检测。来源网络数：28；节点样本数：1539。 末次保存样本中在线数 / 总数：7 / 41。部分全未通任务未纳入平台汇总。 快照协议：anytls。地区示例：美国、台湾、日本。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "GLaDOS套餐价格",
+      "GLaDOS流量重置",
+      "GLaDOS设备数量",
+      "GLaDOS节点地区",
+      "GLaDOS客户端",
+      "GLaDOS公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Pro · 500GB，29元/月，500GB/月，按自然月刷新。 问：比较套餐需要注意什么？ 答：自然月刷新。个人、团队和企业档同时在线上限不同。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共54次用户检测。来源网络数：28；节点样本数：1539。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "3ecc2b7f54841805"
+  },
+  {
+    "brandId": "JC-040",
+    "order": 40,
+    "name": "飞鸟云",
+    "slug": "jc-040",
+    "canonicalPath": "/brands/jc-040/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "以“飞鸟云”目录为准，不并入同名近似的FlyingBird。月付档每月1日刷新，年付传家宝的刷新周期需核对。",
+    "researchDirection": "同名品牌与年付口径",
+    "rawPlanCount": 14,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出Clash Verge与Clash Meta",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/25，向前30天共42次用户检测。来源网络数：37；节点样本数：2033。 末次保存样本中在线数 / 总数：41 / 50。部分全未通任务未纳入平台汇总。 快照协议：hysteria2。地区示例：台湾、美国、新加坡、日本。快照和末次任务可能不同。 复核提示：飞鸟云与 FlyingBird 不合并 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "飞鸟云套餐价格",
+      "飞鸟云流量重置",
+      "飞鸟云设备数量",
+      "飞鸟云节点地区",
+      "飞鸟云客户端",
+      "飞鸟云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "传家宝 · 50GB，12元/年（折合每月1.00元），50GB（按页面标注额度）。 问：比较套餐需要注意什么？ 答：以“飞鸟云”目录为准，不并入同名近似的FlyingBird。月付档每月1日刷新，年付传家宝的刷新周期需核对。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/25，向前30天共42次用户检测。来源网络数：37；节点样本数：2033。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "efa21c112c68b165"
+  },
+  {
+    "brandId": "JC-041",
+    "order": 41,
+    "name": "COCODUCK 小黄鸭",
+    "slug": "jc-041",
+    "canonicalPath": "/brands/jc-041/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "迷你鸭按年付款、按月发放，其余三档列示月价。",
+    "researchDirection": "年付77GB分配",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出Shadowrocket、Clash Meta、Clash Verge及OpenClash",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共42次用户检测。来源网络数：29；节点样本数：2009。 末次保存样本中在线数 / 总数：48 / 48。部分全未通任务未纳入平台汇总。 快照协议：vless。地区示例：香港、台湾、日本、新加坡、美国、印度、韩国、德国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "COCODUCK 小黄鸭套餐价格",
+      "COCODUCK 小黄鸭流量重置",
+      "COCODUCK 小黄鸭设备数量",
+      "COCODUCK 小黄鸭节点地区",
+      "COCODUCK 小黄鸭客户端",
+      "COCODUCK 小黄鸭公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "迷你鸭 · 77GB，77元/年（折合每月6.42元），77GB/月。 问：比较套餐需要注意什么？ 答：迷你鸭按年付款、按月发放，其余三档列示月价。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共42次用户检测。来源网络数：29；节点样本数：2009。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "02b608b595e1d7d2"
+  },
+  {
+    "brandId": "JC-042",
+    "order": 42,
+    "name": "一分机场",
+    "slug": "jc-042",
+    "canonicalPath": "/brands/jc-042/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "同时限制日用量和套餐总额，达到日限后即使有余额也可能暂停使用。",
+    "researchDirection": "日限与月总量",
+    "rawPlanCount": 7,
+    "paymentMethods": "支付宝、微信、QQ支付",
+    "clientSummary": "客户端及支持：频道提示原版Clash、Surge、Surfboard与Quantumult X不受支持 支付方式：支付宝、微信、QQ支付",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共41次用户检测。来源网络数：29；节点样本数：966。 末次保存样本中在线数 / 总数：27 / 27。部分全未通任务未纳入平台汇总。 快照协议：vless / hysteria2。地区示例：美国、日本、新加坡、香港、台湾。快照和末次任务可能不同。 复核提示：另见2022年说法 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "一分机场套餐价格",
+      "一分机场流量重置",
+      "一分机场设备数量",
+      "一分机场节点地区",
+      "一分机场客户端",
+      "一分机场公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "月包 · 100GB，2元/月，100GB/月。 问：比较套餐需要注意什么？ 答：同时限制日用量和套餐总额，达到日限后即使有余额也可能暂停使用。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共41次用户检测。来源网络数：29；节点样本数：966。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "b94ee4d206da98c4"
+  },
+  {
+    "brandId": "JC-043",
+    "order": 43,
+    "name": "Mitce",
+    "slug": "jc-043",
+    "canonicalPath": "/brands/jc-043/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "美元计价，同一工作空间的节点共用额度。来源IP上限不等于设备数。",
+    "researchDirection": "美元计价与工作空间",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提供Clash Verge Rev导入说明",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共19次用户检测。来源网络数：18；节点样本数：524。 末次保存样本中在线数 / 总数：5 / 5。部分全未通任务未纳入平台汇总。 快照协议：anytls / vless。地区示例：日本、香港、台湾、美国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "Mitce套餐价格",
+      "Mitce流量重置",
+      "Mitce设备数量",
+      "Mitce节点地区",
+      "Mitce客户端",
+      "Mitce公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Lite · 100GB，1美元/月，2.70美元/季，9.60美元/年，100GB/月。 问：比较套餐需要注意什么？ 答：美元计价，同一工作空间的节点共用额度。来源IP上限不等于设备数。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共19次用户检测。来源网络数：18；节点样本数：524。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "f4385293c798e2a3"
+  },
+  {
+    "brandId": "JC-044",
+    "order": 44,
+    "name": "夜煞云 Night Furyx",
+    "slug": "jc-044",
+    "canonicalPath": "/brands/jc-044/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "最小两档分别按年和季度收费，单月付款从Medium开始。",
+    "researchDirection": "季付年付与起付条件",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共16次用户检测。来源网络数：11；节点样本数：800。 末次保存样本中在线数 / 总数：47 / 50。部分全未通任务未纳入平台汇总。 快照协议：anytls / trojan。地区示例：香港、台湾、新加坡、日本、美国、韩国、阿根廷、加拿大。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "夜煞云 Night Furyx套餐价格",
+      "夜煞云 Night Furyx流量重置",
+      "夜煞云 Night Furyx设备数量",
+      "夜煞云 Night Furyx节点地区",
+      "夜煞云 Night Furyx客户端",
+      "夜煞云 Night Furyx公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Mini · 50GB，58元/年（折合每月4.83元），50GB/月。 问：比较套餐需要注意什么？ 答：最小两档分别按年和季度收费，单月付款从Medium开始。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共16次用户检测。来源网络数：11；节点样本数：800。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "4b8bb27361d5b7bb"
+  },
+  {
+    "brandId": "JC-045",
+    "order": 45,
+    "name": "Riolu 精灵学院",
+    "slug": "jc-045",
+    "canonicalPath": "/brands/jc-045/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "周期方案和不限时流量包并列，年付50GB的刷新方式需确认。",
+    "researchDirection": "周期与整包流量",
+    "rawPlanCount": 13,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：第三方页面关联iOS端Shadowrocket和Stash教程",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/18，向前30天共15次用户检测。来源网络数：10；节点样本数：152。 末次保存样本中在线数 / 总数：4 / 15。部分全未通任务未纳入平台汇总。 快照协议：anytls / vmess / hysteria2。地区示例：香港、日本、美国、新加坡、英国、韩国、土耳其。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "Riolu 精灵学院套餐价格",
+      "Riolu 精灵学院流量重置",
+      "Riolu 精灵学院设备数量",
+      "Riolu 精灵学院节点地区",
+      "Riolu 精灵学院客户端",
+      "Riolu 精灵学院公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "超值年付 · 50GB，102元/年（折合每月8.50元），50GB（按页面标注额度）。 问：比较套餐需要注意什么？ 答：周期方案和不限时流量包并列，年付50GB的刷新方式需确认。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/18，向前30天共15次用户检测。来源网络数：10；节点样本数：152。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "e410464aa0e15989"
+  },
+  {
+    "brandId": "JC-046",
+    "order": 46,
+    "name": "丛雨云",
+    "slug": "jc-046",
+    "canonicalPath": "/brands/jc-046/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "按30天、92天或365天计量。名称含“几乎不限时间”的套餐仍有365天期限。",
+    "researchDirection": "30天92天与365天",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：帮助文档列出Shadowrocket（iOS及新款Mac）",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共14次用户检测。来源网络数：13；节点样本数：420。 末次保存样本中在线数 / 总数：29 / 30。部分全未通任务未纳入平台汇总。 快照协议：vmess。地区示例：香港、日本、美国、台湾、新加坡、加拿大、澳大利亚、韩国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "丛雨云套餐价格",
+      "丛雨云流量重置",
+      "丛雨云设备数量",
+      "丛雨云节点地区",
+      "丛雨云客户端",
+      "丛雨云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "基础月包 · 140GB，11.8元/30天，140GB，本期共用。 问：比较套餐需要注意什么？ 答：按30天、92天或365天计量。名称含“几乎不限时间”的套餐仍有365天期限。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共14次用户检测。来源网络数：13；节点样本数：420。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "2217efb09af85d8c"
+  },
+  {
+    "brandId": "JC-047",
+    "order": 47,
+    "name": "FSCloud",
+    "slug": "jc-047",
+    "canonicalPath": "/brands/jc-047/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "年付和季付按每月额度记录，按量包只提供一份总额。",
+    "researchDirection": "多年度报价与按量包",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/12，向前30天共13次用户检测。来源网络数：11；节点样本数：455。 末次保存样本中在线数 / 总数：28 / 35。部分全未通任务未纳入平台汇总。 快照协议：hysteria2 / vless / trojan。地区示例：美国、德国、日本、新加坡、泰国、巴西。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "FSCloud套餐价格",
+      "FSCloud流量重置",
+      "FSCloud设备数量",
+      "FSCloud节点地区",
+      "FSCloud客户端",
+      "FSCloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "年付 · 100GB，13元/年，25元/两年，35元/三年（折合每月1.08元），100GB/月。 问：比较套餐需要注意什么？ 答：年付和季付按每月额度记录，按量包只提供一份总额。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/12，向前30天共13次用户检测。来源网络数：11；节点样本数：455。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "f1593e568c7168b3"
+  },
+  {
+    "brandId": "JC-048",
+    "order": 48,
+    "name": "一元机场",
+    "slug": "jc-048",
+    "canonicalPath": "/brands/jc-048/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "公开页列出四档年付报价，品牌名称不能直接当作实际月价。",
+    "researchDirection": "品牌名称与年付价格",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及Clash、v2rayN、Shadowrocket",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共12次用户检测。来源网络数：7；节点样本数：216。 末次保存样本中在线数 / 总数：18 / 18。部分全未通任务未纳入平台汇总。 快照协议：vless / trojan。地区示例：日本、香港、美国。快照和末次任务可能不同。 复核提示：同名较多，按2022年资料暂列 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "一元机场套餐价格",
+      "一元机场流量重置",
+      "一元机场设备数量",
+      "一元机场节点地区",
+      "一元机场客户端",
+      "一元机场公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "年付 · 50GB，24元/年（折合每月2.00元），50GB/月。 问：比较套餐需要注意什么？ 答：公开页列出四档年付报价，品牌名称不能直接当作实际月价。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共12次用户检测。来源网络数：7；节点样本数：216。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "09feb0386df6ffe8"
+  },
+  {
+    "brandId": "JC-049",
+    "order": 49,
+    "name": "MESL Cloud",
+    "slug": "jc-049",
+    "canonicalPath": "/brands/jc-049/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "Premium按流量设置不同起付周期，50GB与100GB档分别年付和季付。",
+    "researchDirection": "不同容量起付周期",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出MESL专用客户端",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共11次用户检测。来源网络数：6；节点样本数：43。 末次保存样本中在线数 / 总数：5 / 5。部分全未通任务未纳入平台汇总。 快照协议：trojan。地区示例：香港、新加坡、日本、美国、德国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "MESL Cloud套餐价格",
+      "MESL Cloud流量重置",
+      "MESL Cloud设备数量",
+      "MESL Cloud节点地区",
+      "MESL Cloud客户端",
+      "MESL Cloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Premium · 50GB，155元/年（折合每月12.92元），50GB/月。 问：比较套餐需要注意什么？ 答：Premium按流量设置不同起付周期，50GB与100GB档分别年付和季付。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共11次用户检测。来源网络数：6；节点样本数：43。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "194b8cc9dd38bd9d"
+  },
+  {
+    "brandId": "JC-050",
+    "order": 50,
+    "name": "XFLTD 养鸡场",
+    "slug": "jc-050",
+    "canonicalPath": "/brands/jc-050/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "包月、两年总量包和不限时包分别核算。页面标称峰值1Gbps。",
+    "researchDirection": "两年总量与不限时",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及Clash、Shadowrocket、Quantumult X",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共10次用户检测。来源网络数：6；节点样本数：380。 末次保存样本中在线数 / 总数：0 / 3。部分全未通任务未纳入平台汇总。 快照协议：anytls。地区示例：香港、新加坡、日本、英国。快照和末次任务可能不同。 复核提示：单次全未通，需换样本复核。检查检测来源和样本重复情况 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "XFLTD 养鸡场套餐价格",
+      "XFLTD 养鸡场流量重置",
+      "XFLTD 养鸡场设备数量",
+      "XFLTD 养鸡场节点地区",
+      "XFLTD 养鸡场客户端",
+      "XFLTD 养鸡场公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "包月 · 150GB，7元/月，150GB/月。 问：比较套餐需要注意什么？ 答：包月、两年总量包和不限时包分别核算。页面标称峰值1Gbps。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共10次用户检测。来源网络数：6；节点样本数：380。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "05c1c5c042accac4"
+  },
+  {
+    "brandId": "JC-051",
+    "order": 51,
+    "name": "大哥云",
+    "slug": "jc-051",
+    "canonicalPath": "/brands/jc-051/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "同名A套餐因账期不同，每月流量也不同。",
+    "researchDirection": "同名套餐不同账期",
+    "rawPlanCount": 5,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：第三方资料列出Clash系列、v2rayN和Shadowrocket",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/25，向前30天共8次用户检测。来源网络数：5；节点样本数：320。 末次保存样本中在线数 / 总数：0 / 39。部分全未通任务未纳入平台汇总。 快照协议：anytls / vless。地区示例：美国、香港、台湾、日本、泰国、菲律宾、新加坡、韩国。快照和末次任务可能不同。 复核提示：单次全未通，需换样本复核。另见2023年说法，需复核 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "大哥云套餐价格",
+      "大哥云流量重置",
+      "大哥云设备数量",
+      "大哥云节点地区",
+      "大哥云客户端",
+      "大哥云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "小流量 · 15GB，88元/年（折合每月7.33元），15GB/月。 问：比较套餐需要注意什么？ 答：同名A套餐因账期不同，每月流量也不同。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/25，向前30天共8次用户检测。来源网络数：5；节点样本数：320。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "b8eecd2acbd95975"
+  },
+  {
+    "brandId": "JC-052",
+    "order": 52,
+    "name": "Bitz+Net",
+    "slug": "jc-052",
+    "canonicalPath": "/brands/jc-052/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "主要差别为入口、地区权限和每月流量。",
+    "researchDirection": "入口与区域权限",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及定制客户端",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共8次用户检测。来源网络数：8；节点样本数：392。 末次保存样本中在线数 / 总数：43 / 49。部分全未通任务未纳入平台汇总。 快照协议：trojan / vmess / vless。地区示例：香港、美国、日本、台湾、新加坡、英国、澳大利亚、菲律宾。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "Bitz+Net套餐价格",
+      "Bitz+Net流量重置",
+      "Bitz+Net设备数量",
+      "Bitz+Net节点地区",
+      "Bitz+Net客户端",
+      "Bitz+Net公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "边缘访问 · 80GB，69.99元/季（折合每月23.33元），80GB/月。 问：比较套餐需要注意什么？ 答：主要差别为入口、地区权限和每月流量。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共8次用户检测。来源网络数：8；节点样本数：392。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "7ea8f0a720c5b68b"
+  },
+  {
+    "brandId": "JC-053",
+    "order": 53,
+    "name": "CokeCloud",
+    "slug": "jc-053",
+    "canonicalPath": "/brands/jc-053/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "同名服务和不同套餐页面有分歧，仅列有明确价格与流量对应关系的公开样本。",
+    "researchDirection": "同名服务与单档证据",
+    "rawPlanCount": 1,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/19，向前30天共8次用户检测。来源网络数：6；节点样本数：294。 末次保存样本中在线数 / 总数：37 / 38。部分全未通任务未纳入平台汇总。 快照协议：ss / vless。地区示例：日本、美国、香港、新加坡、德国、台湾、韩国、马来西亚。快照和末次任务可能不同。 复核提示：同名年份分歧，按 CokeCloud 资料 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "CokeCloud套餐价格",
+      "CokeCloud流量重置",
+      "CokeCloud设备数量",
+      "CokeCloud节点地区",
+      "CokeCloud客户端",
+      "CokeCloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "月付入门 · 300GB，14.90元/月，300GB/月。 问：比较套餐需要注意什么？ 答：同名服务和不同套餐页面有分歧，仅列有明确价格与流量对应关系的公开样本。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/19，向前30天共8次用户检测。来源网络数：6；节点样本数：294。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "f55b4d02a676acd3"
+  },
+  {
+    "brandId": "JC-054",
+    "order": 54,
+    "name": "LiltPupu 千速喵",
+    "slug": "jc-054",
+    "canonicalPath": "/brands/jc-054/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "国内与海外方案分列。部分档位设备文字说明与后台字段有差异。",
+    "researchDirection": "国内海外方案与设备说明",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及Clash、Shadowrocket、Stash及sing-box，需核对更名后版本",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/12，向前30天共8次用户检测。来源网络数：5；节点样本数：334。 末次保存样本中在线数 / 总数：43 / 50。部分全未通任务未纳入平台汇总。 快照协议：vless。地区示例：日本、香港、新加坡、美国、韩国、台湾、马来西亚、德国。快照和末次任务可能不同。 复核提示：曾用名 TSMeow，需核对更名 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "LiltPupu 千速喵套餐价格",
+      "LiltPupu 千速喵流量重置",
+      "LiltPupu 千速喵设备数量",
+      "LiltPupu 千速喵节点地区",
+      "LiltPupu 千速喵客户端",
+      "LiltPupu 千速喵公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "国内小杯 · 256GB，16.8元/月，48.8元/季，172.8元/年，256GB/月。 问：比较套餐需要注意什么？ 答：国内与海外方案分列。部分档位设备文字说明与后台字段有差异。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/12，向前30天共8次用户检测。来源网络数：5；节点样本数：334。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "0a0edbde3af62d4f"
+  },
+  {
+    "brandId": "JC-055",
+    "order": 55,
+    "name": "YkkCloud",
+    "slug": "jc-055",
+    "canonicalPath": "/brands/jc-055/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "页面另有1000GB零元显示，未确认可订购条件，不作为免费权益。",
+    "researchDirection": "零元显示与资格",
+    "rawPlanCount": 2,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及Clash、Shadowrocket、Quantumult X及Surge",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/22，向前30天共7次用户检测。来源网络数：6；节点样本数：127。 末次保存样本中在线数 / 总数：27 / 28。部分全未通任务未纳入平台汇总。 快照协议：vless。地区示例：香港、台湾、日本、美国、新加坡。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "YkkCloud套餐价格",
+      "YkkCloud流量重置",
+      "YkkCloud设备数量",
+      "YkkCloud节点地区",
+      "YkkCloud客户端",
+      "YkkCloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "套餐一 · 100GB，15元/月，100GB/月。 问：比较套餐需要注意什么？ 答：页面另有1000GB零元显示，未确认可订购条件，不作为免费权益。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/22，向前30天共7次用户检测。来源网络数：6；节点样本数：127。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "182acc0854e7248d"
+  },
+  {
+    "brandId": "JC-056",
+    "order": 56,
+    "name": "CatNet",
+    "slug": "jc-056",
+    "canonicalPath": "/brands/jc-056/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "三档都列出3台设备。存在同名和运营风险线索，需先确认主体。",
+    "researchDirection": "同名风险与设备上限",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：有CATNET客户端资料，需确认同名产品与维护状态",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/3，向前30天共6次用户检测。来源网络数：4；节点样本数：294。 末次保存样本中在线数 / 总数：48 / 49。部分全未通任务未纳入平台汇总。 快照协议：ss。地区示例：香港、日本、新加坡、美国、台湾、德国、荷兰、泰国。快照和末次任务可能不同。 复核提示：历史风险提示；同名实体待核 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "CatNet套餐价格",
+      "CatNet流量重置",
+      "CatNet设备数量",
+      "CatNet节点地区",
+      "CatNet客户端",
+      "CatNet公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "月付 · 150GB，25元/月，150GB/月。 问：比较套餐需要注意什么？ 答：三档都列出3台设备。存在同名和运营风险线索，需先确认主体。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/3，向前30天共6次用户检测。来源网络数：4；节点样本数：294。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "5d832717f6fffc38"
+  },
+  {
+    "brandId": "JC-057",
+    "order": 57,
+    "name": "小鲤鱼",
+    "slug": "jc-057",
+    "canonicalPath": "/brands/jc-057/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "四档均有月、半年和年报价，支付手续费未计入。",
+    "researchDirection": "多周期报价与手续费",
+    "rawPlanCount": 4,
+    "paymentMethods": "支付宝或微信，需核对手续费",
+    "clientSummary": "客户端及支持：按Hysteria协议版本核对客户端兼容性 支付方式：支付宝或微信，需核对手续费",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/16，向前30天共6次用户检测。来源网络数：6；节点样本数：50。 末次保存样本中在线数 / 总数：6 / 7。部分全未通任务未纳入平台汇总。 快照协议：hysteria2 / hysteria。地区示例：美国、俄罗斯、西班牙、德国、波兰、加拿大、香港、日本。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "小鲤鱼套餐价格",
+      "小鲤鱼流量重置",
+      "小鲤鱼设备数量",
+      "小鲤鱼节点地区",
+      "小鲤鱼客户端",
+      "小鲤鱼公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "青铜 · 1000GB，6.8元/月，40.8元/半年，81.6元/年，1000GB/月。 问：比较套餐需要注意什么？ 答：四档均有月、半年和年报价，支付手续费未计入。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/16，向前30天共6次用户检测。来源网络数：6；节点样本数：50。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "cf97c306d8f8d64f"
+  },
+  {
+    "brandId": "JC-058",
+    "order": 58,
+    "name": "雨燕云",
+    "slug": "jc-058",
+    "canonicalPath": "/brands/jc-058/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "季付入门按月分配流量。一次性包与同容量周期档的有效期不同。",
+    "researchDirection": "同容量不同结算",
+    "rawPlanCount": 11,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/22，向前30天共5次用户检测。来源网络数：3；节点样本数：250。 末次保存样本中在线数 / 总数：43 / 50。部分全未通任务未纳入平台汇总。 快照协议：anytls。地区示例：香港、新加坡、日本、美国、台湾、菲律宾、马来西亚、韩国。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "雨燕云套餐价格",
+      "雨燕云流量重置",
+      "雨燕云设备数量",
+      "雨燕云节点地区",
+      "雨燕云客户端",
+      "雨燕云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "入门 · 88GB，26元/季（折合每月8.67元），88GB/月。 问：比较套餐需要注意什么？ 答：季付入门按月分配流量。一次性包与同容量周期档的有效期不同。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/22，向前30天共5次用户检测。来源网络数：3；节点样本数：250。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "80abacdd8b753f76"
+  },
+  {
+    "brandId": "JC-059",
+    "order": 59,
+    "name": "BigME 大米机场",
+    "slug": "jc-059",
+    "canonicalPath": "/brands/jc-059/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "月付与总量包均有Super档。资料称除超小外的常规月包包含Emby，按量包不含。",
+    "researchDirection": "同名Super档",
+    "rawPlanCount": 12,
+    "paymentMethods": "支付宝、微信",
+    "clientSummary": "客户端及支持：资料提及Clash系列和Clash Meta 支付方式：支付宝、微信",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/26，向前30天共4次用户检测。来源网络数：3；节点样本数：52。 末次保存样本中在线数 / 总数：13 / 17。部分全未通任务未纳入平台汇总。 快照协议：anytls / hysteria2 / trojan。地区示例：香港、日本、美国、新加坡、台湾、英国、法国。快照和末次任务可能不同。 复核提示：以 BigME.Pro 为监测名称 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "BigME 大米机场套餐价格",
+      "BigME 大米机场流量重置",
+      "BigME 大米机场设备数量",
+      "BigME 大米机场节点地区",
+      "BigME 大米机场客户端",
+      "BigME 大米机场公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Experience · 45GB，6元/月，45GB/月。 问：比较套餐需要注意什么？ 答：月付与总量包均有Super档。资料称除超小外的常规月包包含Emby，按量包不含。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/26，向前30天共4次用户检测。来源网络数：3；节点样本数：52。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "0fb784c110163386"
+  },
+  {
+    "brandId": "JC-060",
+    "order": 60,
+    "name": "JustMySocks",
+    "slug": "jc-060",
+    "canonicalPath": "/brands/jc-060/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "美元计价，地区与线路均影响报价，同流量不能直接视为同一产品。",
+    "researchDirection": "美元报价与地区线路",
+    "rawPlanCount": 19,
+    "paymentMethods": "支付宝、比特币、PayPal、银联卡",
+    "clientSummary": "客户端及支持：资料列出Android、iOS、Windows、macOS、Linux和路由器 支付方式：支付宝、比特币、PayPal、银联卡",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/16，向前30天共3次用户检测。来源网络数：2；节点样本数：18。 末次保存样本中在线数 / 总数：6 / 6。部分全未通任务未纳入平台汇总。 快照协议：vless / ss。地区示例：洛杉矶、伦敦、香港、东京，按方案区分。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "JustMySocks套餐价格",
+      "JustMySocks流量重置",
+      "JustMySocks设备数量",
+      "JustMySocks节点地区",
+      "JustMySocks客户端",
+      "JustMySocks公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "LA · 500GB，5.88美元/月，500GB/月。 问：比较套餐需要注意什么？ 答：美元计价，地区与线路均影响报价，同流量不能直接视为同一产品。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/16，向前30天共3次用户检测。来源网络数：2；节点样本数：18。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "86869815d4ba77a3"
+  },
+  {
+    "brandId": "JC-061",
+    "order": 61,
+    "name": "TaiShan Net",
+    "slug": "jc-061",
+    "canonicalPath": "/brands/jc-061/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "年付报价相当于十个月标价；Flex为整包流量，设备限制以实际条款为准。",
+    "researchDirection": "十个月标价与全年合同",
+    "rawPlanCount": 5,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：社区曾反馈第三方客户端使用异常，单条报告不能证明当前服务状态",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/24，向前30天共3次用户检测。来源网络数：3；节点样本数：150。 末次保存样本中在线数 / 总数：0 / 50。部分全未通任务未纳入平台汇总。 快照协议：anytls。地区示例：香港、新加坡、日本、美国、台湾、法国、英国、德国。快照和末次任务可能不同。 复核提示：单次全未通，需换样本复核。另见2023年说法 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "TaiShan Net套餐价格",
+      "TaiShan Net流量重置",
+      "TaiShan Net设备数量",
+      "TaiShan Net节点地区",
+      "TaiShan Net客户端",
+      "TaiShan Net公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Lite · 120GB，25元/月，250元/年，120GB/月。 问：比较套餐需要注意什么？ 答：年付报价相当于十个月标价；Flex为整包流量，设备限制以实际条款为准。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/24，向前30天共3次用户检测。来源网络数：3；节点样本数：150。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "092c1da8f3d1b5ca"
+  },
+  {
+    "brandId": "JC-062",
+    "order": 62,
+    "name": "WgetCloud",
+    "slug": "jc-062",
+    "canonicalPath": "/brands/jc-062/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "以90天结算，每30天分配额度。在线IP限制与设备上限分开记录。",
+    "researchDirection": "90天付款与30天分配",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出通用订阅客户端",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/11/14，向前30天共2次用户检测。来源网络数：2；节点样本数：44。 末次保存样本中在线数 / 总数：15 / 15。部分全未通任务未纳入平台汇总。 快照协议：trojan。地区示例：香港、台湾、新加坡、日本、美国、俄罗斯、加拿大、印尼。快照和末次任务可能不同。 复核提示：样本较旧，不能据此推断12月情况 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "WgetCloud套餐价格",
+      "WgetCloud流量重置",
+      "WgetCloud设备数量",
+      "WgetCloud节点地区",
+      "WgetCloud客户端",
+      "WgetCloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "基础专线 · 230GB，297元/90天（折合每30天99.00元），230GB/30天。 问：比较套餐需要注意什么？ 答：以90天结算，每30天分配额度。在线IP限制与设备上限分开记录。 问：是否有近期检测依据？ 答：统计窗口截至2026/11/14，向前30天共2次用户检测。来源网络数：2；节点样本数：44。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "23f8ec8d5d103295"
+  },
+  {
+    "brandId": "JC-063",
+    "order": 63,
+    "name": "果粒橙",
+    "slug": "jc-063",
+    "canonicalPath": "/brands/jc-063/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "直连、中转、团队中转与不限时方案分别计价，TB保留页面原单位。",
+    "researchDirection": "直连中转与团队",
+    "rawPlanCount": 18,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/25，向前30天共2次用户检测。来源网络数：2；节点样本数：22。 末次保存样本中在线数 / 总数：11 / 11。部分全未通任务未纳入平台汇总。 快照协议：vless。地区示例：日本、台湾。快照和末次任务可能不同。 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "果粒橙套餐价格",
+      "果粒橙流量重置",
+      "果粒橙设备数量",
+      "果粒橙节点地区",
+      "果粒橙客户端",
+      "果粒橙公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "直连 · 1TB，5元/月，1TB/月。 问：比较套餐需要注意什么？ 答：直连、中转、团队中转与不限时方案分别计价，TB保留页面原单位。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/25，向前30天共2次用户检测。来源网络数：2；节点样本数：22。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "4cbd615676a341cf"
+  },
+  {
+    "brandId": "JC-064",
+    "order": 64,
+    "name": "CyberGuard（CG 加速器）",
+    "slug": "jc-064",
+    "canonicalPath": "/brands/jc-064/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "轻量档最短付款周期为半年，按量档用完为止。",
+    "researchDirection": "半年起付与按量档",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出Clash、v2rayN与Shadowrocket",
+    "nodeSummary": null,
+    "publicEvidenceNote": "统计窗口截至2026/12/13，向前30天共1次用户检测。来源网络数：未列出；节点样本数：未列出。 末次保存样本中在线数 / 总数：13 / 15。部分全未通任务未纳入平台汇总。 快照协议：vless。地区示例：日本、香港、台湾。快照和末次任务可能不同。 复核提示：仅1次，未达到平台汇总门槛 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "CyberGuard（CG 加速器）套餐价格",
+      "CyberGuard（CG 加速器）流量重置",
+      "CyberGuard（CG 加速器）设备数量",
+      "CyberGuard（CG 加速器）节点地区",
+      "CyberGuard（CG 加速器）客户端",
+      "CyberGuard（CG 加速器）公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "轻量 · 150GB，95元/半年，185元/年，440元/三年（折合每月15.83元），150GB/月。 问：比较套餐需要注意什么？ 答：轻量档最短付款周期为半年，按量档用完为止。 问：是否有近期检测依据？ 答：统计窗口截至2026/12/13，向前30天共1次用户检测。来源网络数：未列出；节点样本数：未列出。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "38fd0a86ec7c912c"
+  },
+  {
+    "brandId": "JC-065",
+    "order": 65,
+    "name": "一枝红杏",
+    "slug": "jc-065",
+    "canonicalPath": "/brands/jc-065/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "标价以年付计算，折合月费不能单月购买。",
+    "researchDirection": "年付折算与单月资格",
+    "rawPlanCount": 1,
+    "paymentMethods": null,
+    "clientSummary": null,
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：核对低档设备限制 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "一枝红杏套餐价格",
+      "一枝红杏流量重置",
+      "一枝红杏设备数量",
+      "一枝红杏节点地区",
+      "一枝红杏客户端",
+      "一枝红杏公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Trojan · 100GB，99元/年（折合每月8.25元），100GB/月。 问：比较套餐需要注意什么？ 答：标价以年付计算，折合月费不能单月购买。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "630f128fefed32e1"
+  },
+  {
+    "brandId": "JC-066",
+    "order": 66,
+    "name": "Nexitally 奶昔",
+    "slug": "jc-066",
+    "canonicalPath": "/brands/jc-066/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "每31天刷新，186天和372天分别对应6期和12期。",
+    "researchDirection": "31天刷新与长期周期",
+    "rawPlanCount": 2,
+    "paymentMethods": "支付宝、微信、信用卡",
+    "clientSummary": "客户端及支持：按用户中心的AnyTLS订阅格式核对 支付方式：支付宝、微信、信用卡",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：核对不同付款周期 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "Nexitally 奶昔套餐价格",
+      "Nexitally 奶昔流量重置",
+      "Nexitally 奶昔设备数量",
+      "Nexitally 奶昔节点地区",
+      "Nexitally 奶昔客户端",
+      "Nexitally 奶昔公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Smart-Access-Air · 200GB，74.55元/31天，378元/186天，655.2元/372天，200GB/31天。 问：比较套餐需要注意什么？ 答：每31天刷新，186天和372天分别对应6期和12期。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "97ca2040e6ab45b5"
+  },
+  {
+    "brandId": "JC-067",
+    "order": 67,
+    "name": "TAG",
+    "slug": "jc-067",
+    "canonicalPath": "/brands/jc-067/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "常规包每月分配额度，Special年包全年共用。",
+    "researchDirection": "Special年包与常规包",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料关联iOS端Shadowrocket及Stash教程",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：区分客户端兼容和原生支持 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "TAG套餐价格",
+      "TAG流量重置",
+      "TAG设备数量",
+      "TAG节点地区",
+      "TAG客户端",
+      "TAG公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Bronze · 250GB，185元/季，363元/半年，720元/年（折合每月61.67元），250GB/月。 问：比较套餐需要注意什么？ 答：常规包每月分配额度，Special年包全年共用。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "cc362b9692ff83b0"
+  },
+  {
+    "brandId": "JC-068",
+    "order": 68,
+    "name": "次元链接 Cylink",
+    "slug": "jc-068",
+    "canonicalPath": "/brands/jc-068/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "额度按整个付款周期一次发放。季付与年付总量并非月包的简单倍数。",
+    "researchDirection": "全期一次发放",
+    "rawPlanCount": 15,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料提及Ninja客户端，第三方订阅兼容性需另核",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：核对续费与剩余额度叠加方式 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "次元链接 Cylink套餐价格",
+      "次元链接 Cylink流量重置",
+      "次元链接 Cylink设备数量",
+      "次元链接 Cylink节点地区",
+      "次元链接 Cylink客户端",
+      "次元链接 Cylink公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "试用 · 46GB，9.8元/10天，46GB，本期共用。 问：比较套餐需要注意什么？ 答：额度按整个付款周期一次发放。季付与年付总量并非月包的简单倍数。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "778c4e81eec18dad"
+  },
+  {
+    "brandId": "JC-069",
+    "order": 69,
+    "name": "青云梯",
+    "slug": "jc-069",
+    "canonicalPath": "/brands/jc-069/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "青云·诀为年付小包，VIP1有多个付款周期。",
+    "researchDirection": "年付小包与VIP周期",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料称仅支持官方客户端",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：核对客户端限制 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "青云梯套餐价格",
+      "青云梯流量重置",
+      "青云梯设备数量",
+      "青云梯节点地区",
+      "青云梯客户端",
+      "青云梯公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "青云·诀 · 60GB，96元/年（折合每月8.00元），60GB/月。 问：比较套餐需要注意什么？ 答：青云·诀为年付小包，VIP1有多个付款周期。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "8fb5e9d08537afda"
+  },
+  {
+    "brandId": "JC-070",
+    "order": 70,
+    "name": "FastLink",
+    "slug": "jc-070",
+    "canonicalPath": "/brands/jc-070/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "周期套餐与补充流量分开，补充流量的使用条件取决于当前订阅。",
+    "researchDirection": "补充流量与独立套餐",
+    "rawPlanCount": 12,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：提供官方客户端",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：检测超时也应计入样本 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "FastLink套餐价格",
+      "FastLink流量重置",
+      "FastLink设备数量",
+      "FastLink节点地区",
+      "FastLink客户端",
+      "FastLink公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "特价年付 · 50GB，90元/年（折合每月7.50元），50GB/月。 问：比较套餐需要注意什么？ 答：周期套餐与补充流量分开，补充流量的使用条件取决于当前订阅。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "31bde7106ec0c391"
+  },
+  {
+    "brandId": "JC-071",
+    "order": 71,
+    "name": "AmyTelecom",
+    "slug": "jc-071",
+    "canonicalPath": "/brands/jc-071/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "各档起付周期不同，Gold按月收费，Silver与Platinum按半年收费。",
+    "researchDirection": "不同档位起付周期",
+    "rawPlanCount": 4,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：第三方资料列出Clash",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：按地区拆分平台可用性 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "AmyTelecom套餐价格",
+      "AmyTelecom流量重置",
+      "AmyTelecom设备数量",
+      "AmyTelecom节点地区",
+      "AmyTelecom客户端",
+      "AmyTelecom公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Bronze · 50GB，273元/年（折合每月22.75元），50GB/月。 问：比较套餐需要注意什么？ 答：各档起付周期不同，Gold按月收费，Silver与Platinum按半年收费。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "3dd4656096d2fab7"
+  },
+  {
+    "brandId": "JC-072",
+    "order": 72,
+    "name": "狗狗加速",
+    "slug": "jc-072",
+    "canonicalPath": "/brands/jc-072/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "标准档限速100Mbps，个人与团队档的同时使用限制不同。",
+    "researchDirection": "标称限速与团队权益",
+    "rawPlanCount": 4,
+    "paymentMethods": "支付宝、微信",
+    "clientSummary": "客户端及支持：资料列出Android、iOS客户端和订阅链接 支付方式：支付宝、微信",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：文章更新与测速批次不同 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "狗狗加速套餐价格",
+      "狗狗加速流量重置",
+      "狗狗加速设备数量",
+      "狗狗加速节点地区",
+      "狗狗加速客户端",
+      "狗狗加速公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "标准 · 160GB，16.9元/月，94.9元/半年，179.9元/年，160GB/月。 问：比较套餐需要注意什么？ 答：标准档限速100Mbps，个人与团队档的同时使用限制不同。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "b4bbe126333fe78e"
+  },
+  {
+    "brandId": "JC-073",
+    "order": 73,
+    "name": "FlowerCloud",
+    "slug": "jc-073",
+    "canonicalPath": "/brands/jc-073/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "采用GiB标注，不能直接当作相同数值的GB比较。",
+    "researchDirection": "GiB与GB换算",
+    "rawPlanCount": 3,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：需兼容SS2022的客户端，提供工单",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：资料写2020至2021年，取较晚年份 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "FlowerCloud套餐价格",
+      "FlowerCloud流量重置",
+      "FlowerCloud设备数量",
+      "FlowerCloud节点地区",
+      "FlowerCloud客户端",
+      "FlowerCloud公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Lite · 150GiB，39元/月，150GiB/月。 问：比较套餐需要注意什么？ 答：采用GiB标注，不能直接当作相同数值的GB比较。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "09c5fb5a3cc823d3"
+  },
+  {
+    "brandId": "JC-074",
+    "order": 74,
+    "name": "SSRDOG",
+    "slug": "jc-074",
+    "canonicalPath": "/brands/jc-074/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "季付与年付均按月刷新，轻量与标准档的速率和设备限制不同。",
+    "researchDirection": "轻量与标准的速率",
+    "rawPlanCount": 2,
+    "paymentMethods": "支付宝、微信",
+    "clientSummary": "客户端及支持：帮助页列有Shadowrocket 支付方式：支付宝、微信",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：区分折合月价与实际付款 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "SSRDOG套餐价格",
+      "SSRDOG流量重置",
+      "SSRDOG设备数量",
+      "SSRDOG节点地区",
+      "SSRDOG客户端",
+      "SSRDOG公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "轻量 · 150GB，105元/季，368元/年（折合每月35.00元），150GB/月。 问：比较套餐需要注意什么？ 答：季付与年付均按月刷新，轻量与标准档的速率和设备限制不同。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "b4b639a382f28c01"
+  },
+  {
+    "brandId": "JC-075",
+    "order": 75,
+    "name": "悠兔",
+    "slug": "jc-075",
+    "canonicalPath": "/brands/jc-075/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "部分节点有较高倍率。轻量年付按量档全年共用，不按月刷新。",
+    "researchDirection": "流量倍率与全年总量",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出官方客户端、Clash及Shadowrocket",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：关注不同线路倍率 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "悠兔套餐价格",
+      "悠兔流量重置",
+      "悠兔设备数量",
+      "悠兔节点地区",
+      "悠兔客户端",
+      "悠兔公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "轻量 · 50GB，79元/季，155元/半年，300元/年（折合每月26.33元），50GB/月。 问：比较套餐需要注意什么？ 答：部分节点有较高倍率。轻量年付按量档全年共用，不按月刷新。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "ebfc588d3d8b9913"
+  },
+  {
+    "brandId": "JC-076",
+    "order": 76,
+    "name": "Infiniport",
+    "slug": "jc-076",
+    "canonicalPath": "/brands/jc-076/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "常规档按月提供GiB额度，∞系列按总量计，资料注明仅限个人使用。",
+    "researchDirection": "GiB周期与无限符号",
+    "rawPlanCount": 9,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料关联Shadowrocket和Stash教程",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：域名注册年与开业年分开记录 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "Infiniport套餐价格",
+      "Infiniport流量重置",
+      "Infiniport设备数量",
+      "Infiniport节点地区",
+      "Infiniport客户端",
+      "Infiniport公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "Nano · 64GiB，8元/月，64GiB/月。 问：比较套餐需要注意什么？ 答：常规档按月提供GiB额度，∞系列按总量计，资料注明仅限个人使用。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "c36282d8a494270e"
+  },
+  {
+    "brandId": "JC-077",
+    "order": 77,
+    "name": "泡泡狗",
+    "slug": "jc-077",
+    "canonicalPath": "/brands/jc-077/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "周期方案和一次到账流量包分列，限期活动价格不计入月均成本。",
+    "researchDirection": "限时价与一次到账",
+    "rawPlanCount": 7,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：依Shadowsocks混淆插件支持情况确认",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：有团队变更报道，品牌年龄不代表团队任期 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "泡泡狗套餐价格",
+      "泡泡狗流量重置",
+      "泡泡狗设备数量",
+      "泡泡狗节点地区",
+      "泡泡狗客户端",
+      "泡泡狗公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "白银 · 70GB，8.8元/月，25元/季，50元/半年，83元/年，70GB/月。 问：比较套餐需要注意什么？ 答：周期方案和一次到账流量包分列，限期活动价格不计入月均成本。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "ca8198df066a63a4"
+  },
+  {
+    "brandId": "JC-078",
+    "order": 78,
+    "name": "FATCAT 肥猫云",
+    "slug": "jc-078",
+    "canonicalPath": "/brands/jc-078/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "年付小包标注每月60GB，普通月付和企业档按月计。",
+    "researchDirection": "小包与企业档",
+    "rawPlanCount": 5,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料称使用专属客户端，未开放Clash及Shadowrocket通用订阅",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：核对路由器是否占用设备数 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "FATCAT 肥猫云套餐价格",
+      "FATCAT 肥猫云流量重置",
+      "FATCAT 肥猫云设备数量",
+      "FATCAT 肥猫云节点地区",
+      "FATCAT 肥猫云客户端",
+      "FATCAT 肥猫云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "年付小包 · 60GB，96元/年（折合每月8.00元），60GB/月。 问：比较套餐需要注意什么？ 答：年付小包标注每月60GB，普通月付和企业档按月计。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ──────────────────────────────────"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "2ee31699af18a6ed"
+  },
+  {
+    "brandId": "JC-079",
+    "order": 79,
+    "name": "飞机云",
+    "slug": "jc-079",
+    "canonicalPath": "/brands/jc-079/",
+    "group": "neutral",
+    "promoEnabled": false,
+    "nonPromotional": true,
+    "isPrimaryFeatured": false,
+    "verificationStatus": "approved",
+    "verificationSource": "project_owner",
+    "confirmedOn": "2026-12-27",
+    "historicalOnly": false,
+    "foundingYear": null,
+    "summary": "月、季、年报价分别列出，不能默认长期订阅都有折扣。",
+    "researchDirection": "长周期报价复算",
+    "rawPlanCount": 6,
+    "paymentMethods": null,
+    "clientSummary": "客户端及支持：资料列出Clash、Shadowrocket及Kitsunebi",
+    "nodeSummary": null,
+    "publicEvidenceNote": "仅有品牌公开页面记录，未取得可比的近30天检测数据。 复核提示：另见2022年说法；天津联通11月单次测试 检测次数不能用于推算网站月访问量、付费用户数或实际可用率。",
+    "paymentNotes": null,
+    "keywords": [
+      "飞机云套餐价格",
+      "飞机云流量重置",
+      "飞机云设备数量",
+      "飞机云节点地区",
+      "飞机云客户端",
+      "飞机云公开检测记录"
+    ],
+    "faqs": [
+      {
+        "q": "第一档公开报价和额度是多少？",
+        "a": "月包 · 50GB，14.99元/月，44.97元/季，179.88元/年，50GB/月。 问：比较套餐需要注意什么？ 答：月、季、年报价分别列出，不能默认长期订阅都有折扣。 问：是否有近期检测依据？ 答：仅有品牌公开页面记录，未取得可比的近30天检测数据。 ────────────────────────────────── 全文结束 ｜ 79 家品牌 · 34 家推广资料 · 45 家非推广档案"
+      }
+    ],
+    "evidenceId": "EV-SRC-BRAND-V411",
+    "performanceStatus": "untested",
+    "liveSaleStatus": "pending_live_check",
+    "contentHash": "d362f1e653129f73"
+  }
+]

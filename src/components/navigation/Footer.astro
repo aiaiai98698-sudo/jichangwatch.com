@@ -1,0 +1,42 @@
+---
+import { SITE } from '@lib/data';
+import Logo from '@components/brand/Logo.astro';
+---
+<footer class="site-footer" data-pagefind-ignore="all">
+  <div class="container">
+    <div class="footer-top">
+      <a href="/" class="footer-brand" aria-label={`${SITE.brandNameZh}首页`}>
+        <Logo variant="dark" size={40} />
+        <span>
+          <span class="footer-brand-zh" style="display:block;">{SITE.brandNameZh}</span>
+          <span class="footer-brand-domain">{SITE.domain}</span>
+        </span>
+      </a>
+
+      <nav class="footer-links" aria-label="页脚治理与说明链接">
+        <a href="/about/">关于本站</a>
+        <a href="/editorial-policy/">编辑原则</a>
+        <a href="/disclosure/">推广披露</a>
+        <a href="/methodology/">核验方法</a>
+        <a href="/corrections/">更正记录</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/contact/">联系纠错</a>
+        <a href="/search/">全站搜索</a>
+        <a href="/sitemap/">HTML网站地图</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <span>
+        {SITE.independenceNotice}
+      </span>
+      <span>
+        站长 Telegram：
+        <a href={SITE.contactTelegramUrl} target="_blank" rel="noopener noreferrer" style="color:#FFFFFF;font-weight:700;">
+          {SITE.contactTelegram}
+        </a>
+        {' · '}资料基线：{SITE.baselineDate}
+      </span>
+    </div>
+  </div>
+</footer>

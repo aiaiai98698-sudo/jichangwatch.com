@@ -1,0 +1,46 @@
+{
+  "groups": [
+    {
+      "id": "brand-buying",
+      "label": "品牌与选购",
+      "items": [
+        { "pageId": "NAV-01", "group": "brand-buying", "order": 1, "name": "机场推荐", "href": "/recommend/", "task": "按场景筛选已建档品牌与客观条件", "primaryKeyword": "机场推荐", "secondaryKeywords": ["稳定机场", "靠谱机场", "机场哪个好"], "evidence": "EV-SRC-BRAND-V411", "depth": "S+", "tool": "/tools/cost/", "status": "PUBLISHED" },
+        { "pageId": "NAV-02", "group": "brand-buying", "order": 2, "name": "机场评测", "href": "/reviews/", "task": "浏览品牌评测档案与资料核验状态", "primaryKeyword": "机场评测", "secondaryKeywords": ["机场测评", "品牌评测档案"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/change-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-03", "group": "brand-buying", "order": 3, "name": "机场导航", "href": "/airports/", "task": "79家机场品牌完整目录检索与分组", "primaryKeyword": "机场导航", "secondaryKeywords": ["机场大全", "机场品牌列表"], "evidence": "EV-SRC-BRAND-V411", "depth": "T", "tool": "/tools/change-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-04", "group": "brand-buying", "order": 4, "name": "机场对比", "href": "/compare/", "task": "多品牌同口径价格与规则字段并排对比", "primaryKeyword": "机场对比", "secondaryKeywords": ["机场比较", "套餐参数对比"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/plan-diff/", "status": "PUBLISHED" },
+        { "pageId": "NAV-05", "group": "brand-buying", "order": 5, "name": "机场价格", "href": "/prices/", "task": "716个报价分支原价、周期与折算月均视图", "primaryKeyword": "机场价格", "secondaryKeywords": ["机场套餐价格", "机场多少钱"], "evidence": "EV-SRC-BRAND-V411", "depth": "S+", "tool": "/tools/cost/", "status": "PUBLISHED" },
+        { "pageId": "NAV-06", "group": "brand-buying", "order": 6, "name": "月付机场", "href": "/prices/monthly/", "task": "严格筛选真实可单月购买的套餐分支", "primaryKeyword": "月付机场", "secondaryKeywords": ["真月付机场", "按月付费机场"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/cost/", "status": "PUBLISHED" },
+        { "pageId": "NAV-07", "group": "brand-buying", "order": 7, "name": "备用机场", "href": "/backup/", "task": "按一次性不限时流量包与低年付筛选备用方案", "primaryKeyword": "备用机场", "secondaryKeywords": ["不限时流量包", "防失联备用"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/traffic/", "status": "PUBLISHED" },
+        { "pageId": "NAV-08", "group": "brand-buying", "order": 8, "name": "机场优惠", "href": "/offers/", "task": "查看已授权推广组优惠码及适用排除规则", "primaryKeyword": "机场优惠", "secondaryKeywords": ["机场优惠码", "机场折扣规则"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/renewal/", "status": "PUBLISHED" }
+      ]
+    },
+    {
+      "id": "change-tracking",
+      "label": "变化追踪",
+      "items": [
+        { "pageId": "NAV-09", "group": "change-tracking", "order": 1, "name": "套餐变更", "href": "/changes/plans/", "task": "S++万字级支柱：核验价格、流量、设备与续费调整", "primaryKeyword": "机场套餐变更", "secondaryKeywords": ["机场涨价", "套餐调整影响", "老用户权益"], "evidence": "EV-SRC-BRAND-V411", "depth": "S++", "tool": "/tools/change-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-10", "group": "change-tracking", "order": 2, "name": "续费规则", "href": "/changes/renewal/", "task": "核对首购与续费差异、优惠到期与锁价条件", "primaryKeyword": "机场续费规则", "secondaryKeywords": ["机场老用户续费", "续费价格变化"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/renewal/", "status": "PUBLISHED" },
+        { "pageId": "NAV-11", "group": "change-tracking", "order": 3, "name": "流量重置", "href": "/changes/traffic/", "task": "区分自然月、30天滚动、手动重置与一次性包", "primaryKeyword": "机场流量重置", "secondaryKeywords": ["流量重置周期", "流量结转规则"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/traffic/", "status": "PUBLISHED" },
+        { "pageId": "NAV-12", "group": "change-tracking", "order": 4, "name": "设备限制", "href": "/changes/devices/", "task": "拆分设备绑定、同时在线IP与并发连接数限制", "primaryKeyword": "机场设备限制", "secondaryKeywords": ["同时在线IP", "多设备规则变化"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/device-limit/", "status": "PUBLISHED" },
+        { "pageId": "NAV-13", "group": "change-tracking", "order": 5, "name": "线路调整", "href": "/changes/routes/", "task": "梳理IEPL、IPLC、BGP、中转与节点地区变动核验", "primaryKeyword": "机场线路调整", "secondaryKeywords": ["专线变更", "节点地区调整"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" },
+        { "pageId": "NAV-14", "group": "change-tracking", "order": 6, "name": "客户端更新", "href": "/changes/clients/", "task": "追踪代理客户端内核迁移与订阅格式兼容变化", "primaryKeyword": "机场客户端更新", "secondaryKeywords": ["Clash订阅兼容", "内核版本变化"], "evidence": "EV-SRC-CLIENTS-V41", "depth": "S", "tool": "/tools/client-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-15", "group": "change-tracking", "order": 7, "name": "退款条件", "href": "/changes/refunds/", "task": "核对按比例退款、流量消耗限制与工单售后条款", "primaryKeyword": "机场退款条件", "secondaryKeywords": ["机场售后规则", "退款政策核查"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/renewal/", "status": "PUBLISHED" },
+        { "pageId": "NAV-16", "group": "change-tracking", "order": 8, "name": "机场状态", "href": "/status/", "task": "服务异常、官网不可达与状态恢复核对记录", "primaryKeyword": "机场状态", "secondaryKeywords": ["机场运营状态", "机场异常核验"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" }
+      ]
+    },
+    {
+      "id": "usage-verification",
+      "label": "使用与核验",
+      "items": [
+        { "pageId": "NAV-17", "group": "usage-verification", "order": 1, "name": "机场测速", "href": "/speedtest/", "task": "公布测速采样方法、统计口径与未实测边界", "primaryKeyword": "机场测速", "secondaryKeywords": ["测速统计口径", "机场延迟测试"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" },
+        { "pageId": "NAV-18", "group": "usage-verification", "order": 2, "name": "晚高峰测速", "href": "/speedtest/peak/", "task": "晚高峰与非高峰分组对照规范与记录模板", "primaryKeyword": "晚高峰测速", "secondaryKeywords": ["晚高峰丢包", "高峰期稳定性"], "evidence": "EV-SRC-BRAND-V411", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" },
+        { "pageId": "NAV-19", "group": "usage-verification", "order": 3, "name": "客户端", "href": "/clients/", "task": "六大平台28款代理客户端档案索引与兼容筛选", "primaryKeyword": "代理客户端", "secondaryKeywords": ["Clash客户端", "sing-box客户端"], "evidence": "EV-SRC-CLIENTS-V41", "depth": "S+", "tool": "/tools/client-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-20", "group": "usage-verification", "order": 4, "name": "使用教程", "href": "/guides/", "task": "新手选购、订阅导入与变更核验教程中心", "primaryKeyword": "机场使用教程", "secondaryKeywords": ["如何选机场", "订阅查证指南"], "evidence": "EV-SRC-CLIENTS-V41", "depth": "S", "tool": "/tools/client-check/", "status": "PUBLISHED" },
+        { "pageId": "NAV-21", "group": "usage-verification", "order": 5, "name": "订阅失败", "href": "/help/subscription/", "task": "排查订阅拉取失败、格式不兼容与证书异常", "primaryKeyword": "订阅失败", "secondaryKeywords": ["订阅更新失败", "YAML解析错误"], "evidence": "EV-SRC-CLIENTS-V41", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" },
+        { "pageId": "NAV-22", "group": "usage-verification", "order": 6, "name": "节点超时", "href": "/help/timeout/", "task": "定位节点连接超时、DNS污染与时间同步问题", "primaryKeyword": "节点超时", "secondaryKeywords": ["机场连接超时", "节点全部超时"], "evidence": "EV-SRC-CLIENTS-V41", "depth": "S", "tool": "/tools/diagnosis/", "status": "PUBLISHED" },
+        { "pageId": "NAV-23", "group": "usage-verification", "order": 7, "name": "线路协议", "href": "/knowledge/network/", "task": "IEPL、IPLC、BGP、中转与主流代理协议解析", "primaryKeyword": "机场线路协议", "secondaryKeywords": ["IEPL和IPLC区别", "BGP中转线路"], "evidence": "EV-SRC-BRAND-V411", "depth": "S+", "tool": "/tools/traffic/", "status": "PUBLISHED" },
+        { "pageId": "NAV-24", "group": "usage-verification", "order": 8, "name": "核验方法", "href": "/methodology/", "task": "事实版本模型、可比条件、证据等级与复核标准", "primaryKeyword": "核验方法", "secondaryKeywords": ["变更证据分级", "版本差异算法"], "evidence": "EV-SRC-BRAND-V411", "depth": "S+", "tool": "/tools/plan-diff/", "status": "PUBLISHED" }
+      ]
+    }
+  ]
+}

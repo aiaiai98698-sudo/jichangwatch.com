@@ -1,0 +1,21 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { Content as DeepBody } from '../../../content/topics-deep/how-to-choose.md';
+---
+<ArticleLayout
+  title="机场选购指南 - 先核规则与风险，再看价格与速度 | 机场观察"
+  h1="机场选购指南"
+  description="提供面向中文用户的五步机场选购流程：真月付试错、首付约束、规则披露核对、客户端兼容与备用策略。"
+  lead="没有适合所有人的“全网第一”。更稳健的选择顺序是控制首次现金风险、核对隐性条款，并用真实月付或小额备用包逐步验证。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '使用教程', url: '/guides/' },
+    { name: '机场选购指南', url: '/guides/how-to-choose/' },
+  ]}
+  canonicalPath="/guides/how-to-choose/"
+  badge="选购教程"
+>
+  <article class="prose">
+    <DeepBody />
+  </article>
+</ArticleLayout>

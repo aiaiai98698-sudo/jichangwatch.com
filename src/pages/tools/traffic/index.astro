@@ -1,0 +1,56 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { buildSoftwareAppLd } from '@lib/seo/schema';
+---
+<ArticleLayout
+  title="流量倍率计算器 - 机场观察"
+  h1="流量倍率计算"
+  description="区分实际传输流量与已计费流量；输入已计费值时绝不重复乘以倍率。"
+  lead="示例：实际传输 10GB 且节点倍率为 2 时，计费 20GB；若后台导出已为计费流量 20GB，则不会再次乘以 2。"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '观察工具', url: '/tools/' },
+    { name: '流量倍率计算', url: '/tools/traffic/' },
+  ]}
+  canonicalPath="/tools/traffic/"
+  badge="流量工具"
+  jsonLd={[buildSoftwareAppLd({ name: '流量倍率计算器', description: '防止重复乘倍率，折算实际与计费流量', url: '/tools/traffic/' })]}
+>
+  <section class="panel form-grid">
+    <div class="field"><label for="tr-val">输入流量数值（GB）</label><input id="tr-val" type="number" step="0.1" min="0" class="input" value="10" /></div>
+    <div class="field"><label for="tr-mult">节点倍率</label><input id="tr-mult" type="number" step="0.1" min="0.1" class="input" value="2" /></div>
+    <div class="field"><label for="tr-mode">输入口径</label><select id="tr-mode" class="select"><option value="actual">实际传输流量（未乘倍率）</option><option value="billed">已计费流量（已乘倍率）</option></select></div>
+    <div class="field"><label for="tr-quota">当期总额度（GB，可选）</label><input id="tr-quota" type="number" step="1" min="1" class="input" value="168" /></div>
+  </section>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <button type="button" id="tr-run" class="btn btn-primary">计算计费量</button>
+    <button type="button" id="tr-preset-billed" class="btn btn-soft">反例测试：已计费 20GB × 2</button>
+  </div>
+  <section id="tr-out" style="margin-top:20px;" aria-live="polite"></section>
+  <script>
+    const run = () => {
+      const val = Math.max(0, parseFloat((document.getElementById('tr-val') as HTMLInputElement).value) || 0);
+      const mult = Math.max(0.1, parseFloat((document.getElementById('tr-mult') as HTMLInputElement).value) || 1);
+      const isBilled = (document.getElementById('tr-mode') as HTMLSelectElement).value === 'billed';
+      const quota = parseFloat((document.getElementById('tr-quota') as HTMLInputElement).value) || 0;
+      const billed = isBilled ? val : val * mult;
+      const actual = isBilled ? val / mult : val;
+      const rem = quota > 0 ? quota - billed : null;
+      const el = document.getElementById('tr-out')!;
+      el.innerHTML = `
+        <div class="grid-3">
+          <div class="stat-card"><div class="stat-value">${actual.toFixed(2)} GB</div><div class="stat-label">实际传输量</div></div>
+          <div class="stat-card"><div class="stat-value">${billed.toFixed(2)} GB</div><div class="stat-label">已计费流量（扣减额）</div></div>
+          <div class="stat-card"><div class="stat-value">${rem === null ? '未填额度' : `${rem.toFixed(2)} GB`}</div><div class="stat-label">${isBilled ? '未重复乘倍率' : `已按 ${mult}x 折算`}</div></div>
+        </div>`;
+    };
+    document.getElementById('tr-run')?.addEventListener('click', run);
+    document.getElementById('tr-preset-billed')?.addEventListener('click', () => {
+      (document.getElementById('tr-val') as HTMLInputElement).value = '20';
+      (document.getElementById('tr-mult') as HTMLInputElement).value = '2';
+      (document.getElementById('tr-mode') as HTMLSelectElement).value = 'billed';
+      run();
+    });
+    run();
+  </script>
+</ArticleLayout>

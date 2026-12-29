@@ -1,0 +1,77 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { CLIENTS } from '@lib/data';
+import { CLIENT_TECH_NOTES } from '@lib/editorial/client-notes';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const platformStr = client.platforms.join(' / ') || '跨平台';
+const techNote = CLIENT_TECH_NOTES[client.slug];
+---
+<ArticleLayout
+  title={`${client.seoTitle} - 机场观察`}
+  h1={client.h1}
+  description={client.metaDescription || client.answerFirst}
+  lead={client.answerFirst}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端', url: '/clients/' },
+    { name: client.name, url: client.canonicalPath },
+  ]}
+  canonicalPath={client.canonicalPath}
+  badge={`客户端档案 · ${client.clientId}`}
+  dateModified={client.checkedOn}
+  evidenceId={client.evidenceId}
+  faqs={client.faqs}
+  relatedLinks={[
+    { label: '返回28款客户端总览', href: '/clients/', note: '按六大平台筛选全部客户端' },
+    { label: '客户端更新核对工具', href: '/tools/client-check/', note: '对比平台与核心兼容方向' },
+    { label: '主流代理协议客观对比', href: '/knowledge/proxy-protocols/', note: '排查新协议兼容与内核差异' },
+    { label: '订阅失败排查指南', href: '/help/subscription/', note: '解决格式不兼容与拉取失败' },
+  ]}
+>
+  <div class="grid-3" style="margin-bottom:20px;">
+    <div class="stat-card"><div class="stat-value" style="font-size:20px;">{platformStr}</div><div class="stat-label">覆盖平台</div></div>
+    <div class="stat-card"><div class="stat-value" style="font-size:20px;">{client.checkedOn}</div><div class="stat-label">档案核对日期</div></div>
+    <div class="stat-card"><div class="stat-value" style="font-size:20px;">待复核</div><div class="stat-label">发行包签名与安装实测</div></div>
+  </div>
+
+  <article class="prose">
+    <h2>核心定位与核验记录</h2>
+    <p>{client.features}</p>
+    {techNote && <p>{techNote.focus}</p>}
+    <p><strong>研究重点：</strong>{client.researchTopic}</p>
+    {techNote && (
+      <>
+        <h2>兼容与升级注意点</h2>
+        <p>{techNote.watchpoint}</p>
+      </>
+    )}
+    <h2>官方入口与平台核对</h2>
+    {client.officialUrl ? (
+      <p>
+        {client.name}（{platformStr}）官方参考入口：
+        <a href={client.officialUrl} target="_blank" rel="noopener noreferrer">{client.officialUrl}</a>
+      </p>
+    ) : (
+      <p>{client.name}（{platformStr}）官方分发地址待进一步核实。</p>
+    )}
+  </article>
+
+  <section class="panel" style="margin-top:20px;" aria-label="通用安装与订阅安全提示">
+    <h3 style="margin:0 0 8px;font-size:16px;font-weight:900;">资料检查备注与安装安全核对</h3>
+    <p style="margin:0 0 10px;font-size:14px;color:var(--text-secondary);"><strong>资料检查备注：</strong>{client.checkedNote}</p>
+    <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;">
+      <li>下载前核实发布者身份、系统架构与校验值，避免使用不明第三方二次打包安装包。</li>
+      <li>避免把含账户密钥的完整订阅链接上传至来源不明的在线订阅转换网页。</li>
+      <li>客户端与机场套餐及协议格式相互独立，导入前确认目标机场支持对应内核与订阅格式。</li>
+      <li>如遇节点全部超时，先同步系统自动时间并关闭冲突的代理软件或残留 TUN 虚拟网卡。</li>
+    </ul>
+  </section>
+</ArticleLayout>
